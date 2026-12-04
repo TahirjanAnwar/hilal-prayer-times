@@ -212,4 +212,5 @@ module.exports = {
   quranNext: "Keyingi oyat",
   quranPlay: "Ijro etish",
   quranPause: "Pauza",
+  apiKeyHelpWeb: "console.anthropic.com saytida kalit yarating. U faqat shu brauzerda saqlanadi va faqat Anthropic’ka yuboriladi.",
 };

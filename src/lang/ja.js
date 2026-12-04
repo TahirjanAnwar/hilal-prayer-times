@@ -212,4 +212,5 @@ module.exports = {
   quranNext: "次の節",
   quranPlay: "再生",
   quranPause: "一時停止",
+  apiKeyHelpWeb: "console.anthropic.com でキーを作成してください。キーはこのブラウザーにのみ保存され、Anthropic にのみ送信されます。",
 };

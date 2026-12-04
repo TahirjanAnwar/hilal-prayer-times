@@ -212,4 +212,5 @@ module.exports = {
   quranNext: "Seuraava jae",
   quranPlay: "Toista",
   quranPause: "Tauko",
+  apiKeyHelpWeb: "Luo avain osoitteessa console.anthropic.com. Se säilytetään vain tässä selaimessa ja lähetetään vain Anthropicille.",
 };

@@ -213,4 +213,5 @@ module.exports = {
   quranNext: "الآية التالية",
   quranPlay: "تشغيل",
   quranPause: "إيقاف مؤقت",
+  apiKeyHelpWeb: "أنشئ مفتاحاً على console.anthropic.com. يُحفظ في هذا المتصفح فقط ولا يُرسل إلا إلى Anthropic.",
 };

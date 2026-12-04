@@ -1,0 +1,15 @@
+/* The web version only: the page sits in the middle of the browser like the app's window,
+   and the controls of things a web page cannot do are hidden. */
+html.web { background: #0b1522; }
+html.web body { max-width: 480px; margin: 0 auto; height: 100dvh; box-shadow: 0 0 60px rgba(0, 0, 0, 0.35); }
+@media (min-width: 560px) and (min-height: 760px) {
+  html.web { display: grid; place-items: center; height: 100%; }
+  html.web body { width: 460px; height: min(860px, calc(100dvh - 40px)); border-radius: 24px; overflow: hidden; border: 1px solid var(--line); }
+}
+html.web .top { padding-top: max(12px, env(safe-area-inset-top)); }
+html.web .tabs { padding-bottom: env(safe-area-inset-bottom); }
+
+html.web :is(#winBtns, #pickAdhan, #glassLine),
+html.web #theme option[value^="glass"],
+html.web label.line:has(:is(#startup, #widget, #widgetTop, #widgetHadith, #hadithHours)),
+html.web .card:has(:is(#updBtn, #famNone)) { display: none !important; }

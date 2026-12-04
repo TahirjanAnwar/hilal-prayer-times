@@ -219,6 +219,7 @@ const en = {
   quranNext: "Next verse",
   quranPlay: "Play",
   quranPause: "Pause",
+  apiKeyHelpWeb: "Create a key at console.anthropic.com. It is kept in this browser only and is sent to Anthropic alone.",
 };
 
 const nl = {
@@ -436,6 +437,7 @@ const nl = {
   quranNext: "Volgend vers",
   quranPlay: "Afspelen",
   quranPause: "Pauzeren",
+  apiKeyHelpWeb: "Maak een sleutel aan op console.anthropic.com. Hij wordt alleen in deze browser bewaard en alleen naar Anthropic gestuurd.",
 };
 
 const ug = {
@@ -653,6 +655,7 @@ const ug = {
   quranNext: "كېيىنكى ئايەت",
   quranPlay: "قويۇش",
   quranPause: "توختىتىش",
+  apiKeyHelpWeb: "console.anthropic.com دا ئاچقۇچ قۇرۇڭ. ئۇ پەقەت مۇشۇ تور كۆرگۈچتىلا ساقلىنىدۇ ۋە پەقەت Anthropic قىلا ئەۋەتىلىدۇ.",
 };
 
 const LANGS = {

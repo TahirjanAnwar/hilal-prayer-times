@@ -212,4 +212,5 @@ module.exports = {
   quranNext: "अगली आयत",
   quranPlay: "चलाएँ",
   quranPause: "रोकें",
+  apiKeyHelpWeb: "console.anthropic.com पर एक कुंजी बनाएँ। यह केवल इसी ब्राउज़र में रखी जाती है और केवल Anthropic को भेजी जाती है।",
 };

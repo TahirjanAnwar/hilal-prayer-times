@@ -212,4 +212,5 @@ module.exports = {
   quranNext: "Nächster Vers",
   quranPlay: "Abspielen",
   quranPause: "Pause",
+  apiKeyHelpWeb: "Erstelle einen Schlüssel auf console.anthropic.com. Er wird nur in diesem Browser gespeichert und nur an Anthropic gesendet.",
 };

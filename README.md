@@ -8,6 +8,12 @@ Windows: get the latest `Hilal-Prayer-Times-Setup-<version>.exe` from the [Relea
 
 macOS: get `Hilal-Prayer-Times-<version>.dmg` from the same page. It runs on macOS 12 (Monterey) and later, on Intel and Apple Silicon. It is built by GitHub Actions and is not notarized, so the first time right-click the app and choose Open.
 
+## Web version
+
+The app also runs in a browser, on a computer or a phone: <https://tahirjananwar.github.io/hilal-prayer-times/>. It has the prayer times, the Islamic days, the Quran reader, the colour modes and all languages. A web page cannot do everything a program can, so the desktop widget, starting with Windows, family mode and an own adhan file are only in the desktop app, and the adhan sounds only while the page is open. Ask AI works with your own Claude API key, which stays in your browser.
+
+The site is built from the same files as the desktop app by `node scripts/build-web.js` (into `_site/`) and published by the "Web version" workflow on every push to `main`.
+
 ## Run and build
 
 ```bash

@@ -1,7 +1,7 @@
 {
   "name": "hilal-prayer-times",
   "productName": "Hilal Prayer Times",
-  "version": "1.18.0",
+  "version": "1.19.0",
   "description": "Muslim prayer times with adhan, Juma reminder and an AI assistant",
   "author": "Hilal",
   "license": "MIT",
@@ -76,7 +76,8 @@
   },
   "devDependencies": {
     "electron": "^45.3.3",
-    "electron-builder": "^26.18.0"
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2"
   },
   "shell": 1
 }
