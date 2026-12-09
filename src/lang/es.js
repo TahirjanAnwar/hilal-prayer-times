@@ -213,4 +213,13 @@ module.exports = {
   quranPlay: "Reproducir",
   quranPause: "Pausa",
   apiKeyHelpWeb: "Crea una clave en console.anthropic.com. Se guarda solo en este navegador y solo se envía a Anthropic.",
+  remindSection: "Recordatorio antes de la oración",
+  remindShow: "Recordatorio a pantalla completa",
+  remindBefore: "Minutos antes de la oración",
+  remindPreview: "Mostrar el recordatorio ahora",
+  remindHelp: "Antes de cada oración, un recordatorio cubre toda la pantalla, por encima de las demás ventanas. Un botón lo cierra.",
+  remindHead: "Ya casi es hora de la oración",
+  remindBody1: "Guarda tu trabajo y cierra lo que estás haciendo.",
+  remindBody2: "Ve a hacer el wudu y prepárate para la oración.",
+  remindOk: "Me estoy preparando",
 };

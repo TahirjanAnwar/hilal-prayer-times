@@ -213,4 +213,13 @@ module.exports = {
   quranPlay: "재생",
   quranPause: "일시정지",
   apiKeyHelpWeb: "console.anthropic.com에서 키를 만드세요. 키는 이 브라우저에만 저장되며 Anthropic에만 전송됩니다.",
+  remindSection: "예배 전 알림",
+  remindShow: "전체 화면 알림",
+  remindBefore: "예배 몇 분 전",
+  remindPreview: "지금 알림 보기",
+  remindHelp: "예배 전에 알림이 다른 모든 창 위에서 화면 전체를 덮습니다. 버튼으로 닫을 수 있습니다.",
+  remindHead: "곧 예배 시간입니다",
+  remindBody1: "작업을 저장하고 하던 일을 마무리하세요.",
+  remindBody2: "우두를 하고 예배를 준비하세요.",
+  remindOk: "준비할게요",
 };

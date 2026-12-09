@@ -375,6 +375,11 @@ function fillSettings() {
   $('setLoc').textContent = locationText() + (s.locationMode === 'auto' ? ` · ${t('auto')}` : '');
   $('language').value = s.language;
   $('adhanEnabled').checked = s.adhanEnabled;
+  $('remind').checked = !!s.remind;
+  const rm = $('remindMinutes');
+  if (!rm.options.length) for (const n of s.remindChoices || []) rm.add(new Option(String(n), String(n)));
+  rm.value = String(s.remindMinutes);
+  rm.disabled = !s.remind;
   $('volume').value = s.volume;
   const choice = $('adhanChoice');
   choice.replaceChildren(...Array.from({ length: s.adhanCount }, (_, i) => new Option(t('adhanN', { n: i + 1 }), String(i + 1))));
@@ -415,6 +420,9 @@ function fillSettings() {
 const save = async (patch) => setState(await api.setSettings(patch));
 $('language').addEventListener('change', (e) => save({ language: e.target.value }));
 $('adhanEnabled').addEventListener('change', (e) => save({ adhanEnabled: e.target.checked }));
+$('remind').addEventListener('change', (e) => save({ remind: e.target.checked }));
+$('remindMinutes').addEventListener('change', (e) => save({ remindMinutes: Number(e.target.value) }));
+$('remindTest').addEventListener('click', () => api.remindTest());
 $('volume').addEventListener('change', (e) => save({ volume: Number(e.target.value) }));
 $('volume').addEventListener('input', (e) => { audio.volume = Number(e.target.value); });
 $('method').addEventListener('change', (e) => save({ method: e.target.value }));

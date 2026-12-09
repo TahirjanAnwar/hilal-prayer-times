@@ -12,6 +12,7 @@ const START_HIDDEN = process.argv.includes('--hidden');
 const ADHAN_IDS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'juma'];
 const HADITH_MINUTES = [10, 30, 60, 180, 360, 720, 1440];
 const TEMP_UNITS = ['auto', 'c', 'f', 'off'];
+const REMIND_MINUTES = [5, 10, 15, 20, 30, 45, 60];
 const THEMES = ['auto', 'system', 'day', 'night', 'relaxed', 'emerald', 'glassDark', 'glassLight'];
 
 // Let the adhan play without a click, even when the window is hidden.
@@ -54,6 +55,8 @@ const DEFAULTS = {
   theme: 'auto', // 'auto' (day after sunrise, night after Maghrib) | 'system' | 'day' | 'night' | 'relaxed' | 'emerald' | 'glassDark' | 'glassLight'
   glass: 60, // how see-through the panes of the two glass looks are, 0 (solid) to 100 (clear)
   hijriAdjust: 0, // days to shift the calculated Islamic date, -2..2, to match the local moon sighting
+  remind: true, // a full-screen reminder some minutes before each prayer
+  remindMinutes: 15, // how long before the prayer it comes up
   updateCheck: true, // look for a new version by itself and tell the user
   apiKeyEnc: null,
   firstRunDone: false,
@@ -96,6 +99,7 @@ function publicState() {
       fajrAdhanUrl: pathToFileURL(path.join(__dirname, 'assets', 'fajr.mp3')).href,
       adhanCount: ADHAN_COUNT,
       adhanFileName: settings.adhanFile ? path.basename(settings.adhanFile) : null,
+      remindChoices: REMIND_MINUTES,
     },
     strings: i18n.strings(settings.language),
     methods: prayer.METHODS,
@@ -167,6 +171,58 @@ function tick() {
       announce(e.id);
     }
   }
+  // The reminder before the prayer (not while the child lock already covers the screen).
+  if (!settings.remind) return;
+  const lead = settings.remindMinutes * 60000;
+  for (const e of [...plan.today, ...plan.tomorrow]) {
+    if (!ADHAN_IDS.includes(e.id)) continue;
+    const key = `remind:${e.id}:${e.time}`;
+    if (now >= e.time - lead && now - (e.time - lead) < 60000 && now < e.time && !fired.has(key)) {
+      fired.add(key);
+      if (!family.view().locked) showReminder(e.id, e.time, plan.tz);
+    }
+  }
+}
+
+// ---------- reminder before the prayer ----------
+// A window over the whole screen (every screen), above all other windows, that kindly asks
+// to save the work, make wudu and get ready. It only reminds: its button, Esc or Alt+F4
+// closes it, and it goes away by itself when the prayer time comes.
+let remindWins = [];
+let remindNow = null; // { id, time, tz }
+let remindTimer = null;
+
+function closeReminder() {
+  clearTimeout(remindTimer);
+  const wins = remindWins;
+  remindWins = [];
+  remindNow = null;
+  for (const w of wins) if (!w.isDestroyed()) w.destroy();
+}
+
+function showReminder(id, time, tz) {
+  closeReminder();
+  remindNow = { id, time, tz };
+  remindWins = screen.getAllDisplays().map((d) => {
+    const w = new BrowserWindow({
+      ...d.bounds,
+      frame: false, fullscreen: true, alwaysOnTop: true, skipTaskbar: true,
+      resizable: false, movable: false, minimizable: false, maximizable: false,
+      show: true,
+      backgroundColor: '#0f2238',
+      title: 'Hilal Prayer Times',
+      icon: iconPath(),
+      webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, backgroundThrottling: false },
+    });
+    w.setMenu(null);
+    w.setAlwaysOnTop(true, 'screen-saver');
+    w.on('closed', () => { if (remindWins.includes(w)) closeReminder(); }); // closing one closes them all
+    w.webContents.on('will-navigate', (e) => e.preventDefault());
+    w.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+    w.loadFile(path.join(__dirname, 'src', 'remind.html'));
+    return w;
+  });
+  remindTimer = setTimeout(closeReminder, Math.max(5000, time - Date.now()));
 }
 
 function announce(id) {
@@ -646,6 +702,8 @@ function registerIpc() {
     if (Number.isFinite(p.glass)) settings.glass = Math.round(Math.min(100, Math.max(0, p.glass)));
     if (Number.isInteger(p.hijriAdjust) && Math.abs(p.hijriAdjust) <= 2) settings.hijriAdjust = p.hijriAdjust;
     if (typeof p.updateCheck === 'boolean') settings.updateCheck = p.updateCheck;
+    if (typeof p.remind === 'boolean') settings.remind = p.remind;
+    if (REMIND_MINUTES.includes(p.remindMinutes)) settings.remindMinutes = p.remindMinutes;
     if ('widget' in p || 'widgetTop' in p) syncWidget();
     saveSettings();
     broadcast();
@@ -723,6 +781,9 @@ function registerIpc() {
     return r;
   });
   ipcMain.on('update:page', () => shell.openExternal(updater.PAGE));
+  ipcMain.handle('remind:info', () => (remindNow ? { ...remindNow, language: settings.language, strings: i18n.strings(settings.language), hour12: settings.hour12 } : null));
+  ipcMain.on('remind:close', closeReminder);
+  ipcMain.on('remind:test', () => { const next = nextPrayer(); if (next) showReminder(next.id, next.time, next.tz); });
   ipcMain.handle('lock:info', () => family.lockInfo());
   ipcMain.handle('lock:pin', (_e, pin) => family.lockPin(pin));
   ipcMain.on('ai:cancel', (_e, id) => { const st = aiStreams.get(id); if (st) st.abort(); });

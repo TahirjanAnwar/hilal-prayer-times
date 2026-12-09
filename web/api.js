@@ -355,6 +355,7 @@ window.api = {
   updateRun: async () => ({ status: 'error', error: '' }),
   updatePage: nothing, onUpdateProgress: nothing, onUpdateAvailable: nothing,
   showMain: nothing, winMin: nothing, winClose: nothing, widgetSize: nothing,
+  remindInfo: async () => null, remindClose: nothing, remindTest: nothing,
   onFamily: nothing,
   onState: (cb) => listeners.state.push(cb),
   onPrayer: (cb) => listeners.prayer.push(cb),

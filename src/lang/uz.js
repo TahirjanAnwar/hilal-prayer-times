@@ -213,4 +213,13 @@ module.exports = {
   quranPlay: "Ijro etish",
   quranPause: "Pauza",
   apiKeyHelpWeb: "console.anthropic.com saytida kalit yarating. U faqat shu brauzerda saqlanadi va faqat Anthropic’ka yuboriladi.",
+  remindSection: "Namozdan oldin eslatma",
+  remindShow: "Butun ekranli eslatma",
+  remindBefore: "Namozdan necha daqiqa oldin",
+  remindPreview: "Eslatmani hozir koʻrsatish",
+  remindHelp: "Har namozdan oldin eslatma boshqa barcha oynalar ustida butun ekranni qoplaydi. U tugma bilan yopiladi.",
+  remindHead: "Namoz vaqti yaqinlashdi",
+  remindBody1: "Iltimos, ishingizni saqlang va qilayotgan ishingizni toʻxtating.",
+  remindBody2: "Tahorat oling va namozga tayyorlaning.",
+  remindOk: "Tayyorlanyapman",
 };

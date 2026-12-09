@@ -220,6 +220,15 @@ const en = {
   quranPlay: "Play",
   quranPause: "Pause",
   apiKeyHelpWeb: "Create a key at console.anthropic.com. It is kept in this browser only and is sent to Anthropic alone.",
+  remindSection: "Reminder before the prayer",
+  remindShow: "Full-screen reminder",
+  remindBefore: "Minutes before the prayer",
+  remindPreview: "Show the reminder now",
+  remindHelp: "A reminder covers the whole screen before each prayer, above all other windows. A button closes it.",
+  remindHead: "It is almost time to pray",
+  remindBody1: "Please save your work and close what you are doing.",
+  remindBody2: "Go and make wudu, and get ready for the prayer.",
+  remindOk: "I am getting ready",
 };
 
 const nl = {
@@ -438,6 +447,15 @@ const nl = {
   quranPlay: "Afspelen",
   quranPause: "Pauzeren",
   apiKeyHelpWeb: "Maak een sleutel aan op console.anthropic.com. Hij wordt alleen in deze browser bewaard en alleen naar Anthropic gestuurd.",
+  remindSection: "Herinnering vóór het gebed",
+  remindShow: "Herinnering op het hele scherm",
+  remindBefore: "Minuten vóór het gebed",
+  remindPreview: "Herinnering nu tonen",
+  remindHelp: "Vóór elk gebed bedekt een herinnering het hele scherm, boven alle andere vensters. Met een knop sluit je haar.",
+  remindHead: "Het is bijna tijd voor het gebed",
+  remindBody1: "Sla je werk op en sluit af waar je mee bezig bent.",
+  remindBody2: "Ga de woedoe doen en bereid je voor op het gebed.",
+  remindOk: "Ik maak me klaar",
 };
 
 const ug = {
@@ -656,6 +674,15 @@ const ug = {
   quranPlay: "قويۇش",
   quranPause: "توختىتىش",
   apiKeyHelpWeb: "console.anthropic.com دا ئاچقۇچ قۇرۇڭ. ئۇ پەقەت مۇشۇ تور كۆرگۈچتىلا ساقلىنىدۇ ۋە پەقەت Anthropic قىلا ئەۋەتىلىدۇ.",
+  remindSection: "نامازدىن بۇرۇنقى ئەسكەرتىش",
+  remindShow: "پۈتۈن ئېكرانلىق ئەسكەرتىش",
+  remindBefore: "نامازدىن نەچچە مىنۇت بۇرۇن",
+  remindPreview: "ئەسكەرتىشنى ھازىر كۆرسىتىش",
+  remindHelp: "ھەر نامازدىن بۇرۇن ئەسكەرتىش پۈتۈن ئېكراننى قاپلايدۇ ۋە باشقا بارلىق كۆزنەكلەرنىڭ ئۈستىدە تۇرىدۇ. ئۇنى بىر كۇنۇپكا بىلەن تاقىغىلى بولىدۇ.",
+  remindHead: "ناماز ۋاقتى يېقىنلاشتى",
+  remindBody1: "خىزمىتىڭىزنى ساقلاپ، قىلىۋاتقان ئىشىڭىزنى توختىتىڭ.",
+  remindBody2: "تاھارەت ئېلىپ، نامازغا تەييارلىنىڭ.",
+  remindOk: "تەييارلىنىۋاتىمەن",
 };
 
 const LANGS = {

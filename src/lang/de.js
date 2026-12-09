@@ -213,4 +213,13 @@ module.exports = {
   quranPlay: "Abspielen",
   quranPause: "Pause",
   apiKeyHelpWeb: "Erstelle einen Schlüssel auf console.anthropic.com. Er wird nur in diesem Browser gespeichert und nur an Anthropic gesendet.",
+  remindSection: "Erinnerung vor dem Gebet",
+  remindShow: "Erinnerung im Vollbild",
+  remindBefore: "Minuten vor dem Gebet",
+  remindPreview: "Erinnerung jetzt zeigen",
+  remindHelp: "Vor jedem Gebet bedeckt eine Erinnerung den ganzen Bildschirm, über allen anderen Fenstern. Ein Knopf schließt sie.",
+  remindHead: "Es ist bald Zeit für das Gebet",
+  remindBody1: "Bitte speichere deine Arbeit und beende, was du gerade tust.",
+  remindBody2: "Mach Wudu und bereite dich auf das Gebet vor.",
+  remindOk: "Ich mache mich bereit",
 };

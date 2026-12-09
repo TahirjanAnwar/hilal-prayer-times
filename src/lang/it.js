@@ -213,4 +213,13 @@ module.exports = {
   quranPlay: "Riproduci",
   quranPause: "Pausa",
   apiKeyHelpWeb: "Crea una chiave su console.anthropic.com. Viene conservata solo in questo browser e inviata solo ad Anthropic.",
+  remindSection: "Promemoria prima della preghiera",
+  remindShow: "Promemoria a schermo intero",
+  remindBefore: "Minuti prima della preghiera",
+  remindPreview: "Mostra ora il promemoria",
+  remindHelp: "Prima di ogni preghiera un promemoria copre tutto lo schermo, sopra tutte le altre finestre. Un pulsante lo chiude.",
+  remindHead: "È quasi l’ora della preghiera",
+  remindBody1: "Salva il tuo lavoro e chiudi quello che stai facendo.",
+  remindBody2: "Vai a fare il wudu e preparati per la preghiera.",
+  remindOk: "Mi sto preparando",
 };

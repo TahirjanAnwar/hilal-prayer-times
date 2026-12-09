@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'">
+  <title>Hilal Prayer Times</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="lock remind">
+  <div class="lock-box">
+    <img class="lock-logo" src="../assets/logo.svg" alt="">
+    <div class="lock-sub" id="head"></div>
+    <div class="lock-title" id="name"></div>
+    <div class="lock-count" id="count" dir="ltr">--:--</div>
+    <div class="remind-time" id="time" dir="ltr"></div>
+    <p class="remind-text" id="body1"></p>
+    <p class="remind-text" id="body2"></p>
+    <button type="button" class="primary remind-ok" id="ok"></button>
+  </div>
+  <script src="remind.js"></script>
+</body>
+</html>

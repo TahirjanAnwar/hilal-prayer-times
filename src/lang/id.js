@@ -213,4 +213,13 @@ module.exports = {
   quranPlay: "Putar",
   quranPause: "Jeda",
   apiKeyHelpWeb: "Buat kunci di console.anthropic.com. Kunci hanya disimpan di peramban ini dan hanya dikirim ke Anthropic.",
+  remindSection: "Pengingat sebelum salat",
+  remindShow: "Pengingat layar penuh",
+  remindBefore: "Menit sebelum salat",
+  remindPreview: "Tampilkan pengingat sekarang",
+  remindHelp: "Sebelum setiap salat, pengingat menutupi seluruh layar di atas semua jendela lain. Sebuah tombol menutupnya.",
+  remindHead: "Waktu salat hampir tiba",
+  remindBody1: "Simpan pekerjaan Anda dan hentikan apa yang sedang Anda lakukan.",
+  remindBody2: "Ambillah wudu dan bersiaplah untuk salat.",
+  remindOk: "Saya bersiap",
 };

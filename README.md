@@ -112,6 +112,10 @@ The Quran tab lists the 114 surahs. Opening one shows the Arabic text with a tra
 
 The text, the translations and the word timings come from [Quran.com](https://quran.com) and are kept on the computer after a surah has been read once; the audio is streamed, so listening needs an internet connection.
 
+## Reminder before the prayer
+
+Some minutes before each prayer (15 by default; 5 to 60 can be chosen in Settings) a reminder covers the whole screen, above every other window: the prayer's name, a countdown, and a kind request to save your work, close what you are doing, make wudu and get ready. It only reminds: "I am getting ready", Esc or Enter closes it, and it goes away by itself when the prayer time comes. It can be switched off in Settings; on a child's computer that needs the parent PIN.
+
 ## Islamic days
 
 Clicking the Ramadan line under the countdown opens a list of the coming days of the Islamic year with the days left and the date. The dates are calculated with the Umm al-Qura calendar (see `src/hijri.js`) and follow the Hijri date adjustment in Settings; the real day depends on the moon sighting and can differ by a day.

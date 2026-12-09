@@ -213,4 +213,13 @@ module.exports = {
   quranPlay: "Spela upp",
   quranPause: "Paus",
   apiKeyHelpWeb: "Skapa en nyckel på console.anthropic.com. Den sparas bara i den här webbläsaren och skickas bara till Anthropic.",
+  remindSection: "Påminnelse före bönen",
+  remindShow: "Påminnelse i helskärm",
+  remindBefore: "Minuter före bönen",
+  remindPreview: "Visa påminnelsen nu",
+  remindHelp: "Före varje bön täcker en påminnelse hela skärmen, ovanpå alla andra fönster. En knapp stänger den.",
+  remindHead: "Det är snart dags för bön",
+  remindBody1: "Spara ditt arbete och avsluta det du håller på med.",
+  remindBody2: "Gå och gör wudu och gör dig redo för bönen.",
+  remindOk: "Jag gör mig redo",
 };

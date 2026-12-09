@@ -213,4 +213,13 @@ module.exports = {
   quranPlay: "Lire",
   quranPause: "Pause",
   apiKeyHelpWeb: "Créez une clé sur console.anthropic.com. Elle est conservée uniquement dans ce navigateur et envoyée uniquement à Anthropic.",
+  remindSection: "Rappel avant la prière",
+  remindShow: "Rappel en plein écran",
+  remindBefore: "Minutes avant la prière",
+  remindPreview: "Afficher le rappel maintenant",
+  remindHelp: "Avant chaque prière, un rappel couvre tout l’écran, au-dessus de toutes les autres fenêtres. Un bouton le ferme.",
+  remindHead: "C’est bientôt l’heure de la prière",
+  remindBody1: "Enregistrez votre travail et arrêtez ce que vous faites.",
+  remindBody2: "Allez faire vos ablutions et préparez-vous pour la prière.",
+  remindOk: "Je me prépare",
 };

@@ -213,4 +213,13 @@ module.exports = {
   quranPlay: "Oynat",
   quranPause: "Duraklat",
   apiKeyHelpWeb: "console.anthropic.com adresinde bir anahtar oluşturun. Yalnızca bu tarayıcıda saklanır ve yalnızca Anthropic’e gönderilir.",
+  remindSection: "Namazdan önce hatırlatma",
+  remindShow: "Tam ekran hatırlatma",
+  remindBefore: "Namazdan kaç dakika önce",
+  remindPreview: "Hatırlatmayı şimdi göster",
+  remindHelp: "Her namazdan önce bir hatırlatma, diğer tüm pencerelerin üstünde bütün ekranı kaplar. Bir düğmeyle kapanır.",
+  remindHead: "Namaz vakti yaklaştı",
+  remindBody1: "Lütfen işinizi kaydedin ve yaptığınız şeyi bırakın.",
+  remindBody2: "Abdest alın ve namaza hazırlanın.",
+  remindOk: "Hazırlanıyorum",
 };

@@ -12,4 +12,4 @@ html.web .tabs { padding-bottom: env(safe-area-inset-bottom); }
 html.web :is(#winBtns, #pickAdhan, #glassLine),
 html.web #theme option[value^="glass"],
 html.web label.line:has(:is(#startup, #widget, #widgetTop, #widgetHadith, #hadithHours)),
-html.web .card:has(:is(#updBtn, #famNone)) { display: none !important; }
+html.web .card:has(:is(#updBtn, #famNone, #remind)) { display: none !important; }

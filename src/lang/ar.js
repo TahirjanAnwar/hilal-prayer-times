@@ -214,4 +214,13 @@ module.exports = {
   quranPlay: "تشغيل",
   quranPause: "إيقاف مؤقت",
   apiKeyHelpWeb: "أنشئ مفتاحاً على console.anthropic.com. يُحفظ في هذا المتصفح فقط ولا يُرسل إلا إلى Anthropic.",
+  remindSection: "تذكير قبل الصلاة",
+  remindShow: "تذكير بملء الشاشة",
+  remindBefore: "عدد الدقائق قبل الصلاة",
+  remindPreview: "إظهار التذكير الآن",
+  remindHelp: "قبل كل صلاة يغطي التذكير الشاشة كلها فوق جميع النوافذ الأخرى، ويُغلق بزر.",
+  remindHead: "اقترب وقت الصلاة",
+  remindBody1: "من فضلك احفظ عملك وأغلق ما تقوم به.",
+  remindBody2: "اذهب وتوضأ واستعد للصلاة.",
+  remindOk: "أنا أستعد",
 };

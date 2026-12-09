@@ -213,4 +213,13 @@ module.exports = {
   quranPlay: "Toista",
   quranPause: "Tauko",
   apiKeyHelpWeb: "Luo avain osoitteessa console.anthropic.com. Se säilytetään vain tässä selaimessa ja lähetetään vain Anthropicille.",
+  remindSection: "Muistutus ennen rukousta",
+  remindShow: "Koko näytön muistutus",
+  remindBefore: "Minuuttia ennen rukousta",
+  remindPreview: "Näytä muistutus nyt",
+  remindHelp: "Ennen jokaista rukousta muistutus peittää koko näytön kaikkien muiden ikkunoiden päällä. Sen voi sulkea painikkeella.",
+  remindHead: "On pian rukouksen aika",
+  remindBody1: "Tallenna työsi ja lopeta se, mitä olet tekemässä.",
+  remindBody2: "Tee wudu ja valmistaudu rukoukseen.",
+  remindOk: "Valmistaudun",
 };
