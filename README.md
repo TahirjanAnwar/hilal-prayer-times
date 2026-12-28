@@ -10,7 +10,7 @@ macOS: get `Hilal-Prayer-Times-<version>.dmg` from the same page. It runs on mac
 
 ## Web version
 
-The app also runs in a browser, on a computer or a phone: <https://tahirjananwar.github.io/hilal-prayer-times/>. It has the prayer times, the Islamic days, the Quran reader, the colour modes and all languages. A web page cannot do everything a program can, so the desktop widget, starting with Windows, family mode and an own adhan file are only in the desktop app, and the adhan sounds only while the page is open. Ask AI works with your own Claude API key, which stays in your browser.
+The app also runs in a browser, on a computer or a phone: <https://tahirjananwar.github.io/hilal-prayer-times/>. It has the prayer times, the Islamic days, the Quran reader, a Qibla finder, the colour modes and all languages. A web page cannot do everything a program can, so the desktop widget, starting with Windows, family mode and an own adhan file are only in the desktop app, and the adhan sounds only while the page is open. Ask AI works with your own Claude API key, which stays in your browser.
 
 The site is built from the same files as the desktop app by `node scripts/build-web.js` (into `_site/`) and published by the "Web version" workflow on every push to `main`.
 
@@ -115,6 +115,22 @@ The text, the translations and the word timings come from [Quran.com](https://qu
 ## Reminder before the prayer
 
 Some minutes before each prayer (15 by default; 5 to 60 can be chosen in Settings) a reminder covers the whole screen, above every other window: the prayer's name, a countdown, and a kind request to save your work, close what you are doing, make wudu and get ready. It only reminds: "I am getting ready", Esc or Enter closes it, and it goes away by itself when the prayer time comes. It can be switched off in Settings; on a child's computer that needs the parent PIN.
+
+## Qibla finder
+
+In the web version (the phone design) the tab bar has a Qibla finder in place of Ask AI. Ask AI is a round button there that floats over the page: drag it to any place above the tab bar, and it stays where you leave it.
+
+Tapping the Qibla tab opens a compass. The dial turns with the phone, the Kaaba mark sits on its rim, and the page says to turn left or right, and by how many degrees, until the mark is under the pointer at the top; then the compass turns green and the phone vibrates. Holding the tab down shows the same live direction in a small pop-up, without leaving the page you are on.
+
+The Qibla direction is calculated from your place. A phone's compass points to magnetic north, not true north, so the page adds the magnetic declination of your place, calculated with the World Magnetic Model 2025 (`web/magnetic.js`, valid until 2030 and checked against NOAA's published test values by `node scripts/test-magnetic.js`). Things to know:
+
+- An iPhone asks once whether the page may use "Motion & Orientation". Safari cannot vibrate from a web page, so on an iPhone finding the Qibla shows (green), but the phone does not vibrate.
+- A computer has no compass: it shows the direction on a dial with north at the top.
+- A phone's compass is only as good as its calibration. Hold the phone flat, away from metal, and move it in a figure of eight if the direction looks wrong.
+
+## Settings
+
+Settings is a list of headings. Tapping a heading opens its settings under it and closes the section that was open; tapping it again closes it.
 
 ## Islamic days
 

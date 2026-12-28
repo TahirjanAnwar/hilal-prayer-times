@@ -222,4 +222,13 @@ module.exports = {
   remindBody1: "Iltimos, ishingizni saqlang va qilayotgan ishingizni toʻxtating.",
   remindBody2: "Tahorat oling va namozga tayyorlaning.",
   remindOk: "Tayyorlanyapman",
+  tabQibla: "Qibla kompasi",
+  qiblaTurnLeft: "Chapga buriling",
+  qiblaTurnRight: "Oʻngga buriling",
+  qiblaFound: "Siz qiblaga yuzlangansiz",
+  qiblaAllow: "Kompasni yoqish",
+  qiblaHint: "Telefonni tekis ushlang va Kaʼba belgisi tepaga kelguncha buriling. Yoʻnalish notoʻgʻri koʻrinsa, telefonni metalldan uzoqda 8 shaklida harakatlantiring.",
+  qiblaNoCompass: "Bu qurilmada kompas yoʻq. Rasmda shimol tepada, qibla yoʻnalishi koʻrsatilgan.",
+  qiblaBlocked: "Bu sahifada kompasga ruxsat berilmagan. Brauzer sozlamalarida “Harakat va yoʻnalish”ga ruxsat bering va qayta urinib koʻring.",
+  qiblaOpen: "Qibla kompasini ochish uchun bosing",
 };

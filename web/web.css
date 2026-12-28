@@ -13,3 +13,85 @@ html.web :is(#winBtns, #pickAdhan, #glassLine),
 html.web #theme option[value^="glass"],
 html.web label.line:has(:is(#startup, #widget, #widgetTop, #widgetHadith, #hadithHours)),
 html.web .card:has(:is(#updBtn, #famNone, #remind)) { display: none !important; }
+
+/* ---------- phone design ---------- */
+/* The Qibla finder takes the place of the Ask AI tab; Ask AI becomes a round button that
+   floats over the page and can be dragged to any place above the tab bar. */
+html.web { --ok: #6fd69a; }
+html.web:is([data-theme="day"], [data-theme="relaxed"]) { --ok: #1b8a52; }
+html.web body { position: relative; }
+html.web .tab[data-view="ai"] { display: none; }
+html.web .tab { -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+html.web .tab.held { color: var(--accent); }
+
+.ai-fab {
+  position: absolute; z-index: 5; left: 0; top: 0; width: 50px; height: 50px; padding: 0;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--bg2); border: 1.5px solid var(--accent); color: var(--accent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  touch-action: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.ai-fab svg { width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.ai-fab:hover { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4); }
+.ai-fab:active { transform: scale(0.94); }
+.ai-fab.drag { transform: scale(1.1); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); cursor: grabbing; }
+.ai-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* The Qibla page: a compass dial that turns with the phone. The Kaaba mark sits on its rim
+   at the Qibla direction; the user turns until the mark is under the pointer at the top. */
+#view-qibla { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 10px; }
+#view-qibla > :first-child { margin-top: auto; }
+#view-qibla > :last-child { margin-bottom: auto; }
+.qb-dial { flex: none; width: min(100%, 330px, 46dvh); aspect-ratio: 1; overflow: visible; }
+.qb-ring { fill: var(--card); stroke: var(--line); stroke-width: 1.5; transition: stroke 0.25s ease; }
+.qb-ticks { fill: none; stroke: var(--muted); stroke-width: 6; stroke-dasharray: 0.6 4.4; stroke-dashoffset: 0.3; opacity: 0.5; }
+.qb-ticks.big { stroke-width: 11; stroke-dasharray: 1.1 28.9; stroke-dashoffset: 0.55; opacity: 0.9; }
+.qb-north { fill: var(--danger); }
+.qb-needle { fill: var(--accent); opacity: 0.9; transition: fill 0.25s ease; }
+.qb-mark { fill: #f7f3ea; stroke: var(--accent); stroke-width: 2.5; transition: stroke 0.25s ease; }
+.qb-cube { fill: #1a1b1f; }
+.qb-band { fill: #d9a93f; }
+.qb-top { fill: var(--text); transition: fill 0.25s ease; }
+.qb-hub { fill: var(--bg2); stroke: var(--accent); stroke-width: 2.5; transition: stroke 0.25s ease; }
+.qb-status { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 36px; margin-top: 12px; font-size: 20px; font-weight: 600; transition: color 0.25s ease; }
+.qb-ico { flex: none; width: 26px; height: 26px; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+#view-qibla.left #qbIcoL, #view-qibla.right #qbIcoR { visibility: visible; }
+.qb-deg { font-variant-numeric: tabular-nums; }
+.qb-deg:empty { display: none; }
+.qb-sub { color: var(--muted); font-size: 13px; min-height: 20px; }
+#qbAllow { margin-top: 10px; padding: 9px 18px; }
+.qb-hint { max-width: 330px; margin-top: 10px; }
+.qb-hint:empty { display: none; }
+.found .qb-ring { stroke: var(--ok); stroke-width: 3; }
+.found :is(.qb-needle, .qb-top) { fill: var(--ok); }
+.found :is(.qb-mark, .qb-hub) { stroke: var(--ok); }
+.found :is(.qb-status, #qbPopMain) { color: var(--ok); }
+#view-qibla.found .qb-dial { animation: qb-found 0.5s ease-out; }
+@keyframes qb-found { 40% { transform: scale(1.035); } }
+
+/* Holding the Qibla tab down shows the direction in a small pop-up above it. */
+.qb-pop { position: absolute; inset: 0; z-index: 6; background: rgba(0, 0, 0, 0.18); animation: qb-fade 0.16s ease-out; }
+.qb-pop-card {
+  position: absolute; bottom: 10px; display: flex; align-items: center; gap: 12px;
+  min-width: 236px; max-width: calc(100% - 20px); padding: 10px 16px 10px 10px;
+  background: var(--bg2); color: var(--text); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); text-align: start;
+  animation: qb-pop-in 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+[dir="rtl"] .qb-pop-card { padding: 10px 10px 10px 16px; }
+.qb-pop-card::after {
+  content: ""; position: absolute; bottom: -7px; left: var(--caret-x, 50%); width: 12px; height: 12px; margin-left: -6px;
+  background: var(--bg2); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transform: rotate(45deg);
+}
+.qb-mini { flex: none; width: 60px; height: 60px; overflow: visible; }
+.qb-mini :is(.qb-hub, .qb-mark) { stroke-width: 1.6; }
+.qb-pop-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.qb-pop-text strong { font-size: 15.5px; font-variant-numeric: tabular-nums; transition: color 0.25s ease; }
+.qb-pop-text small { color: var(--muted); font-size: 12px; }
+.qb-pop-text small:empty { display: none; }
+@keyframes qb-fade { from { opacity: 0; } }
+@keyframes qb-pop-in { from { opacity: 0; transform: translateY(8px) scale(0.92); } }
+@media (prefers-reduced-motion: reduce) {
+  .qb-pop, .qb-pop-card, #view-qibla.found .qb-dial { animation: none; }
+}

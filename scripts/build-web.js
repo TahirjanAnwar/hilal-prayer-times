@@ -16,7 +16,7 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
 
 // The page's own files, unchanged.
-for (const f of ['hijri.js', 'weather.js', 'quran-list.js', 'quran.js', 'renderer.js']) fs.copyFileSync(path.join(root, 'src', f), path.join(out, f));
+for (const f of ['hijri.js', 'weather.js', 'quran-list.js', 'quran.js', 'qibla.js', 'renderer.js']) fs.copyFileSync(path.join(root, 'src', f), path.join(out, f));
 fs.cpSync(path.join(root, 'src', 'fonts'), path.join(out, 'fonts'), { recursive: true });
 for (const f of fs.readdirSync(path.join(root, 'assets'))) {
   if (/\.(mp3|svg)$/.test(f) || f === 'icon.png') fs.copyFileSync(path.join(root, 'assets', f), path.join(out, 'assets', f));
@@ -36,6 +36,9 @@ html = must(html, '<meta name="viewport" content="width=device-width, initial-sc
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">`, 'viewport');
+// The web look (web.css, and the phone design in styles.css) from the first paint on, not
+// only once web/api.js has run.
+html = must(html, '<html lang="en" dir="ltr">', '<html lang="en" dir="ltr" class="web">', 'html tag');
 html = must(html, '<link rel="stylesheet" href="styles.css">', '<link rel="stylesheet" href="styles.css">\n  <link rel="stylesheet" href="web.css">', 'stylesheet');
 html = must(html, '<script src="hijri.js"></script>', '<script src="web-api.js"></script>\n  <script src="hijri.js"></script>', 'scripts');
 fs.writeFileSync(path.join(out, 'index.html'), html);

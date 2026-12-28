@@ -222,4 +222,13 @@ module.exports = {
   remindBody1: "Lütfen işinizi kaydedin ve yaptığınız şeyi bırakın.",
   remindBody2: "Abdest alın ve namaza hazırlanın.",
   remindOk: "Hazırlanıyorum",
+  tabQibla: "Kıble bulucu",
+  qiblaTurnLeft: "Sola dönün",
+  qiblaTurnRight: "Sağa dönün",
+  qiblaFound: "Kıbleye dönüksünüz",
+  qiblaAllow: "Pusulayı aç",
+  qiblaHint: "Telefonu düz tutun ve Kâbe işareti en üste gelene kadar dönün. Yön yanlış görünüyorsa telefonu metalden uzakta 8 çizerek hareket ettirin.",
+  qiblaNoCompass: "Bu cihazda pusula yok. Resim, kuzey üstte olacak şekilde kıbleyi gösterir.",
+  qiblaBlocked: "Bu sayfada pusulaya izin verilmedi. Tarayıcı ayarlarından “Hareket ve Yön” iznini verip yeniden deneyin.",
+  qiblaOpen: "Kıble bulucuyu açmak için dokunun",
 };

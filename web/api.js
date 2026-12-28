@@ -7,6 +7,7 @@
 // scripts/build-web.js bundles this file into web-api.js.
 const Anthropic = require('@anthropic-ai/sdk');
 const prayer = require('../src/prayer');
+const magnetic = require('./magnetic');
 const i18n = require('../src/i18n');
 const pkg = require('../package.json');
 
@@ -77,6 +78,9 @@ function publicState() {
     methods: prayer.METHODS,
     resolvedMethod: settings.location ? prayer.resolveMethod(settings.method, settings.location.countryCode) : null,
     qibla: settings.location ? prayer.qibla(settings.location) : null,
+    // A phone's compass points to magnetic north, the Qibla is counted from true north:
+    // the Qibla finder adds the difference between the two at this place.
+    declination: settings.location ? magnetic.declination(settings.location.lat, settings.location.lon) : 0,
     version: pkg.version,
     seeThrough: false,
     weather: settings.tempUnit !== 'off' && weather && weather.place === placeKey() ? { c: weather.c, code: weather.code, day: weather.day } : null,

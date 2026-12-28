@@ -229,6 +229,15 @@ const en = {
   remindBody1: "Please save your work and close what you are doing.",
   remindBody2: "Go and make wudu, and get ready for the prayer.",
   remindOk: "I am getting ready",
+  tabQibla: "Qibla finder",
+  qiblaTurnLeft: "Turn left",
+  qiblaTurnRight: "Turn right",
+  qiblaFound: "You are facing the Qibla",
+  qiblaAllow: "Turn on the compass",
+  qiblaHint: "Hold the phone flat and turn until the Kaaba is at the top. If the direction looks wrong, move the phone in a figure of eight, away from metal.",
+  qiblaNoCompass: "This device has no compass. The picture shows the Qibla with north at the top.",
+  qiblaBlocked: "The compass is not allowed for this page. Allow “Motion & Orientation” in the browser settings and try again.",
+  qiblaOpen: "Tap to open the Qibla finder",
 };
 
 const nl = {
@@ -456,6 +465,15 @@ const nl = {
   remindBody1: "Sla je werk op en sluit af waar je mee bezig bent.",
   remindBody2: "Ga de woedoe doen en bereid je voor op het gebed.",
   remindOk: "Ik maak me klaar",
+  tabQibla: "Qibla-kompas",
+  qiblaTurnLeft: "Draai naar links",
+  qiblaTurnRight: "Draai naar rechts",
+  qiblaFound: "Je staat naar de Qibla gericht",
+  qiblaAllow: "Kompas aanzetten",
+  qiblaHint: "Houd de telefoon plat en draai tot de Kaaba bovenaan staat. Klopt de richting niet? Beweeg de telefoon dan in een achtje, uit de buurt van metaal.",
+  qiblaNoCompass: "Dit apparaat heeft geen kompas. De tekening toont de Qibla met het noorden bovenaan.",
+  qiblaBlocked: "Het kompas is voor deze pagina niet toegestaan. Sta ‘Beweging en richting’ toe in de instellingen van de browser en probeer het opnieuw.",
+  qiblaOpen: "Tik om het Qibla-kompas te openen",
 };
 
 const ug = {
@@ -683,6 +701,15 @@ const ug = {
   remindBody1: "خىزمىتىڭىزنى ساقلاپ، قىلىۋاتقان ئىشىڭىزنى توختىتىڭ.",
   remindBody2: "تاھارەت ئېلىپ، نامازغا تەييارلىنىڭ.",
   remindOk: "تەييارلىنىۋاتىمەن",
+  tabQibla: "قىبلە تېپىش",
+  qiblaTurnLeft: "سولغا بۇرۇلۇڭ",
+  qiblaTurnRight: "ئوڭغا بۇرۇلۇڭ",
+  qiblaFound: "قىبلىگە يۈزلەندىڭىز",
+  qiblaAllow: "كومپاسنى ئېچىش",
+  qiblaHint: "تېلېفوننى تۈز تۇتۇپ، كەبە بەلگىسى ئۈستىگە كەلگۈچە بۇرۇلۇڭ. يۆنىلىش خاتا كۆرۈنسە، تېلېفوننى مېتالدىن يىراقتا 8 شەكلىدە ھەرىكەتلەندۈرۈڭ.",
+  qiblaNoCompass: "بۇ ئۈسكۈنىدە كومپاس يوق. رەسىمدە شىمال ئۈستىدە، قىبلە يۆنىلىشى كۆرسىتىلدى.",
+  qiblaBlocked: "بۇ بەتتە كومپاس ئىشلىتىشكە رۇخسەت قىلىنمىغان. توركۆرگۈ تەڭشىكىدىن «ھەرىكەت ۋە يۆنىلىش» كە رۇخسەت قىلىپ، قايتا سىناڭ.",
+  qiblaOpen: "قىبلە تېپىشنى ئېچىش ئۈچۈن چېكىڭ",
 };
 
 const LANGS = {

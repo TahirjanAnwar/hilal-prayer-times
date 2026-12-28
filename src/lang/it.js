@@ -222,4 +222,13 @@ module.exports = {
   remindBody1: "Salva il tuo lavoro e chiudi quello che stai facendo.",
   remindBody2: "Vai a fare il wudu e preparati per la preghiera.",
   remindOk: "Mi sto preparando",
+  tabQibla: "Bussola Qibla",
+  qiblaTurnLeft: "Gira a sinistra",
+  qiblaTurnRight: "Gira a destra",
+  qiblaFound: "Sei rivolto verso la Qibla",
+  qiblaAllow: "Attiva la bussola",
+  qiblaHint: "Tieni il telefono in piano e gira finché la Kaaba non è in alto. Se la direzione sembra sbagliata, muovi il telefono disegnando un otto, lontano dal metallo.",
+  qiblaNoCompass: "Questo dispositivo non ha la bussola. Il disegno mostra la Qibla con il nord in alto.",
+  qiblaBlocked: "La bussola non è consentita per questa pagina. Consenti «Movimento e orientamento» nelle impostazioni del browser e riprova.",
+  qiblaOpen: "Tocca per aprire la bussola Qibla",
 };

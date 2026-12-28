@@ -222,4 +222,13 @@ module.exports = {
   remindBody1: "Simpan pekerjaan Anda dan hentikan apa yang sedang Anda lakukan.",
   remindBody2: "Ambillah wudu dan bersiaplah untuk salat.",
   remindOk: "Saya bersiap",
+  tabQibla: "Arah Kiblat",
+  qiblaTurnLeft: "Putar ke kiri",
+  qiblaTurnRight: "Putar ke kanan",
+  qiblaFound: "Anda menghadap kiblat",
+  qiblaAllow: "Nyalakan kompas",
+  qiblaHint: "Pegang ponsel mendatar dan berputarlah sampai tanda Ka’bah berada di atas. Jika arahnya tampak salah, gerakkan ponsel membentuk angka 8, jauh dari logam.",
+  qiblaNoCompass: "Perangkat ini tidak memiliki kompas. Gambar menunjukkan kiblat dengan utara di atas.",
+  qiblaBlocked: "Kompas tidak diizinkan untuk halaman ini. Izinkan “Gerakan & Orientasi” di pengaturan peramban, lalu coba lagi.",
+  qiblaOpen: "Ketuk untuk membuka kompas kiblat",
 };

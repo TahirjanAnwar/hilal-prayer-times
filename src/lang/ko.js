@@ -222,4 +222,13 @@ module.exports = {
   remindBody1: "작업을 저장하고 하던 일을 마무리하세요.",
   remindBody2: "우두를 하고 예배를 준비하세요.",
   remindOk: "준비할게요",
+  tabQibla: "키블라 나침반",
+  qiblaTurnLeft: "왼쪽으로 도세요",
+  qiblaTurnRight: "오른쪽으로 도세요",
+  qiblaFound: "키블라를 향하고 있습니다",
+  qiblaAllow: "나침반 켜기",
+  qiblaHint: "휴대폰을 평평하게 들고 카바 표시가 위에 올 때까지 도세요. 방향이 이상하면 금속에서 떨어져 휴대폰을 8자 모양으로 움직이세요.",
+  qiblaNoCompass: "이 기기에는 나침반이 없습니다. 그림은 북쪽을 위로 하여 키블라를 보여 줍니다.",
+  qiblaBlocked: "이 페이지에서 나침반이 허용되지 않았습니다. 브라우저 설정에서 ‘동작 및 방향’을 허용한 뒤 다시 시도하세요.",
+  qiblaOpen: "눌러서 키블라 나침반 열기",
 };

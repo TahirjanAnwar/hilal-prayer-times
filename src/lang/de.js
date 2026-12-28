@@ -222,4 +222,13 @@ module.exports = {
   remindBody1: "Bitte speichere deine Arbeit und beende, was du gerade tust.",
   remindBody2: "Mach Wudu und bereite dich auf das Gebet vor.",
   remindOk: "Ich mache mich bereit",
+  tabQibla: "Qibla-Kompass",
+  qiblaTurnLeft: "Nach links drehen",
+  qiblaTurnRight: "Nach rechts drehen",
+  qiblaFound: "Du blickst zur Qibla",
+  qiblaAllow: "Kompass einschalten",
+  qiblaHint: "Halte das Handy flach und dreh dich, bis die Kaaba oben steht. Stimmt die Richtung nicht, bewege das Handy in einer Acht, fern von Metall.",
+  qiblaNoCompass: "Dieses Gerät hat keinen Kompass. Das Bild zeigt die Qibla mit Norden oben.",
+  qiblaBlocked: "Der Kompass ist für diese Seite nicht erlaubt. Erlaube „Bewegung und Ausrichtung“ in den Browser-Einstellungen und versuche es erneut.",
+  qiblaOpen: "Tippen, um den Qibla-Kompass zu öffnen",
 };

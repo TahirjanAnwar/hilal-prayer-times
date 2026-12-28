@@ -607,3 +607,39 @@ body.remind .lock-count { font-size: 96px; margin-bottom: 0; color: var(--accent
 .remind-time { color: var(--muted); font-size: 22px; font-variant-numeric: tabular-nums; margin-bottom: 26px; }
 .remind-text { font-size: 24px; line-height: 1.5; margin: 6px 0; }
 .remind-ok { margin-top: 30px; font-size: 20px; padding: 12px 34px; border-radius: 14px; }
+
+/* ---------- Settings: sections that open and close ---------- */
+/* Each card is a heading with its settings folded away under it. The body is a grid row
+   that grows from 0fr to 1fr, which animates to the height of whatever is inside. While it
+   is closed its content is also taken out of reach of the keyboard and screen readers. */
+#view-settings { overflow-anchor: none; }
+.card.acc { padding: 0; }
+.card .acc-h { margin: 0; font-size: 13.5px; }
+.acc-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+  padding: 13px 14px; background: none; border: 0; border-radius: 14px; text-align: start;
+  font-weight: 600; letter-spacing: inherit; -webkit-tap-highlight-color: transparent;
+}
+.acc-btn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-bottom: 4px; margin-bottom: -4px; }
+.acc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.acc-chev {
+  flex: none; width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.acc-btn:hover .acc-chev, .acc.open .acc-chev { stroke: var(--accent); }
+.acc.open .acc-chev { transform: rotate(180deg); }
+.acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s cubic-bezier(0.3, 0, 0.2, 1); }
+.acc.open > .acc-body { grid-template-rows: 1fr; }
+.acc-in {
+  min-height: 0; overflow: hidden; padding: 0 14px; visibility: hidden; opacity: 0;
+  transition: opacity 0.18s ease, visibility 0s linear 0.3s;
+}
+.acc-in::after { content: ""; display: block; height: 14px; }
+.acc.open > .acc-body > .acc-in { visibility: visible; opacity: 1; transition: opacity 0.28s ease 0.06s, visibility 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .acc-body, .acc-in, .acc.open > .acc-body > .acc-in, .acc-chev { transition: none; }
+}
+
+/* The Qibla finder and the floating Ask AI button belong to the phone design (the web
+   version, web/web.css). The desktop app keeps Ask AI as a tab. */
+html:not(.web) :is(.tab[data-view="qibla"], .ai-fab) { display: none; }

@@ -222,4 +222,13 @@ module.exports = {
   remindBody1: "Lagre arbeidet ditt og avslutt det du holder på med.",
   remindBody2: "Gå og gjør wudu, og gjør deg klar til bønnen.",
   remindOk: "Jeg gjør meg klar",
+  tabQibla: "Qibla-kompass",
+  qiblaTurnLeft: "Snu til venstre",
+  qiblaTurnRight: "Snu til høyre",
+  qiblaFound: "Du står vendt mot qibla",
+  qiblaAllow: "Slå på kompasset",
+  qiblaHint: "Hold telefonen flatt og snu deg til Kaba er øverst. Hvis retningen virker feil, beveg telefonen i et åttetall, unna metall.",
+  qiblaNoCompass: "Denne enheten har ikke kompass. Bildet viser qibla med nord øverst.",
+  qiblaBlocked: "Kompasset er ikke tillatt for denne siden. Tillat «Bevegelse og orientering» i nettleserinnstillingene og prøv igjen.",
+  qiblaOpen: "Trykk for å åpne qibla-kompasset",
 };

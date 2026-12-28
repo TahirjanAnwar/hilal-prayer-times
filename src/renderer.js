@@ -356,7 +356,8 @@ function showBanner(id) {
   $('bannerText').textContent = t('timeFor', { p: t(id) });
   $('banner').hidden = false;
   clearTimeout(bannerTimer);
-  bannerTimer = setTimeout(() => { $('banner').hidden = true; }, 15 * 60000);
+  bannerTimer = setTimeout(() => { $('banner').hidden = true; fabPlace(); }, 15 * 60000);
+  fabPlace(); // the floating Ask AI button keeps clear of the banner
 }
 
 api.onPrayer(({ id, play }) => {
@@ -365,7 +366,7 @@ api.onPrayer(({ id, play }) => {
   syncAdhanUi();
 });
 api.onAdhanStop(stopAdhan);
-$('bannerStop').addEventListener('click', () => { stopAdhan(); $('banner').hidden = true; });
+$('bannerStop').addEventListener('click', () => { stopAdhan(); $('banner').hidden = true; fabPlace(); });
 $('testAdhan').addEventListener('click', () => (audio.paused ? playAdhan() : stopAdhan()));
 $('testFajr').addEventListener('click', () => (audio.paused ? playAdhan('fajr') : stopAdhan()));
 
@@ -901,19 +902,148 @@ $('lockMinutes').addEventListener('change', (e) => {
 $('alertsClear').addEventListener('click', () => api.familyClearAlerts());
 api.onFamily((f) => { if (state) { state.family = f; renderFamily(); } });
 
+// ---------- settings: sections that open and close ----------
+// One section is open at a time, and all are closed when the page starts. Opening one
+// usually closes another above it, which would pull the tapped heading away from under the
+// finger: while the animation runs, the list is scrolled along so that the heading stays
+// where it was, and moves up only as far as is needed to show the section that opens.
+const ACC_MS = 300; // the length of the animation in styles.css
+let accRun = 0;
+function accSet(card, open) {
+  card.classList.toggle('open', open);
+  card.querySelector('.acc-btn').setAttribute('aria-expanded', String(open));
+}
+function accToggle(card) {
+  const view = $('view-settings');
+  const btn = card.querySelector('.acc-btn');
+  const open = !card.classList.contains('open');
+  const top0 = btn.getBoundingClientRect().top;
+  for (const c of view.querySelectorAll('.acc.open')) if (c !== card) accSet(c, false);
+  accSet(card, open);
+  let lift = 0; // how far the heading has to move up for the open section to fit in the view
+  if (open) {
+    const box = view.getBoundingClientRect();
+    const full = btn.offsetHeight + card.querySelector('.acc-in').scrollHeight;
+    lift = Math.max(0, Math.min(top0 + full + 12 - box.bottom, top0 - box.top - 6));
+  }
+  const run = ++accRun;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = performance.now();
+  const step = (now) => {
+    if (run !== accRun) return;
+    const p = still ? 1 : Math.min(1, Math.max(0, now - start) / ACC_MS);
+    view.scrollTop += btn.getBoundingClientRect().top - (top0 - lift * (1 - (1 - p) ** 3));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+document.querySelectorAll('#view-settings .acc-btn').forEach((b) => b.addEventListener('click', () => accToggle(b.closest('.acc'))));
+// Scrolling by hand takes over from the scrolling described above.
+for (const ev of ['wheel', 'touchmove']) $('view-settings').addEventListener(ev, () => { accRun++; }, { passive: true });
+
+// ---------- Ask AI as a floating button (phone design) ----------
+// In the web version the Ask AI tab makes room for the Qibla finder, and Ask AI is a round
+// button over the page. It can be dragged to any place above the tab bar; a tap opens Ask AI.
+// The place is kept as parts (0 to 1) of the room it can move in, so that it stays in the
+// same corner when the window changes size. Until it has been moved it sits in the top
+// corner under the header, at the end of the line.
+const WEB = document.documentElement.classList.contains('web');
+const fab = $('aiFab');
+const FAB_KEY = 'hilalAiFab';
+let fabPos = null;
+let fabDrag = null;
+let fabMoved = false;
+try {
+  const p = JSON.parse(localStorage.getItem(FAB_KEY));
+  if (p && [p.x, p.y].every((n) => typeof n === 'number' && n >= 0 && n <= 1)) fabPos = { x: p.x, y: p.y };
+} catch { /* first visit, or storage is blocked */ }
+
+function fabRoom() {
+  const body = document.body.getBoundingClientRect();
+  const head = document.querySelector('.top');
+  const pad = parseFloat(getComputedStyle(head).paddingTop) || 0; // more than 12px only for a notch
+  // While the adhan banner shows, the button keeps below it: its Stop button must stay free.
+  const banner = $('banner').hidden ? 0 : $('banner').getBoundingClientRect().bottom - body.top;
+  const m = 8;
+  const x1 = body.width - fab.offsetWidth - m;
+  const y0 = Math.max(pad > 12 ? pad : 0, banner) + m;
+  const y1 = document.querySelector('.tabs').getBoundingClientRect().top - body.top - fab.offsetHeight - m;
+  const under = Math.max(head.getBoundingClientRect().bottom - body.top, banner) + 6;
+  return { x0: m, x1: Math.max(m, x1), y0, y1: Math.max(y0, y1), under };
+}
+function fabPlace() {
+  if (!WEB) return;
+  const show = currentView !== 'ai' && currentView !== 'settings'; // in Settings it would sit on the switches
+  fab.hidden = !show;
+  if (!show || fabDrag) return;
+  const r = fabRoom();
+  const x = fabPos ? r.x0 + fabPos.x * (r.x1 - r.x0) : (document.documentElement.dir === 'rtl' ? r.x0 : r.x1);
+  const y = fabPos ? r.y0 + fabPos.y * (r.y1 - r.y0) : Math.min(r.y1, r.under);
+  fab.style.left = `${Math.round(x)}px`;
+  fab.style.top = `${Math.round(y)}px`;
+}
+fab.addEventListener('pointerdown', (e) => {
+  fabMoved = false;
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  fabDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, left: fab.offsetLeft, top: fab.offsetTop, moved: false };
+  try { fab.setPointerCapture(e.pointerId); } catch { /* the pointer is already gone */ }
+});
+fab.addEventListener('pointermove', (e) => {
+  const d = fabDrag;
+  if (!d || e.pointerId !== d.id) return;
+  const dx = e.clientX - d.x;
+  const dy = e.clientY - d.y;
+  if (!d.moved && Math.hypot(dx, dy) < 6) return; // a tap may wobble a little
+  d.moved = true;
+  fab.classList.add('drag');
+  const r = fabRoom();
+  const x = Math.min(r.x1, Math.max(r.x0, d.left + dx));
+  const y = Math.min(r.y1, Math.max(r.y0, d.top + dy));
+  fab.style.left = `${x}px`;
+  fab.style.top = `${y}px`;
+  fabPos = { x: (x - r.x0) / Math.max(1, r.x1 - r.x0), y: (y - r.y0) / Math.max(1, r.y1 - r.y0) };
+});
+for (const ev of ['pointerup', 'pointercancel']) {
+  fab.addEventListener(ev, (e) => {
+    const d = fabDrag;
+    if (!d || e.pointerId !== d.id) return;
+    fabDrag = null;
+    fab.classList.remove('drag');
+    if (!d.moved) return;
+    fabMoved = true; // the click that may follow a drag must not open Ask AI
+    setTimeout(() => { fabMoved = false; }, 400);
+    try { localStorage.setItem(FAB_KEY, JSON.stringify(fabPos)); } catch { /* kept for this visit only */ }
+  });
+}
+fab.addEventListener('click', () => { if (fabMoved) fabMoved = false; else showView('ai'); });
+window.addEventListener('resize', fabPlace);
+// The page under the header changes height when the banner comes or goes.
+if (WEB && window.ResizeObserver) new ResizeObserver(() => { if (state) fabPlace(); }).observe(document.querySelector('main'));
+
 // ---------- navigation & state ----------
 async function showView(name, force) {
   const f = state.family;
   if (!force && name === 'settings' && f.role === 'child' && !(await askPin(t('gateChild')))) return;
   if (!force && name === 'family' && f.role === 'parent' && !(await askPin(t('gateParent')))) return;
   currentView = name;
-  for (const v of ['times', 'quran', 'ai', 'family', 'settings']) $(`view-${v}`).hidden = v !== name;
+  for (const v of ['times', 'quran', 'qibla', 'ai', 'family', 'settings']) $(`view-${v}`).hidden = v !== name;
   quranOnView(name);
+  qiblaOnView(name);
+  fabPlace();
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.view === name));
   if (name === 'ai') input.focus();
 }
 document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => showView(b.dataset.view)));
-$('locBtn').addEventListener('click', async () => { await showView('settings'); if (currentView === 'settings') $('cityInput').focus(); });
+// The place name in the header goes to Settings with the Location section open.
+$('locBtn').addEventListener('click', async () => {
+  await showView('settings');
+  if (currentView !== 'settings') return;
+  const view = $('view-settings');
+  accRun++;
+  for (const c of view.querySelectorAll('.acc')) accSet(c, c.contains($('cityInput')));
+  view.scrollTop = 0;
+  $('cityInput').focus({ preventScroll: true });
+});
 
 function setState(next) {
   state = next;
@@ -926,6 +1056,10 @@ function setState(next) {
   applyTheme();
   loadTimes();
   quranOnState();
+  qiblaOnState();
+  fab.title = t('tabAi');
+  fab.setAttribute('aria-label', t('tabAi'));
+  fabPlace();
 }
 api.onState(setState);
 

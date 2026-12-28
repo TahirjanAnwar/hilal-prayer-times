@@ -222,4 +222,13 @@ module.exports = {
   remindBody1: "Guarda tu trabajo y cierra lo que estás haciendo.",
   remindBody2: "Ve a hacer el wudu y prepárate para la oración.",
   remindOk: "Me estoy preparando",
+  tabQibla: "Brújula Qibla",
+  qiblaTurnLeft: "Gira a la izquierda",
+  qiblaTurnRight: "Gira a la derecha",
+  qiblaFound: "Estás mirando hacia la Qibla",
+  qiblaAllow: "Activar la brújula",
+  qiblaHint: "Sujeta el teléfono en horizontal y gira hasta que la Kaaba quede arriba. Si la dirección parece incorrecta, mueve el teléfono formando un ocho, lejos de metales.",
+  qiblaNoCompass: "Este dispositivo no tiene brújula. El dibujo muestra la Qibla con el norte arriba.",
+  qiblaBlocked: "La brújula no está permitida en esta página. Permite «Movimiento y orientación» en los ajustes del navegador y vuelve a intentarlo.",
+  qiblaOpen: "Toca para abrir la brújula Qibla",
 };

@@ -83,6 +83,37 @@
       </div>
     </section>
 
+    <!-- Qibla finder (phone design) -->
+    <section class="view" id="view-qibla" hidden>
+      <svg class="qb-dial" id="qbDial" viewBox="0 0 300 300" aria-hidden="true">
+        <circle class="qb-ring" cx="150" cy="150" r="118"/>
+        <g id="qbRose">
+          <circle class="qb-ticks" cx="150" cy="150" r="106" pathLength="360"/>
+          <circle class="qb-ticks big" cx="150" cy="150" r="103.5" pathLength="360"/>
+          <path class="qb-north" d="M150 58l7.5 16h-15z"/>
+          <g id="qbKaaba">
+            <path class="qb-needle" d="M150 50l7 100h-14z"/>
+            <circle class="qb-mark" cx="150" cy="32" r="17"/>
+            <g id="qbCube">
+              <rect class="qb-cube" x="141" y="23.5" width="18" height="17.5" rx="2"/>
+              <rect class="qb-band" x="141" y="27.5" width="18" height="3"/>
+              <rect class="qb-band" x="152.5" y="34" width="3.5" height="7"/>
+            </g>
+          </g>
+        </g>
+        <path class="qb-top" d="M150 14l-8.5-13h17z"/>
+        <circle class="qb-hub" cx="150" cy="150" r="7"/>
+      </svg>
+      <div class="qb-status" id="qbStatus" dir="ltr">
+        <svg class="qb-ico" id="qbIcoL" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        <span id="qbMsg" dir="auto"><span id="qbText"></span> <span class="qb-deg" id="qbDeg" dir="ltr"></span></span>
+        <svg class="qb-ico" id="qbIcoR" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+      <div class="qb-sub" id="qbSub"></div>
+      <button type="button" class="primary" id="qbAllow" data-i18n="qiblaAllow" hidden></button>
+      <p class="muted small qb-hint" id="qbHint"></p>
+    </section>
+
     <!-- AI assistant -->
     <section class="view" id="view-ai" hidden>
       <div class="chat" id="chat"></div>
@@ -96,183 +127,201 @@
 
     <!-- Settings -->
     <section class="view" id="view-settings" hidden>
-      <div class="card">
-        <h2 data-i18n="location"></h2>
-        <div class="line"><span class="muted" data-i18n="current"></span><span id="setLoc"></span></div>
-        <button type="button" class="ghost wide" id="autoLoc" data-i18n="detectAuto"></button>
-        <form class="search" id="citySearch">
-          <input type="text" id="cityInput" data-i18n-ph="searchCity">
-          <button type="submit" class="primary" data-i18n="search"></button>
-        </form>
-        <div class="results" id="cityResults"></div>
+      <div class="card acc" data-acc="location">
+        <h2 class="acc-h"><button type="button" class="acc-btn" id="accb-location" aria-expanded="false" aria-controls="acc-location"><span data-i18n="location"></span><svg class="acc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+        <div class="acc-body" id="acc-location" role="region" aria-labelledby="accb-location"><div class="acc-in">
+          <div class="line"><span class="muted" data-i18n="current"></span><span id="setLoc"></span></div>
+          <button type="button" class="ghost wide" id="autoLoc" data-i18n="detectAuto"></button>
+          <form class="search" id="citySearch">
+            <input type="text" id="cityInput" data-i18n-ph="searchCity">
+            <button type="submit" class="primary" data-i18n="search"></button>
+          </form>
+          <div class="results" id="cityResults"></div>
+        </div></div>
       </div>
 
-      <div class="card">
-        <h2 data-i18n="language"></h2>
-        <select id="language">
-          <option value="en">English</option>
-          <option value="ug">ئۇيغۇرچە</option>
-          <option value="nl">Nederlands</option>
-          <option value="tr">Türkçe</option>
-          <option value="de">Deutsch</option>
-          <option value="no">Norsk</option>
-          <option value="fr">Français</option>
-          <option value="ja">日本語</option>
-          <option value="ar">العربية</option>
-          <option value="ur">اردو</option>
-          <option value="hi">हिन्दी</option>
-          <option value="id">Bahasa Indonesia</option>
-          <option value="ru">Русский</option>
-          <option value="uz">Oʻzbekcha</option>
-          <option value="es">Español</option>
-          <option value="it">Italiano</option>
-          <option value="pt">Português</option>
-          <option value="ko">한국어</option>
-          <option value="fi">Suomi</option>
-          <option value="sv">Svenska</option>
-        </select>
-      </div>
-
-      <div class="card">
-        <h2 data-i18n="adhanSection"></h2>
-        <label class="line"><span data-i18n="playAdhan"></span><input type="checkbox" id="adhanEnabled"></label>
-        <label class="line"><span data-i18n="volume"></span><input type="range" id="volume" min="0" max="1" step="0.05"></label>
-        <label class="line"><span data-i18n="adhanFile"></span><select id="adhanChoice"></select></label>
-        <div class="btns">
-          <button type="button" class="ghost" id="pickAdhan" data-i18n="chooseFile"></button>
-          <button type="button" class="ghost" id="testAdhan" data-i18n="test"></button>
-        </div>
-        <div class="line"><span data-i18n="fajrAdhan"></span><button type="button" class="ghost" id="testFajr" data-i18n="test"></button></div>
-      </div>
-
-      <div class="card" id="remindCard">
-        <h2 data-i18n="remindSection"></h2>
-        <label class="line"><span data-i18n="remindShow"></span><input type="checkbox" id="remind"></label>
-        <label class="line"><span data-i18n="remindBefore"></span><select id="remindMinutes" dir="ltr"></select></label>
-        <div class="line"><span data-i18n="remindPreview"></span><button type="button" class="ghost" id="remindTest" data-i18n="test"></button></div>
-        <p class="muted small" data-i18n="remindHelp"></p>
-      </div>
-
-      <div class="card">
-        <h2 data-i18n="calculation"></h2>
-        <label class="line"><span data-i18n="method"></span><select id="method"></select></label>
-        <label class="line"><span data-i18n="asrMethod"></span>
-          <select id="madhab">
-            <option value="standard" data-i18n="asrStandard"></option>
-            <option value="hanafi" data-i18n="asrHanafi"></option>
+      <div class="card acc" data-acc="language">
+        <h2 class="acc-h"><button type="button" class="acc-btn" id="accb-language" aria-expanded="false" aria-controls="acc-language"><span data-i18n="language"></span><svg class="acc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+        <div class="acc-body" id="acc-language" role="region" aria-labelledby="accb-language"><div class="acc-in">
+          <select id="language">
+            <option value="en">English</option>
+            <option value="ug">ئۇيغۇرچە</option>
+            <option value="nl">Nederlands</option>
+            <option value="tr">Türkçe</option>
+            <option value="de">Deutsch</option>
+            <option value="no">Norsk</option>
+            <option value="fr">Français</option>
+            <option value="ja">日本語</option>
+            <option value="ar">العربية</option>
+            <option value="ur">اردو</option>
+            <option value="hi">हिन्दी</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ru">Русский</option>
+            <option value="uz">Oʻzbekcha</option>
+            <option value="es">Español</option>
+            <option value="it">Italiano</option>
+            <option value="pt">Português</option>
+            <option value="ko">한국어</option>
+            <option value="fi">Suomi</option>
+            <option value="sv">Svenska</option>
           </select>
-        </label>
-        <label class="line"><span data-i18n="jumaTime"></span><input type="time" id="jumaTime"></label>
-        <label class="line"><span data-i18n="hijriAdjust"></span>
-          <select id="hijriAdjust" dir="ltr">
-            <option value="-2">-2</option>
-            <option value="-1">-1</option>
-            <option value="0">0</option>
-            <option value="1">+1</option>
-            <option value="2">+2</option>
-          </select>
-        </label>
-        <p class="muted small" data-i18n="hijriAdjustHelp"></p>
-        <label class="line"><span data-i18n="timeFormat"></span>
-          <select id="hour12">
-            <option value="24" data-i18n="h24"></option>
-            <option value="12" data-i18n="h12"></option>
-          </select>
-        </label>
+        </div></div>
       </div>
 
-      <div class="card">
-        <h2 data-i18n="general"></h2>
-        <label class="line"><span data-i18n="theme"></span>
-          <select id="theme">
-            <option value="auto" data-i18n="themeAuto"></option>
-            <option value="system" data-i18n="themeSystem"></option>
-            <option value="day" data-i18n="themeDay"></option>
-            <option value="night" data-i18n="themeNight"></option>
-            <option value="relaxed" data-i18n="themeRelaxed"></option>
-            <option value="emerald" data-i18n="themeEmerald"></option>
-            <option value="glassDark" data-i18n="themeGlassDark"></option>
-            <option value="glassLight" data-i18n="themeGlassLight"></option>
-          </select>
-        </label>
-        <label class="line" id="glassLine" hidden>
-          <span><span data-i18n="glassTransparency"></span> <span class="muted" id="glassPct" dir="ltr"></span></span>
-          <input type="range" id="glass" min="0" max="100" step="5">
-        </label>
-        <label class="line"><span data-i18n="weatherTemp"></span>
-          <select id="tempUnit">
-            <option value="auto" data-i18n="auto"></option>
-            <option value="c">°C</option>
-            <option value="f">°F</option>
-            <option value="off" data-i18n="weatherOff"></option>
-          </select>
-        </label>
-        <label class="line"><span data-i18n="startup"></span><input type="checkbox" id="startup"></label>
-        <label class="line"><span data-i18n="widgetShow"></span><input type="checkbox" id="widget"></label>
-        <label class="line"><span data-i18n="widgetTop"></span><input type="checkbox" id="widgetTop"></label>
-        <label class="line"><span data-i18n="widgetHadith"></span><input type="checkbox" id="widgetHadith"></label>
-        <label class="line"><span data-i18n="hadithRefresh"></span><select id="hadithHours"></select></label>
-      </div>
-
-      <div class="card">
-        <h2 data-i18n="updatesSection"></h2>
-        <div class="line"><span id="updVersion"></span><button type="button" class="primary" id="updBtn" data-i18n="updateBtn"></button></div>
-        <label class="line"><span data-i18n="updAuto"></span><input type="checkbox" id="updateCheck"></label>
-        <p class="muted small" id="updMsg"></p>
-        <button type="button" class="ghost wide" id="updPage" data-i18n="updOpenPage" hidden></button>
-      </div>
-
-      <div class="card">
-        <h2 data-i18n="familySection"></h2>
-        <div id="famNone">
-          <p class="muted small" data-i18n="familyIntro"></p>
+      <div class="card acc" data-acc="adhanSection">
+        <h2 class="acc-h"><button type="button" class="acc-btn" id="accb-adhanSection" aria-expanded="false" aria-controls="acc-adhanSection"><span data-i18n="adhanSection"></span><svg class="acc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+        <div class="acc-body" id="acc-adhanSection" role="region" aria-labelledby="accb-adhanSection"><div class="acc-in">
+          <label class="line"><span data-i18n="playAdhan"></span><input type="checkbox" id="adhanEnabled"></label>
+          <label class="line"><span data-i18n="volume"></span><input type="range" id="volume" min="0" max="1" step="0.05"></label>
+          <label class="line"><span data-i18n="adhanFile"></span><select id="adhanChoice"></select></label>
           <div class="btns">
-            <button type="button" class="ghost" id="famParent" data-i18n="roleParentBtn"></button>
-            <button type="button" class="ghost" id="famChild" data-i18n="roleChildBtn"></button>
+            <button type="button" class="ghost" id="pickAdhan" data-i18n="chooseFile"></button>
+            <button type="button" class="ghost" id="testAdhan" data-i18n="test"></button>
           </div>
-          <p class="muted small" id="famWinOnly" data-i18n="childWinOnly"></p>
-          <form class="stack" id="famSetup" hidden>
-            <strong id="famSetupRole"></strong>
-            <input type="text" id="famName" maxlength="30" data-i18n-ph="childName">
-            <input type="password" inputmode="numeric" id="famPin1" data-i18n-ph="pinNew" dir="ltr" autocomplete="off">
-            <input type="password" inputmode="numeric" id="famPin2" data-i18n-ph="pinAgain" dir="ltr" autocomplete="off">
-            <p class="small err" id="famSetupMsg"></p>
-            <div class="btns">
-              <button type="button" class="ghost" id="famSetupCancel" data-i18n="cancel"></button>
-              <button type="submit" class="primary" data-i18n="save"></button>
-            </div>
-          </form>
-        </div>
-        <div id="famParentBox" hidden>
-          <div data-i18n="roleIsParent"></div>
-          <p class="muted small" data-i18n="firewallNote"></p>
-          <p class="small err" id="famLinkErr"></p>
-          <button type="button" class="ghost wide fam-off" data-i18n="familyOff"></button>
-        </div>
-        <div id="famChildBox" hidden>
-          <div id="famChildIs"></div>
-          <p class="muted small" id="famParentSeen"></p>
-          <form class="search" id="famRename">
-            <input type="text" id="famNameEdit" maxlength="30" data-i18n-ph="childName">
-            <button type="submit" class="ghost" data-i18n="save"></button>
-          </form>
-          <button type="button" class="ghost wide" id="famTest" data-i18n="testLock"></button>
-          <button type="button" class="ghost wide" id="famTm"></button>
-          <p class="muted small" id="famTmHelp"></p>
-          <button type="button" class="ghost wide" id="famQuit" data-i18n="quitApp"></button>
-          <button type="button" class="ghost wide fam-off" data-i18n="familyOff"></button>
-        </div>
+          <div class="line"><span data-i18n="fajrAdhan"></span><button type="button" class="ghost" id="testFajr" data-i18n="test"></button></div>
+        </div></div>
       </div>
 
-      <div class="card">
-        <h2 data-i18n="aiSection"></h2>
-        <div class="line"><span data-i18n="apiKey"></span><span class="muted" id="keyStatus"></span></div>
-        <form class="search" id="keyForm">
-          <input type="password" id="keyInput" autocomplete="off" placeholder="sk-ant-…" dir="ltr">
-          <button type="submit" class="primary" data-i18n="save"></button>
-        </form>
-        <button type="button" class="ghost wide" id="keyRemove" data-i18n="remove"></button>
-        <p class="muted small" data-i18n="apiKeyHelp"></p>
+      <div class="card acc" id="remindCard" data-acc="remindSection">
+        <h2 class="acc-h"><button type="button" class="acc-btn" id="accb-remindSection" aria-expanded="false" aria-controls="acc-remindSection"><span data-i18n="remindSection"></span><svg class="acc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+        <div class="acc-body" id="acc-remindSection" role="region" aria-labelledby="accb-remindSection"><div class="acc-in">
+          <label class="line"><span data-i18n="remindShow"></span><input type="checkbox" id="remind"></label>
+          <label class="line"><span data-i18n="remindBefore"></span><select id="remindMinutes" dir="ltr"></select></label>
+          <div class="line"><span data-i18n="remindPreview"></span><button type="button" class="ghost" id="remindTest" data-i18n="test"></button></div>
+          <p class="muted small" data-i18n="remindHelp"></p>
+        </div></div>
+      </div>
+
+      <div class="card acc" data-acc="calculation">
+        <h2 class="acc-h"><button type="button" class="acc-btn" id="accb-calculation" aria-expanded="false" aria-controls="acc-calculation"><span data-i18n="calculation"></span><svg class="acc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+        <div class="acc-body" id="acc-calculation" role="region" aria-labelledby="accb-calculation"><div class="acc-in">
+          <label class="line"><span data-i18n="method"></span><select id="method"></select></label>
+          <label class="line"><span data-i18n="asrMethod"></span>
+            <select id="madhab">
+              <option value="standard" data-i18n="asrStandard"></option>
+              <option value="hanafi" data-i18n="asrHanafi"></option>
+            </select>
+          </label>
+          <label class="line"><span data-i18n="jumaTime"></span><input type="time" id="jumaTime"></label>
+          <label class="line"><span data-i18n="hijriAdjust"></span>
+            <select id="hijriAdjust" dir="ltr">
+              <option value="-2">-2</option>
+              <option value="-1">-1</option>
+              <option value="0">0</option>
+              <option value="1">+1</option>
+              <option value="2">+2</option>
+            </select>
+          </label>
+          <p class="muted small" data-i18n="hijriAdjustHelp"></p>
+          <label class="line"><span data-i18n="timeFormat"></span>
+            <select id="hour12">
+              <option value="24" data-i18n="h24"></option>
+              <option value="12" data-i18n="h12"></option>
+            </select>
+          </label>
+        </div></div>
+      </div>
+
+      <div class="card acc" data-acc="general">
+        <h2 class="acc-h"><button type="button" class="acc-btn" id="accb-general" aria-expanded="false" aria-controls="acc-general"><span data-i18n="general"></span><svg class="acc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+        <div class="acc-body" id="acc-general" role="region" aria-labelledby="accb-general"><div class="acc-in">
+          <label class="line"><span data-i18n="theme"></span>
+            <select id="theme">
+              <option value="auto" data-i18n="themeAuto"></option>
+              <option value="system" data-i18n="themeSystem"></option>
+              <option value="day" data-i18n="themeDay"></option>
+              <option value="night" data-i18n="themeNight"></option>
+              <option value="relaxed" data-i18n="themeRelaxed"></option>
+              <option value="emerald" data-i18n="themeEmerald"></option>
+              <option value="glassDark" data-i18n="themeGlassDark"></option>
+              <option value="glassLight" data-i18n="themeGlassLight"></option>
+            </select>
+          </label>
+          <label class="line" id="glassLine" hidden>
+            <span><span data-i18n="glassTransparency"></span> <span class="muted" id="glassPct" dir="ltr"></span></span>
+            <input type="range" id="glass" min="0" max="100" step="5">
+          </label>
+          <label class="line"><span data-i18n="weatherTemp"></span>
+            <select id="tempUnit">
+              <option value="auto" data-i18n="auto"></option>
+              <option value="c">°C</option>
+              <option value="f">°F</option>
+              <option value="off" data-i18n="weatherOff"></option>
+            </select>
+          </label>
+          <label class="line"><span data-i18n="startup"></span><input type="checkbox" id="startup"></label>
+          <label class="line"><span data-i18n="widgetShow"></span><input type="checkbox" id="widget"></label>
+          <label class="line"><span data-i18n="widgetTop"></span><input type="checkbox" id="widgetTop"></label>
+          <label class="line"><span data-i18n="widgetHadith"></span><input type="checkbox" id="widgetHadith"></label>
+          <label class="line"><span data-i18n="hadithRefresh"></span><select id="hadithHours"></select></label>
+        </div></div>
+      </div>
+
+      <div class="card acc" data-acc="updatesSection">
+        <h2 class="acc-h"><button type="button" class="acc-btn" id="accb-updatesSection" aria-expanded="false" aria-controls="acc-updatesSection"><span data-i18n="updatesSection"></span><svg class="acc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+        <div class="acc-body" id="acc-updatesSection" role="region" aria-labelledby="accb-updatesSection"><div class="acc-in">
+          <div class="line"><span id="updVersion"></span><button type="button" class="primary" id="updBtn" data-i18n="updateBtn"></button></div>
+          <label class="line"><span data-i18n="updAuto"></span><input type="checkbox" id="updateCheck"></label>
+          <p class="muted small" id="updMsg"></p>
+          <button type="button" class="ghost wide" id="updPage" data-i18n="updOpenPage" hidden></button>
+        </div></div>
+      </div>
+
+      <div class="card acc" data-acc="familySection">
+        <h2 class="acc-h"><button type="button" class="acc-btn" id="accb-familySection" aria-expanded="false" aria-controls="acc-familySection"><span data-i18n="familySection"></span><svg class="acc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+        <div class="acc-body" id="acc-familySection" role="region" aria-labelledby="accb-familySection"><div class="acc-in">
+          <div id="famNone">
+            <p class="muted small" data-i18n="familyIntro"></p>
+            <div class="btns">
+              <button type="button" class="ghost" id="famParent" data-i18n="roleParentBtn"></button>
+              <button type="button" class="ghost" id="famChild" data-i18n="roleChildBtn"></button>
+            </div>
+            <p class="muted small" id="famWinOnly" data-i18n="childWinOnly"></p>
+            <form class="stack" id="famSetup" hidden>
+              <strong id="famSetupRole"></strong>
+              <input type="text" id="famName" maxlength="30" data-i18n-ph="childName">
+              <input type="password" inputmode="numeric" id="famPin1" data-i18n-ph="pinNew" dir="ltr" autocomplete="off">
+              <input type="password" inputmode="numeric" id="famPin2" data-i18n-ph="pinAgain" dir="ltr" autocomplete="off">
+              <p class="small err" id="famSetupMsg"></p>
+              <div class="btns">
+                <button type="button" class="ghost" id="famSetupCancel" data-i18n="cancel"></button>
+                <button type="submit" class="primary" data-i18n="save"></button>
+              </div>
+            </form>
+          </div>
+          <div id="famParentBox" hidden>
+            <div data-i18n="roleIsParent"></div>
+            <p class="muted small" data-i18n="firewallNote"></p>
+            <p class="small err" id="famLinkErr"></p>
+            <button type="button" class="ghost wide fam-off" data-i18n="familyOff"></button>
+          </div>
+          <div id="famChildBox" hidden>
+            <div id="famChildIs"></div>
+            <p class="muted small" id="famParentSeen"></p>
+            <form class="search" id="famRename">
+              <input type="text" id="famNameEdit" maxlength="30" data-i18n-ph="childName">
+              <button type="submit" class="ghost" data-i18n="save"></button>
+            </form>
+            <button type="button" class="ghost wide" id="famTest" data-i18n="testLock"></button>
+            <button type="button" class="ghost wide" id="famTm"></button>
+            <p class="muted small" id="famTmHelp"></p>
+            <button type="button" class="ghost wide" id="famQuit" data-i18n="quitApp"></button>
+            <button type="button" class="ghost wide fam-off" data-i18n="familyOff"></button>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="card acc" data-acc="aiSection">
+        <h2 class="acc-h"><button type="button" class="acc-btn" id="accb-aiSection" aria-expanded="false" aria-controls="acc-aiSection"><span data-i18n="aiSection"></span><svg class="acc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+        <div class="acc-body" id="acc-aiSection" role="region" aria-labelledby="accb-aiSection"><div class="acc-in">
+          <div class="line"><span data-i18n="apiKey"></span><span class="muted" id="keyStatus"></span></div>
+          <form class="search" id="keyForm">
+            <input type="password" id="keyInput" autocomplete="off" placeholder="sk-ant-…" dir="ltr">
+            <button type="submit" class="primary" data-i18n="save"></button>
+          </form>
+          <button type="button" class="ghost wide" id="keyRemove" data-i18n="remove"></button>
+          <p class="muted small" data-i18n="apiKeyHelp"></p>
+        </div></div>
       </div>
       <p class="muted small center" id="version"></p>
     </section>
@@ -341,9 +390,26 @@
     </div>
   </div>
 
+  <!-- Phone design: Ask AI floats over the page and can be dragged anywhere -->
+  <button type="button" class="ai-fab" id="aiFab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 7.2L8.1 3.8M14.4 7.2l2.1-2.9"/><rect x="4" y="7.2" width="16" height="12.8" rx="4.5"/><path d="M8.2 12.9q1.1-1.5 2.2 0M13.6 12.9q1.1-1.5 2.2 0M9.3 16q2.7 1.9 5.4 0"/></svg></button>
+
+  <!-- Phone design: a long press on the Qibla tab shows the direction here -->
+  <div class="qb-pop" id="qbPop" hidden>
+    <button type="button" class="qb-pop-card" id="qbPopCard">
+      <svg class="qb-mini" viewBox="0 0 64 64" aria-hidden="true">
+        <circle class="qb-ring" cx="32" cy="32" r="25"/>
+        <path class="qb-top" d="M32 8l-4.2-7h8.4z"/>
+        <g id="qbMini"><path class="qb-needle" d="M32 11l4 21h-8z"/><circle class="qb-mark" cx="32" cy="7" r="4.4"/></g>
+        <circle class="qb-hub" cx="32" cy="32" r="3.2"/>
+      </svg>
+      <span class="qb-pop-text"><strong id="qbPopMain" dir="auto"></strong><small id="qbPopSub"></small><small class="qb-pop-open" data-i18n="qiblaOpen"></small></span>
+    </button>
+  </div>
+
   <nav class="tabs">
     <button type="button" class="tab active" data-view="times"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M5 20.5v-5.2c0-4 4-5 7-8.3 3 3.3 7 4.3 7 8.3v5.2M10 20.5v-2.8a2 2 0 0 1 4 0v2.8M12 7V5.2"/><path d="M13.3 1.6a1.7 1.7 0 1 0 0 3 1.5 1.5 0 0 1 0-3z"/></svg><span data-i18n="tabTimes"></span></button>
     <button type="button" class="tab" data-view="quran"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13"/></svg><span data-i18n="tabQuran"></span></button>
+    <button type="button" class="tab" data-view="qibla"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.6 7.6l8.8 3-3.9 1.9-1.9 3.9z"/></svg><span data-i18n="tabQibla"></span></button>
     <button type="button" class="tab" data-view="ai"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11.5H10.5L6 20v-3.5H4z"/><path d="M12 7.8l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg><span data-i18n="tabAi"></span></button>
     <button type="button" class="tab" data-view="family" hidden><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.2" cy="9.2" r="2.4"/><path d="M16.5 14.3c2.6.3 4.5 2.7 4.5 5.7"/></svg><span data-i18n="tabFamily"></span></button>
     <button type="button" class="tab" data-view="settings"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-i18n="tabSettings"></span></button>
@@ -355,6 +421,7 @@
   <script src="weather.js"></script>
   <script src="quran-list.js"></script>
   <script src="quran.js"></script>
+  <script src="qibla.js"></script>
   <script src="renderer.js"></script>
   
 </body>

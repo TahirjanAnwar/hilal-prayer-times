@@ -222,4 +222,13 @@ module.exports = {
   remindBody1: "Tallenna työsi ja lopeta se, mitä olet tekemässä.",
   remindBody2: "Tee wudu ja valmistaudu rukoukseen.",
   remindOk: "Valmistaudun",
+  tabQibla: "Qibla-kompassi",
+  qiblaTurnLeft: "Käänny vasemmalle",
+  qiblaTurnRight: "Käänny oikealle",
+  qiblaFound: "Olet kääntynyt qiblaa kohti",
+  qiblaAllow: "Ota kompassi käyttöön",
+  qiblaHint: "Pidä puhelin vaakatasossa ja käänny, kunnes Kaaba on ylhäällä. Jos suunta näyttää väärältä, liikuta puhelinta kahdeksikon muotoisesti kaukana metallista.",
+  qiblaNoCompass: "Tässä laitteessa ei ole kompassia. Kuva näyttää qiblan, pohjoinen ylhäällä.",
+  qiblaBlocked: "Kompassia ei ole sallittu tälle sivulle. Salli ”Liike ja suunta” selaimen asetuksissa ja yritä uudelleen.",
+  qiblaOpen: "Avaa Qibla-kompassi napauttamalla",
 };
