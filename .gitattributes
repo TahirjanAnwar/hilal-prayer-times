@@ -1,0 +1,5 @@
+# The app's Update button compares every app file with its copy on GitHub, byte for byte.
+# Text files therefore keep LF line endings on every computer: a build made on Windows
+# then packs the same bytes that are in the repository, and a fresh install does not
+# see an update that is not there.
+* text=auto eol=lf
