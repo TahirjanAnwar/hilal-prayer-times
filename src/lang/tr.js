@@ -199,6 +199,8 @@ module.exports = {
   calendar: "Takvim",
   calMonth: "Ay",
   calTable: "Çizelge",
+  calGreg: "Miladi",
+  calHijri: "Hicri",
   close: "Kapat",
   themeEmerald: "Zümrüt",
   tabQuran: "Kur’an",

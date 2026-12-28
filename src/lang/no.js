@@ -199,6 +199,8 @@ module.exports = {
   calendar: "Kalender",
   calMonth: "Måned",
   calTable: "Tabell",
+  calGreg: "Gregoriansk",
+  calHijri: "Islamsk",
   close: "Lukk",
   themeEmerald: "Smaragd",
   tabQuran: "Koranen",

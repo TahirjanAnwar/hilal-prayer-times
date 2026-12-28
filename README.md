@@ -118,7 +118,7 @@ Some minutes before each prayer (15 by default; 5 to 60 can be chosen in Setting
 
 ## Qibla finder
 
-In the web version (the phone design) the tab bar has a Qibla finder in place of Ask AI. Ask AI is a round button there that floats over the page: drag it to any place above the tab bar, and it stays where you leave it.
+In the web version (the phone design) the tab bar has a Qibla finder in place of Ask AI; Ask AI is the round floating button there (see "Ask AI button" below).
 
 Tapping the Qibla tab opens a compass. The dial turns with the phone, the Kaaba mark sits on its rim, and the page says to turn left or right, and by how many degrees, until the mark is under the pointer at the top; then the compass turns green and the phone vibrates. Holding the tab down shows the same live direction in a small pop-up, without leaving the page you are on.
 
@@ -127,6 +127,12 @@ The Qibla direction is calculated from your place. A phone's compass points to m
 - An iPhone asks once whether the page may use "Motion & Orientation". Safari cannot vibrate from a web page, so on an iPhone finding the Qibla shows (green), but the phone does not vibrate.
 - A computer has no compass: it shows the direction on a dial with north at the top.
 - A phone's compass is only as good as its calibration. Hold the phone flat, away from metal, and move it in a figure of eight if the direction looks wrong.
+
+## Ask AI button
+
+Ask AI is also a round button with a robot face that floats over the page, in the desktop app (next to its Ask AI tab) and in the web version. Drag it to any place above the tab bar; a tap opens Ask AI.
+
+The button only rests where the page is empty. Let go of it over the logo, the app name, the countdown, a prayer time or any other text or picture, and it waits two seconds, with a soft ring around it, and then slides to the nearest free spot. It comes back to the place you chose whenever that place is free, and it moves out of the way when the page under it changes (another tab, the adhan banner). On a page that is full, such as the list of surahs, it rests on the empty part of a row, never on text; in the Quran reader it keeps to the line with the surah's name, outside the text that moves with the recitation. It is not shown on the Ask AI page and in Settings.
 
 ## Settings
 
@@ -139,5 +145,7 @@ Clicking the Ramadan line under the countdown opens a list of the coming days of
 ## Calendar
 
 The Islamic days list has a Calendar button. The calendar shows a month with the Gregorian and the Islamic date on every day; the listed Islamic days have a dot, the white days a ring, and the first day of an Islamic month is coloured. Choosing a day shows its prayer times below the month. The Timetable view shows the same month as a table with all prayer times, one row for each day, like the month sheet of a mosque.
+
+The switch at the top chooses whose months the calendar shows: Gregorian (January, February, …) or Hijri (Muharram, Safar, …). In the Hijri calendar a page is one Islamic month of 29 or 30 days: the large number is the Islamic day, the Gregorian day stands small with it, and the first day of a Gregorian month is coloured. The month view, the timetable, the arrows and the arrow keys work the same in both, and the app remembers which calendar and which view were used last.
 
 The times are calculated in the same way as on the Prayer times page (`computeRange` in `src/prayer.js`), so they follow the method, the Asr rule and the place from Settings. The week starts on the day that is usual for the language, and the Islamic dates follow the Hijri date adjustment.

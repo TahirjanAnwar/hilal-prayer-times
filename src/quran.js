@@ -2,7 +2,7 @@
 // each word as it is recited. The text, the translations and the word timings come from
 // Quran.com (fetched by the main process and kept on this computer after the first read);
 // the audio is streamed. Nothing here writes or changes a single word of the text.
-/* global QURAN_LIST, t, state, api, showView */
+/* global QURAN_LIST, t, state, api, showView, fabPlace */
 
 const q$ = (id) => document.getElementById(id);
 
@@ -64,6 +64,7 @@ function qShowReader(on) {
   q$('qHome').hidden = on;
   q$('qReader').hidden = !on;
   q$('view-quran').classList.toggle('reading', on);
+  fabPlace(); // the floating Ask AI button finds its place on the other page
 }
 
 function qClose() {
@@ -110,6 +111,7 @@ async function qOpen(ch, verse) {
     retry.type = 'button';
     retry.addEventListener('click', () => qOpen(ch, verse));
     body.append(qEl('p', 'q-msg', t('quranNeedsNet')), retry);
+    fabPlace();
     return;
   }
   q.data = data;
@@ -146,6 +148,7 @@ async function qOpen(ch, verse) {
   if (!vi) body.scrollTop = 0;
   q.startAt = qFrom(vi) / 1000;
   qPlayUi();
+  fabPlace(); // the text has come: the floating button keeps out of it
 }
 
 const qTime = (vi) => (q.data && q.data.times[q.data.verses[vi] && q.data.verses[vi].n]) || null;

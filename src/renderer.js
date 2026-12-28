@@ -246,6 +246,7 @@ async function loadTimes() {
   times = await api.getTimes();
   renderTimes();
   calendarOnTimes();
+  fabPlace();
 }
 
 function renderTimes() {
@@ -957,23 +958,56 @@ document.querySelectorAll('#view-settings .acc-btn').forEach((b) => b.addEventLi
 // Scrolling by hand takes over from the scrolling described above.
 for (const ev of ['wheel', 'touchmove']) $('view-settings').addEventListener(ev, () => { accRun++; }, { passive: true });
 
-// ---------- Ask AI as a floating button (phone design) ----------
-// In the web version the Ask AI tab makes room for the Qibla finder, and Ask AI is a round
-// button over the page. It can be dragged to any place above the tab bar; a tap opens Ask AI.
-// The place is kept as parts (0 to 1) of the room it can move in, so that it stays in the
-// same corner when the window changes size. Until it has been moved it sits in the top
-// corner under the header, at the end of the line.
-const WEB = document.documentElement.classList.contains('web');
+// ---------- Ask AI as a floating button ----------
+// Ask AI is also a round button with a robot face that floats over the page. It can be
+// dragged to any place above the tab bar; a tap opens Ask AI. (In the web version it stands
+// in for the Ask AI tab, which makes room there for the Qibla finder.)
+//
+// The button only rests where the page is empty. Its place is the free spot nearest to
+// "home": the place where the user let go of it, kept as parts (0 to 1) of the room it can
+// move in, so that it stays in the same corner when the window changes size. Until it has
+// been moved, home is the top corner under the header, at the end of the line.
+//   - Let go over something (the logo, a prayer time, the clock, a button), it waits two
+//     seconds and then slides to the nearest free spot.
+//   - When the page under it changes (another tab, another window size, the banner), it
+//     slides out of the way at once, and back home when that is free again.
+// The page scrolling under it does not move it. That is why, in the Quran reader, where the
+// text moves on with the recitation, it first looks for a place outside the text (in the
+// line with the surah's name).
 const fab = $('aiFab');
 const FAB_KEY = 'hilalAiFab';
-let fabPos = null;
+const FAB_WAIT = 2000; // how long it lies where the user let go of it
+const FAB_GAP = 8;     // the air it keeps around itself
+const FAB_STEP = 4;    // how finely the page is searched for a free spot
+const FAB_AIR = 6;     // on a full page it only moves to a place with this much more air
+// What a place must be clear of, from the best kind of place to the least good. The numbers
+// are the air around the button: to the parts where the text moves on by itself (0: its rim
+// may touch them), to things that count as a whole, and to text and pictures. Where the
+// usual air is not to be had, half of it will do.
+const NONE = -Infinity;
+const FAB_GRADES = [
+  [0, FAB_GAP, FAB_GAP], [0, FAB_GAP / 2, FAB_GAP / 2], // on nothing, and no text will move under it
+  [NONE, FAB_GAP, FAB_GAP], [NONE, FAB_GAP / 2, FAB_GAP / 2], // on nothing
+  [NONE, NONE, FAB_GAP], [NONE, NONE, FAB_GAP / 2], // on the empty part of a row or a card: no text or picture under it
+];
+// What counts as a whole, with its empty parts: a prayer time's row, a button, a card.
+const FAB_BOX = 'button, a[href], select, .row, .card, .banner, table';
+// What is something to look at wherever it stands.
+const FAB_INK = 'img, svg, canvas, video, input, textarea';
+// Text that moves on by itself: the surah in the Quran reader, which follows the recitation.
+const FAB_MOVING = '.q-body';
+let fabHome = null;
 let fabDrag = null;
 let fabMoved = false;
+let fabShown = false; // it has a place on screen: from then on it slides instead of jumping
+let fabWait = 0;
+let fabGlide = 0;
 try {
   const p = JSON.parse(localStorage.getItem(FAB_KEY));
-  if (p && [p.x, p.y].every((n) => typeof n === 'number' && n >= 0 && n <= 1)) fabPos = { x: p.x, y: p.y };
+  if (p && [p.x, p.y].every((n) => typeof n === 'number' && n >= 0 && n <= 1)) fabHome = { x: p.x, y: p.y };
 } catch { /* first visit, or storage is blocked */ }
 
+// Where the button may be: left and top of its box, in the page's own measure.
 function fabRoom() {
   const body = document.body.getBoundingClientRect();
   const head = document.querySelector('.top');
@@ -987,21 +1021,173 @@ function fabRoom() {
   const under = Math.max(head.getBoundingClientRect().bottom - body.top, banner) + 6;
   return { x0: m, x1: Math.max(m, x1), y0, y1: Math.max(y0, y1), under };
 }
-function fabPlace() {
-  if (!WEB) return;
-  const show = currentView !== 'ai' && currentView !== 'settings'; // in Settings it would sit on the switches
-  fab.hidden = !show;
-  if (!show || fabDrag) return;
-  const r = fabRoom();
-  const x = fabPos ? r.x0 + fabPos.x * (r.x1 - r.x0) : (document.documentElement.dir === 'rtl' ? r.x0 : r.x1);
-  const y = fabPos ? r.y0 + fabPos.y * (r.y1 - r.y0) : Math.min(r.y1, r.under);
-  fab.style.left = `${Math.round(x)}px`;
-  fab.style.top = `${Math.round(y)}px`;
+
+// What is on the page now, as boxes in the page's own measure. `ink` is all that can be
+// read or looked at: every line of text, every picture, icon and field. `boxes` are the
+// things that count as a whole, `moving` the parts where the text moves on by itself. Only
+// what can be seen counts, not what is scrolled away; but a thing that is only invisible for
+// now (an arrow of the Qibla finder) keeps its place.
+function fabBlocks() {
+  const ink = [];
+  const boxes = [];
+  const moving = [];
+  const page = document.body.getBoundingClientRect();
+  const range = document.createRange();
+  const put = (list, r, clip) => {
+    const left = Math.max(r.left, clip.left);
+    const top = Math.max(r.top, clip.top);
+    const right = Math.min(r.right, clip.right);
+    const bottom = Math.min(r.bottom, clip.bottom);
+    if (right - left > 0.5 && bottom - top > 0.5) list.push({ left: left - page.left, top: top - page.top, right: right - page.left, bottom: bottom - page.top });
+  };
+  const walk = (node, clip) => {
+    if (node.nodeType === 3) {
+      if (!node.nodeValue.trim()) return;
+      range.selectNodeContents(node);
+      for (const r of range.getClientRects()) put(ink, r, clip);
+      return;
+    }
+    if (node.nodeType !== 1 || node === fab) return;
+    const r = node.getBoundingClientRect();
+    const seen = r.right > clip.left && r.left < clip.right && r.bottom > clip.top && r.top < clip.bottom;
+    if (!seen && r.width > 0 && r.height > 0) return; // scrolled away, with all that is in it
+    const cs = getComputedStyle(node);
+    if (cs.display === 'none') return;
+    if (node.matches(FAB_INK)) { put(ink, r, clip); return; }
+    if (node.matches(FAB_BOX)) put(boxes, r, clip);
+    if (node.matches(FAB_MOVING)) put(moving, r, clip);
+    // What scrolls or is cut off inside a box is not seen outside it.
+    if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') {
+      clip = { left: Math.max(clip.left, r.left), top: Math.max(clip.top, r.top), right: Math.min(clip.right, r.right), bottom: Math.min(clip.bottom, r.bottom) };
+      if (clip.right <= clip.left || clip.bottom <= clip.top) return;
+    }
+    for (const c of node.childNodes) walk(c, clip);
+  };
+  for (const root of [document.querySelector('.top'), $('banner'), $(`view-${currentView}`)]) {
+    if (root) walk(root, { left: page.left, top: page.top, right: page.right, bottom: page.bottom });
+  }
+  return { ink, boxes, moving };
 }
+
+// How far a point is from the nearest of the boxes in `list` (0: on one of them).
+function fabClear(list, cx, cy) {
+  let min = Infinity;
+  for (const b of list) {
+    const dx = cx < b.left ? b.left - cx : cx > b.right ? cx - b.right : 0;
+    const dy = cy < b.top ? b.top - cy : cy > b.bottom ? cy - b.bottom : 0;
+    const d = dx && dy ? Math.hypot(dx, dy) : dx + dy;
+    if (d < min) { min = d; if (!min) break; }
+  }
+  return min;
+}
+
+// How good a place is, from 0 (the best): the first line of FAB_GRADES it meets, or their
+// number where the button would cover a text or a picture. `air`: how far its rim is there
+// from the nearest text or picture (below zero: on it).
+function fabJudge(x, y, blocks) {
+  const r = fab.offsetWidth / 2;
+  const ink = fabClear(blocks.ink, x + r, y + r) - r;
+  const solid = Math.min(ink, fabClear(blocks.boxes, x + r, y + r) - r);
+  const moving = fabClear(blocks.moving, x + r, y + r) - r;
+  const grade = FAB_GRADES.findIndex(([m, s, i]) => moving >= m && solid >= s && ink >= i);
+  return { grade: grade < 0 ? FAB_GRADES.length : grade, air: ink };
+}
+
+// The best place for the button near (x, y): of the places with the best grade the page
+// has, the nearest; and on a page where it must cover something, the place where it covers
+// least (it leaves (x, y) only for a clearly emptier one).
+function fabFree(x, y, room, blocks) {
+  x = Math.min(room.x1, Math.max(room.x0, x));
+  y = Math.min(room.y1, Math.max(room.y0, y));
+  let best = { x, y, far: 0, ...fabJudge(x, y, blocks) };
+  if (!best.grade) return best;
+  const worst = FAB_GRADES.length;
+  for (let py = room.y0; py <= room.y1; py += FAB_STEP) {
+    for (let px = room.x0; px <= room.x1; px += FAB_STEP) {
+      const far = (px - x) * (px - x) + (py - y) * (py - y);
+      if (!best.grade && far >= best.far) continue; // a best place is known, and this one is farther
+      const here = fabJudge(px, py, blocks);
+      const better = here.grade !== best.grade ? here.grade < best.grade
+        : here.grade < worst ? far < best.far
+          : here.air > best.air + (best.far ? 0 : FAB_AIR);
+      if (better) best = { x: px, y: py, far, ...here };
+    }
+  }
+  return best;
+}
+
+// Where the button is, and putting it somewhere, in the page's own measure: from the outer
+// corner of the page, while `left` and `top` count from inside the page's border (the web
+// version on a wide screen has one). In the middle of a slide: where it is at that moment.
+function fabAt() {
+  const cs = getComputedStyle(fab);
+  return { x: (parseFloat(cs.left) || 0) + document.body.clientLeft, y: (parseFloat(cs.top) || 0) + document.body.clientTop };
+}
+function fabPut(x, y) {
+  fab.style.left = `${x - document.body.clientLeft}px`;
+  fab.style.top = `${y - document.body.clientTop}px`;
+}
+function fabMove(x, y, slide) {
+  clearTimeout(fabGlide);
+  fab.classList.toggle('glide', !!slide);
+  fabPut(Math.round(x), Math.round(y));
+  if (slide) fabGlide = setTimeout(() => fab.classList.remove('glide'), 700);
+}
+
+// Home, in the page's own measure.
+function fabWant(room) {
+  if (fabHome) return { x: room.x0 + fabHome.x * (room.x1 - room.x0), y: room.y0 + fabHome.y * (room.y1 - room.y0) };
+  return { x: document.documentElement.dir === 'rtl' ? room.x0 : room.x1, y: Math.min(room.y1, room.under) };
+}
+
+// Puts the button where it belongs on the page as it is now. `slide`: it glides there.
+function fabPlace(slide = true) {
+  if (!state) return;
+  const show = currentView !== 'ai' && currentView !== 'settings'; // in Settings it would sit on the switches
+  if (!show) { fab.hidden = true; fabShown = false; return; }
+  fab.hidden = false;
+  if (fabDrag || fabWait) return; // held, or still lying where the user let go of it
+  const room = fabRoom();
+  const want = fabWant(room);
+  const blocks = fabBlocks();
+  const to = fabFree(want.x, want.y, room, blocks);
+  if (fabShown) {
+    // It stays where it is when that place is as good and about as near to home: a line of
+    // text that became a little longer must not make it wander.
+    const at = fabAt();
+    const inRoom = at.x >= room.x0 - 1 && at.x <= room.x1 + 1 && at.y >= room.y0 - 1 && at.y <= room.y1 + 1;
+    const off = (p) => Math.hypot(p.x - want.x, p.y - want.y);
+    const now = inRoom ? fabJudge(at.x, at.y, blocks) : { grade: 99 };
+    if (now.grade < to.grade) return;
+    if (now.grade === to.grade && (now.grade === FAB_GRADES.length ? now.air + FAB_AIR >= to.air : off(at) <= off(to) + 12)) return;
+  }
+  fabMove(to.x, to.y, slide && fabShown);
+  fabShown = true;
+}
+
+// After the user let go of it: where it lies on something, it waits and then slides away.
+function fabRest() {
+  clearTimeout(fabWait);
+  fabWait = 0;
+  if (fab.hidden) return;
+  const room = fabRoom();
+  const at = fabAt();
+  const to = fabFree(at.x, at.y, room, fabBlocks());
+  if (Math.abs(to.x - at.x) < 1 && Math.abs(to.y - at.y) < 1) return;
+  fab.classList.add('wait');
+  fabWait = setTimeout(() => { fabWait = 0; fab.classList.remove('wait'); fabPlace(); }, FAB_WAIT);
+}
+
 fab.addEventListener('pointerdown', (e) => {
   fabMoved = false;
   if (e.pointerType === 'mouse' && e.button !== 0) return;
-  fabDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, left: fab.offsetLeft, top: fab.offsetTop, moved: false };
+  clearTimeout(fabWait);
+  fabWait = 0;
+  clearTimeout(fabGlide);
+  const at = fabAt(); // read before the slide is cut off: caught in the middle of one, it stops there
+  fab.classList.remove('wait', 'glide');
+  fabDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, left: Math.round(at.x), top: Math.round(at.y), moved: false };
+  fabMove(fabDrag.left, fabDrag.top, false);
   try { fab.setPointerCapture(e.pointerId); } catch { /* the pointer is already gone */ }
 });
 fab.addEventListener('pointermove', (e) => {
@@ -1015,9 +1201,8 @@ fab.addEventListener('pointermove', (e) => {
   const r = fabRoom();
   const x = Math.min(r.x1, Math.max(r.x0, d.left + dx));
   const y = Math.min(r.y1, Math.max(r.y0, d.top + dy));
-  fab.style.left = `${x}px`;
-  fab.style.top = `${y}px`;
-  fabPos = { x: (x - r.x0) / Math.max(1, r.x1 - r.x0), y: (y - r.y0) / Math.max(1, r.y1 - r.y0) };
+  fabPut(x, y);
+  fabHome = { x: (x - r.x0) / Math.max(1, r.x1 - r.x0), y: (y - r.y0) / Math.max(1, r.y1 - r.y0) };
 });
 for (const ev of ['pointerup', 'pointercancel']) {
   fab.addEventListener(ev, (e) => {
@@ -1025,16 +1210,21 @@ for (const ev of ['pointerup', 'pointercancel']) {
     if (!d || e.pointerId !== d.id) return;
     fabDrag = null;
     fab.classList.remove('drag');
+    fabRest();
     if (!d.moved) return;
     fabMoved = true; // the click that may follow a drag must not open Ask AI
     setTimeout(() => { fabMoved = false; }, 400);
-    try { localStorage.setItem(FAB_KEY, JSON.stringify(fabPos)); } catch { /* kept for this visit only */ }
+    try { localStorage.setItem(FAB_KEY, JSON.stringify(fabHome)); } catch { /* kept for this visit only */ }
   });
 }
 fab.addEventListener('click', () => { if (fabMoved) fabMoved = false; else showView('ai'); });
-window.addEventListener('resize', fabPlace);
-// The page under the header changes height when the banner comes or goes.
-if (WEB && window.ResizeObserver) new ResizeObserver(() => { if (state) fabPlace(); }).observe(document.querySelector('main'));
+window.addEventListener('resize', () => fabPlace(false));
+// The page changes under the button without a change of tab: the banner comes or goes, the
+// prayer times arrive, a surah opens.
+if (window.ResizeObserver) {
+  const watch = new ResizeObserver(() => fabPlace());
+  for (const part of document.querySelectorAll('.top, .top-text > *, main, main > .view > *')) watch.observe(part);
+}
 
 // ---------- navigation & state ----------
 async function showView(name, force) {

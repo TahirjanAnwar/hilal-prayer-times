@@ -397,6 +397,10 @@
   <!-- Calendar: a month with both dates on every day, and the month's prayer times as a table -->
   <div class="modal" id="calModal" hidden>
     <div class="card cal-card" role="dialog" aria-labelledby="calTitle">
+      <div class="cal-seg cal-kind">
+        <button type="button" id="calKindGreg" aria-pressed="true" data-i18n="calGreg"></button>
+        <button type="button" id="calKindHijri" aria-pressed="false" data-i18n="calHijri"></button>
+      </div>
       <div class="cal-top">
         <button type="button" class="cal-nav" id="calPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
         <div class="cal-title"><strong id="calTitle"></strong><small id="calSub"></small></div>
@@ -428,7 +432,7 @@
     </div>
   </div>
 
-  <!-- Phone design: Ask AI floats over the page and can be dragged anywhere -->
+  <!-- Ask AI floats over the page and can be dragged anywhere that is empty -->
   <button type="button" class="ai-fab" id="aiFab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 7.2L8.1 3.8M14.4 7.2l2.1-2.9"/><rect x="4" y="7.2" width="16" height="12.8" rx="4.5"/><path d="M8.2 12.9q1.1-1.5 2.2 0M13.6 12.9q1.1-1.5 2.2 0M9.3 16q2.7 1.9 5.4 0"/></svg></button>
 
   <!-- Phone design: a long press on the Qibla tab shows the direction here -->

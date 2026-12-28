@@ -642,9 +642,39 @@ body.remind .lock-count { font-size: 96px; margin-bottom: 0; color: var(--accent
   .acc-body, .acc-in, .acc.open > .acc-body > .acc-in, .acc-chev { transition: none; }
 }
 
-/* The Qibla finder and the floating Ask AI button belong to the phone design (the web
-   version, web/web.css). The desktop app keeps Ask AI as a tab. */
-html:not(.web) :is(.tab[data-view="qibla"], .ai-fab) { display: none; }
+/* The Qibla finder belongs to the phone design (the web version, web/web.css): a computer
+   has no compass. The desktop app has Ask AI both as a tab and as the floating button. */
+html:not(.web) .tab[data-view="qibla"] { display: none; }
+
+/* ---------- Ask AI as a floating button ---------- */
+/* A round button with a robot face that floats over the page and can be dragged to any place
+   above the tab bar. It only rests where the page is empty (see renderer.js): let go over
+   something, it waits two seconds, ringing softly, and then slides to the nearest free spot. */
+body:not(.lock):not(.widget) { position: relative; } /* the main window's page: the button's places are measured from its corner */
+.ai-fab {
+  position: absolute; z-index: 5; left: 0; top: 0; width: 50px; height: 50px; padding: 0;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--bg2); border: 1.5px solid var(--accent); color: var(--accent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  touch-action: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  -webkit-app-region: no-drag; /* it may lie over the bar the window is dragged by */
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.ai-fab svg { width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.ai-fab:hover { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4); }
+.ai-fab:active { transform: scale(0.94); }
+.ai-fab.drag { transform: scale(1.1); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); cursor: grabbing; }
+.ai-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ai-fab.glide { transition: transform 0.15s ease, box-shadow 0.15s ease, left 0.5s cubic-bezier(0.22, 1, 0.36, 1), top 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.ai-fab.wait::after {
+  content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--accent);
+  pointer-events: none; animation: fab-wait 1s ease-out infinite;
+}
+@keyframes fab-wait { from { opacity: 0.75; transform: scale(1); } to { opacity: 0; transform: scale(1.4); } }
+@media (prefers-reduced-motion: reduce) {
+  .ai-fab.glide { transition: none; }
+  .ai-fab.wait::after { animation: none; opacity: 0.5; }
+}
 
 /* ---------- Calendar (opened from the Islamic days list) ---------- */
 .cal-open { display: inline-flex; align-items: center; gap: 6px; margin-inline-end: auto; }
@@ -667,6 +697,8 @@ html:not(.web) :is(.tab[data-view="qibla"], .ai-fab) { display: none; }
 .cal-seg { display: flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--card); border: 1px solid var(--line); }
 .cal-seg button { border: 0; background: none; border-radius: 8px; padding: 5px 14px; font-size: 13px; color: var(--muted); }
 .cal-seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+/* Which calendar the months are of: the two halves of the card's first line. */
+.cal-kind button { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cal-today { padding: 5px 12px; font-size: 13px; }
 .cal-today.off { visibility: hidden; }
 /* The month or the table scrolls here when the window is short; the buttons stay in place. */
@@ -728,6 +760,13 @@ html:not(.web) :is(.tab[data-view="qibla"], .ai-fab) { display: none; }
   border-radius: 50%; background: var(--sun); vertical-align: middle;
 }
 .cal-tt .h.soft::after { background: none; border: 1px solid var(--sun); }
+/* In the Hijri calendar the Islamic date is the first number: the sign hangs at its corner. */
+.cal-tt .d b { position: relative; font-weight: inherit; }
+.cal-tt .d b:is(.mark, .soft)::after {
+  content: ""; position: absolute; top: 1px; inset-inline-start: 100%; margin-inline-start: 1px; box-sizing: border-box;
+  width: 4px; height: 4px; border-radius: 50%; background: var(--sun);
+}
+.cal-tt .d b.soft::after { background: none; border: 1px solid var(--sun); }
 .cal-tt .minor { color: var(--muted); }
 .cal-tt tr.today { background: var(--card-strong); }
 .cal-tt tr.today :is(th, td), .cal-tt tr.today .d span { color: var(--accent); font-weight: 600; }

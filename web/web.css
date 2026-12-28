@@ -15,28 +15,14 @@ html.web label.line:has(:is(#startup, #widget, #widgetTop, #widgetHadith, #hadit
 html.web .card:has(:is(#updBtn, #famNone, #remind)) { display: none !important; }
 
 /* ---------- phone design ---------- */
-/* The Qibla finder takes the place of the Ask AI tab; Ask AI becomes a round button that
-   floats over the page and can be dragged to any place above the tab bar. */
+/* The Qibla finder takes the place of the Ask AI tab; Ask AI is the round button that floats
+   over the page (its rules are in styles.css, the desktop app has it too). */
 html.web { --ok: #6fd69a; }
 html.web:is([data-theme="day"], [data-theme="relaxed"]) { --ok: #1b8a52; }
 html.web body { position: relative; }
 html.web .tab[data-view="ai"] { display: none; }
 html.web .tab { -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 html.web .tab.held { color: var(--accent); }
-
-.ai-fab {
-  position: absolute; z-index: 5; left: 0; top: 0; width: 50px; height: 50px; padding: 0;
-  display: grid; place-items: center; border-radius: 50%;
-  background: var(--bg2); border: 1.5px solid var(--accent); color: var(--accent);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
-  touch-action: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-.ai-fab svg { width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-.ai-fab:hover { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4); }
-.ai-fab:active { transform: scale(0.94); }
-.ai-fab.drag { transform: scale(1.1); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); cursor: grabbing; }
-.ai-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* The Qibla page: a compass dial that turns with the phone. The Kaaba mark sits on its rim
    at the Qibla direction; the user turns until the mark is under the pointer at the top. */

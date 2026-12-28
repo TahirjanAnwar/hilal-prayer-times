@@ -199,6 +199,8 @@ module.exports = {
   calendar: "달력",
   calMonth: "월",
   calTable: "시간표",
+  calGreg: "그레고리력",
+  calHijri: "이슬람력",
   close: "닫기",
   themeEmerald: "에메랄드",
   tabQuran: "꾸란",

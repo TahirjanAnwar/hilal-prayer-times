@@ -200,6 +200,8 @@ module.exports = {
   calendar: "کیلنڈر",
   calMonth: "مہینہ",
   calTable: "جدول",
+  calGreg: "عیسوی",
+  calHijri: "ہجری",
   close: "بند کریں",
   themeEmerald: "زمرد",
   tabQuran: "قرآن",

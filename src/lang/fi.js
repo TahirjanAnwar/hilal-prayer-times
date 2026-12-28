@@ -199,6 +199,8 @@ module.exports = {
   calendar: "Kalenteri",
   calMonth: "Kuukausi",
   calTable: "Aikataulu",
+  calGreg: "Gregoriaaninen",
+  calHijri: "Islamilainen",
   close: "Sulje",
   themeEmerald: "Smaragdi",
   tabQuran: "Koraani",
