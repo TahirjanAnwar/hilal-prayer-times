@@ -8,7 +8,7 @@
   });
   const hijri = (ms) => {
     const o = {};
-    for (const p of hijriFmt.formatToParts(new Date(ms))) if (p.type === 'day' || p.type === 'month') o[p.type] = parseInt(p.value, 10);
+    for (const p of hijriFmt.formatToParts(new Date(ms))) if (p.type === 'day' || p.type === 'month' || p.type === 'year') o[p.type] = parseInt(p.value, 10);
     return o;
   };
 
@@ -68,5 +68,13 @@
     return value;
   }
 
-  window.HIJRI = { ramadan, noon, upcoming };
+  // The listed days that fall on an Islamic date ({ month, day }): their name keys.
+  function eventsOn(h) {
+    const ids = EVENTS.filter(([, month, day]) => h.month === month && h.day === day).map(([id]) => id);
+    if (h.day >= 13 && h.day <= 15 && h.month !== 9 && h.month !== 12) ids.push('dayWhite');
+    return ids;
+  }
+
+  // at(ms): the Islamic date { day, month, year } of the day whose noon (UTC) is ms.
+  window.HIJRI = { ramadan, noon, upcoming, at: hijri, eventsOn };
 })();

@@ -86,8 +86,22 @@ function computeDay(loc, settings, ymd) {
   return events;
 }
 
+// The days of a run of calendar days (the Calendar): [{ y, m, d, events }] for `count` days
+// from `start`, or null when the request makes no sense.
+function computeRange(loc, settings, start, count) {
+  const { y, m, d } = start || {};
+  if (![y, m, d, count].every(Number.isInteger)) return null;
+  if (y < 1900 || y > 2200 || m < 1 || m > 12 || d < 1 || d > 31 || count < 1 || count > 62) return null;
+  const days = [];
+  for (let i = 0; i < count; i++) {
+    const ymd = addDays({ y, m, d }, i);
+    days.push({ ...ymd, events: computeDay(loc, settings, ymd) });
+  }
+  return days;
+}
+
 function qibla(loc) {
   return Math.round(adhan.Qibla(new adhan.Coordinates(loc.lat, loc.lon)));
 }
 
-module.exports = { METHODS, resolveMethod, cityDate, addDays, computeDay, qibla, safeTz };
+module.exports = { METHODS, resolveMethod, cityDate, addDays, computeDay, computeRange, qibla, safeTz };

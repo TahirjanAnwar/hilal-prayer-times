@@ -434,6 +434,8 @@ input[type="number"] { width: 84px; text-align: center; }
 .card .line h2 { margin: 0; }
 .modal { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(8, 20, 34, 0.6); }
 .modal .card { width: 100%; max-width: 340px; margin: 0; background: var(--bg2); border: 1px solid var(--line); }
+/* A dialog may reach up over the top bar, where the window is dragged from: its own buttons must stay clickable there. */
+.modal .card { -webkit-app-region: no-drag; }
 
 /* Child lock screen */
 body.lock { align-items: center; justify-content: center; cursor: default; }
@@ -643,3 +645,124 @@ body.remind .lock-count { font-size: 96px; margin-bottom: 0; color: var(--accent
 /* The Qibla finder and the floating Ask AI button belong to the phone design (the web
    version, web/web.css). The desktop app keeps Ask AI as a tab. */
 html:not(.web) :is(.tab[data-view="qibla"], .ai-fab) { display: none; }
+
+/* ---------- Calendar (opened from the Islamic days list) ---------- */
+.cal-open { display: inline-flex; align-items: center; gap: 6px; margin-inline-end: auto; }
+.cal-open svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#calModal { padding: 14px; }
+#calModal .cal-card { max-width: 400px; max-height: 100%; display: flex; flex-direction: column; gap: 10px; }
+.cal-top { display: flex; align-items: center; gap: 8px; }
+.cal-title { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; text-align: center; }
+.cal-title strong { font-size: 16px; font-weight: 600; }
+.cal-title small { font-size: 12px; color: var(--muted); text-wrap: balance; }
+.cal-nav {
+  flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: inherit;
+  background: var(--card); border: 1px solid var(--line);
+}
+.cal-nav:hover { border-color: var(--accent); }
+.cal-nav:disabled { opacity: 0.4; cursor: default; }
+.cal-nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+[dir="rtl"] .cal-nav svg { transform: scaleX(-1); }
+.cal-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cal-seg { display: flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--card); border: 1px solid var(--line); }
+.cal-seg button { border: 0; background: none; border-radius: 8px; padding: 5px 14px; font-size: 13px; color: var(--muted); }
+.cal-seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.cal-today { padding: 5px 12px; font-size: 13px; }
+.cal-today.off { visibility: hidden; }
+/* The month or the table scrolls here when the window is short; the buttons stay in place. */
+.cal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+:is(.cal-body, #daysModal .card)::-webkit-scrollbar { width: 8px; }
+:is(.cal-body, #daysModal .card)::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.cal-wd { padding-bottom: 3px; text-align: center; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+.cal-wd.fri { color: var(--accent); }
+.cal-cell {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 42px; padding: 0;
+  color: inherit; background: none; border: 1px solid transparent; border-radius: 10px; line-height: 1.15; font-variant-numeric: tabular-nums;
+}
+.cal-cell b { font-size: 14.5px; font-weight: 500; }
+.cal-cell small { font-size: 10.5px; color: var(--muted); }
+.cal-cell:hover { background: var(--card); }
+.cal-cell.today { border-color: var(--accent); }
+.cal-cell.today b { color: var(--accent); font-weight: 700; }
+.cal-cell.on { background: var(--card-strong); border-color: var(--accent); }
+.cal-cell.first small { color: var(--accent); font-weight: 700; }
+/* A listed Islamic day has a dot, the white days a ring. */
+.cal-cell:is(.mark, .soft)::after {
+  content: ""; position: absolute; top: 5px; inset-inline-end: 6px; box-sizing: border-box; width: 5px; height: 5px;
+  border-radius: 50%; background: var(--sun);
+}
+.cal-cell.soft::after { background: none; border: 1.5px solid var(--sun); }
+
+.cal-day { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.cal-day strong { font-size: 14px; font-weight: 600; }
+.cal-day-h { font-size: 12.5px; color: var(--muted); }
+.cal-day-h em { font-style: normal; color: var(--accent); }
+.cal-times {
+  display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 3), auto); grid-auto-columns: minmax(0, 1fr);
+  column-gap: 20px; margin-top: 6px;
+}
+.cal-times div { display: flex; justify-content: space-between; gap: 8px; padding: 3.5px 0; font-size: 13.5px; }
+.cal-times div.minor { color: var(--muted); }
+.cal-times span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cal-times span:last-child { flex: none; font-variant-numeric: tabular-nums; }
+.cal-note { margin: 10px 0 0; }
+
+.cal-tt { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.cal-tt :is(th, td) { padding: 5.5px 2px; text-align: center; font-weight: 400; white-space: nowrap; }
+.cal-tt thead th {
+  position: sticky; top: 0; z-index: 1; background: var(--bg2); box-shadow: 0 1px 0 var(--line);
+  font-size: 11px; color: var(--muted); line-height: 1.15; white-space: normal; vertical-align: bottom;
+}
+.cal-tt .ico svg { width: 15px; height: 15px; vertical-align: bottom; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.cal-tt tbody tr + tr { border-top: 1px solid var(--line); }
+.cal-tt .d { padding-inline: 6px 4px; }
+.cal-tt .d div { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.cal-tt .d span { font-size: 11px; color: var(--muted); }
+.cal-tt .fri .d span { color: var(--accent); }
+.cal-tt .h { font-size: 11px; color: var(--muted); }
+.cal-tt .h.first { color: var(--accent); font-weight: 700; }
+.cal-tt .h:is(.mark, .soft)::after {
+  content: ""; display: inline-block; box-sizing: border-box; width: 4px; height: 4px; margin-inline-start: 3px;
+  border-radius: 50%; background: var(--sun); vertical-align: middle;
+}
+.cal-tt .h.soft::after { background: none; border: 1px solid var(--sun); }
+.cal-tt .minor { color: var(--muted); }
+.cal-tt tr.today { background: var(--card-strong); }
+.cal-tt tr.today :is(th, td), .cal-tt tr.today .d span { color: var(--accent); font-weight: 600; }
+.cal-btns { justify-content: space-between; margin-top: 0; }
+/* A small phone: less air around the card, and a tighter table, so that all six times fit. */
+@media (max-width: 370px) {
+  #calModal { padding: 8px; }
+  #calModal .cal-card { padding: 10px; }
+  .cal-seg button { padding-inline: 10px; }
+  .cal-cell:is(.mark, .soft)::after { top: 3px; inset-inline-end: 3px; }
+  .cal-times { column-gap: 14px; }
+  .cal-times div { font-size: 12.5px; }
+  .cal-tt { font-size: 11.5px; }
+  .cal-tt :is(th, td) { padding-inline: 1px; }
+  .cal-tt thead th { font-size: 10px; }
+  .cal-tt .d { padding-inline: 2px; }
+  .cal-tt .d div { gap: 3px; }
+  .cal-tt .d span, .cal-tt .h { font-size: 10px; }
+}
+
+/* ---------- Quran reader: every speed, shown while the speed button is held down ---------- */
+.q-speed { position: relative; flex: none; display: inline-flex; }
+.q-speed .q-pill, .q-speed-menu button { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.q-speed-menu {
+  position: absolute; z-index: 5; bottom: calc(100% + 10px); left: 50%; translate: -50% 0;
+  display: flex; flex-direction: column; gap: 2px; padding: 5px; border-radius: 14px;
+  background: var(--bg2); border: 1px solid var(--line); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  transform-origin: 50% 100%; animation: q-menu-in 0.14s ease-out;
+}
+.q-speed-menu button {
+  min-width: 66px; height: 34px; padding: 0 10px; border: 0; border-radius: 9px; background: none; color: inherit;
+  font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.q-speed-menu button[aria-checked="true"] { color: var(--accent); background: var(--card-strong); }
+.q-speed-menu button:is(:hover, .hot) { background: var(--card); }
+.q-speed-menu button.hot { outline: 1.5px solid var(--accent); outline-offset: -1.5px; }
+@keyframes q-menu-in { from { opacity: 0; transform: translateY(6px) scale(0.96); } }
+@media (prefers-reduced-motion: reduce) { .q-speed-menu { animation: none; } }

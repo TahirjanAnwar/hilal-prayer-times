@@ -1,4 +1,4 @@
-/* global api, HIJRI, WX */
+/* global api, HIJRI, WX, calendarOnTimes */
 const $ = (id) => document.getElementById(id);
 
 const METHOD_NAMES = {
@@ -84,31 +84,48 @@ function fmtHMS(ms) {
 const UG_DAYS = ['يەكشەنبە', 'دۈشەنبە', 'سەيشەنبە', 'چارشەنبە', 'پەيشەنبە', 'جۈمە', 'شەنبە'];
 const UG_HIJRI = ['مۇھەررەم', 'سەپەر', 'رەبىئۇلئەۋۋەل', 'رەبىئۇلئاخىر', 'جۇمادىيەلئەۋۋەل', 'جۇمادىيەلئاخىر',
   'رەجەب', 'شەئبان', 'رامىزان', 'شەۋۋال', 'زۇلقەئدە', 'زۇلھەججە'];
-const EN_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const UZ_MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+const UZ_DAYS = ['Yak', 'Dush', 'Sesh', 'Chor', 'Pay', 'Jum', 'Shan'];
+const UZ_DAYS_LONG = ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'];
+const UZ_HIJRI = ['Muharram', 'Safar', 'Robiʼ ul-avval', 'Robiʼ ul-oxir', 'Jumad ul-avval', 'Jumad ul-oxir',
+  'Rajab', 'Shaʼbon', 'Ramazon', 'Shavvol', 'Zul-qaʼda', 'Zul-hijja'];
 
-function fmtDate(hijri) {
-  const lang = state.settings.language;
-  const opts = { timeZone: times.tz, numberingSystem: 'latn' };
-  let when = new Date();
-  if (hijri) {
-    // The Islamic date is counted in whole days, with the correction from Settings.
-    opts.calendar = 'islamic-umalqura';
-    opts.timeZone = 'UTC';
-    when = new Date(HIJRI.noon(times.tz, state.settings.hijriAdjust));
+// A day's date in full, and its Islamic date. `ms` is the noon (UTC) of that calendar day;
+// for the Islamic date the correction from Settings has already been added to it.
+// The browser engine has no Uyghur and no Uzbek date names, so those are built here.
+const dateFmts = {};
+function dateFmt(lang, hijri) {
+  const key = lang + (hijri ? '-h' : '-g');
+  if (!dateFmts[key]) {
+    const opts = { timeZone: 'UTC', numberingSystem: 'latn', day: 'numeric', month: 'long', year: 'numeric' };
+    if (hijri) opts.calendar = 'islamic-umalqura'; else opts.weekday = 'long';
+    dateFmts[key] = new Intl.DateTimeFormat(LOCALES[lang] || 'en-GB', opts);
   }
+  return dateFmts[key];
+}
+function dateText(ms) {
+  const lang = state.settings.language;
+  const d = new Date(ms);
   try {
-    if (lang === 'ug') {
-      // The browser engine has no Uyghur date names, so build the text here.
-      const f = new Intl.DateTimeFormat('en-US', { ...opts, day: 'numeric', month: 'numeric', year: 'numeric', weekday: 'long' });
-      const p = {};
-      for (const part of f.formatToParts(when)) p[part.type] = part.value;
-      if (hijri) return `ھىجرىيە ${p.year}-يىلى ${UG_HIJRI[p.month - 1]} ${p.day}`;
-      return `${p.year}-يىلى ${p.month}-ئاينىڭ ${p.day}-كۈنى، ${UG_DAYS[EN_DAYS.indexOf(p.weekday)]}`;
-    }
-    const full = { ...opts, day: 'numeric', month: 'long', year: 'numeric' };
-    if (!hijri) full.weekday = 'long';
-    return new Intl.DateTimeFormat(LOCALES[lang] || 'en-GB', full).format(when);
+    if (lang === 'ug') return `${d.getUTCFullYear()}-يىلى ${d.getUTCMonth() + 1}-ئاينىڭ ${d.getUTCDate()}-كۈنى، ${UG_DAYS[d.getUTCDay()]}`;
+    if (lang === 'uz') return `${UZ_DAYS_LONG[d.getUTCDay()]}, ${d.getUTCDate()}-${UZ_MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+    return dateFmt(lang, false).format(d);
   } catch { return ''; }
+}
+function hijriText(ms) {
+  const lang = state.settings.language;
+  try {
+    if (lang === 'ug' || lang === 'uz') {
+      const h = HIJRI.at(ms);
+      if (lang === 'ug') return `ھىجرىيە ${h.year}-يىلى ${UG_HIJRI[h.month - 1]} ${h.day}`;
+      return `Hijriy ${h.year}-yil, ${h.day}-${UZ_HIJRI[h.month - 1].toLowerCase()}`;
+    }
+    return dateFmt(lang, true).format(new Date(ms));
+  } catch { return ''; }
+}
+// Today's date at the place the times are for; the Islamic date with the correction from Settings.
+function fmtDate(hijri) {
+  return hijri ? hijriText(HIJRI.noon(times.tz, state.settings.hijriAdjust)) : dateText(HIJRI.noon(times.tz));
 }
 
 // ---------- language ----------
@@ -179,8 +196,6 @@ function renderRamadan() {
 
 // The Islamic days list: opened from the Ramadan line. Dates and "in 82 days" are written
 // by the computer's own language data, so they follow the chosen language.
-const UZ_MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
-const UZ_DAYS = ['Yak', 'Dush', 'Sesh', 'Chor', 'Pay', 'Jum', 'Shan'];
 const DAYS_OWN = {
   ug: {
     rel: (n) => (n === 0 ? 'بۈگۈن' : n === 1 ? 'ئەتە' : `${n} كۈندىن كېيىن`),
@@ -230,6 +245,7 @@ function locationText() {
 async function loadTimes() {
   times = await api.getTimes();
   renderTimes();
+  calendarOnTimes();
 }
 
 function renderTimes() {

@@ -10,7 +10,7 @@ macOS: get `Hilal-Prayer-Times-<version>.dmg` from the same page. It runs on mac
 
 ## Web version
 
-The app also runs in a browser, on a computer or a phone: <https://tahirjananwar.github.io/hilal-prayer-times/>. It has the prayer times, the Islamic days, the Quran reader, a Qibla finder, the colour modes and all languages. A web page cannot do everything a program can, so the desktop widget, starting with Windows, family mode and an own adhan file are only in the desktop app, and the adhan sounds only while the page is open. Ask AI works with your own Claude API key, which stays in your browser.
+The app also runs in a browser, on a computer or a phone: <https://tahirjananwar.github.io/hilal-prayer-times/>. It has the prayer times, the Islamic days and the calendar, the Quran reader, a Qibla finder, the colour modes and all languages. A web page cannot do everything a program can, so the desktop widget, starting with Windows, family mode and an own adhan file are only in the desktop app, and the adhan sounds only while the page is open. Ask AI works with your own Claude API key, which stays in your browser.
 
 The site is built from the same files as the desktop app by `node scripts/build-web.js` (into `_site/`) and published by the "Web version" workflow on every push to `main`.
 
@@ -108,7 +108,7 @@ The source code is under the MIT license (see LICENSE). The adhan recordings in 
 
 ## Quran
 
-The Quran tab lists the 114 surahs. Opening one shows the Arabic text with a translation in the app's language under each verse, and plays the recitation of Mishari Rashid al-Afasy while each word lights up as it is recited. Click a word or a verse to recite from there; the bar at the bottom has previous and next verse, a speed button (0.5× to 1.25×) and a button that repeats the current verse. The app remembers where you stopped and offers to continue from the Prayer times page.
+The Quran tab lists the 114 surahs. Opening one shows the Arabic text with a translation in the app's language under each verse, and plays the recitation of Mishari Rashid al-Afasy while each word lights up as it is recited. Click a word or a verse to recite from there; the bar at the bottom has previous and next verse, a speed button (0.5× to 1.25×) and a button that repeats the current verse. A press on the speed button goes to the next speed; holding it down (or a right click) opens a small menu with every speed, to choose one directly. The app remembers where you stopped and offers to continue from the Prayer times page.
 
 The text, the translations and the word timings come from [Quran.com](https://quran.com) and are kept on the computer after a surah has been read once; the audio is streamed, so listening needs an internet connection.
 
@@ -135,3 +135,9 @@ Settings is a list of headings. Tapping a heading opens its settings under it an
 ## Islamic days
 
 Clicking the Ramadan line under the countdown opens a list of the coming days of the Islamic year with the days left and the date. The dates are calculated with the Umm al-Qura calendar (see `src/hijri.js`) and follow the Hijri date adjustment in Settings; the real day depends on the moon sighting and can differ by a day.
+
+## Calendar
+
+The Islamic days list has a Calendar button. The calendar shows a month with the Gregorian and the Islamic date on every day; the listed Islamic days have a dot, the white days a ring, and the first day of an Islamic month is coloured. Choosing a day shows its prayer times below the month. The Timetable view shows the same month as a table with all prayer times, one row for each day, like the month sheet of a mosque.
+
+The times are calculated in the same way as on the Prayer times page (`computeRange` in `src/prayer.js`), so they follow the method, the Asr rule and the place from Settings. The week starts on the day that is usual for the language, and the Islamic dates follow the Hijri date adjustment.

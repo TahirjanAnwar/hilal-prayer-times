@@ -7,6 +7,7 @@ const on = (channel) => (cb) => {
 contextBridge.exposeInMainWorld('api', {
   getState: () => ipcRenderer.invoke('state:get'),
   getTimes: () => ipcRenderer.invoke('times:get'),
+  timesRange: (y, m, d, n) => ipcRenderer.invoke('times:range', { y, m, d, n }),
   setSettings: (patch) => ipcRenderer.invoke('settings:set', patch),
   locateAuto: () => ipcRenderer.invoke('location:auto'),
   searchCities: (q) => ipcRenderer.invoke('location:search', q),

@@ -78,7 +78,10 @@
           <button type="button" class="q-btn" id="qPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6v12l-9-6zM6.500 6v12"/></svg></button>
           <button type="button" class="q-btn q-play" id="qPlay"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
           <button type="button" class="q-btn" id="qNext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v12l9-6zM17.500 6v12"/></svg></button>
-          <button type="button" class="q-pill" id="qSpeed">1×</button>
+          <span class="q-speed">
+            <button type="button" class="q-pill" id="qSpeed" aria-haspopup="menu" aria-expanded="false">1×</button>
+            <span class="q-speed-menu" id="qSpeedMenu" role="menu" hidden></span>
+          </span>
         </div>
       </div>
     </section>
@@ -385,7 +388,42 @@
       <div class="days" id="daysList"></div>
       <p class="muted small" data-i18n="daysNote"></p>
       <div class="btns">
+        <button type="button" class="ghost cal-open" id="daysCal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span data-i18n="calendar"></span></button>
         <button type="button" class="primary" id="daysClose" data-i18n="close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar: a month with both dates on every day, and the month's prayer times as a table -->
+  <div class="modal" id="calModal" hidden>
+    <div class="card cal-card" role="dialog" aria-labelledby="calTitle">
+      <div class="cal-top">
+        <button type="button" class="cal-nav" id="calPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+        <div class="cal-title"><strong id="calTitle"></strong><small id="calSub"></small></div>
+        <button type="button" class="cal-nav" id="calNext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+      </div>
+      <div class="cal-bar">
+        <div class="cal-seg">
+          <button type="button" id="calTabMonth" aria-pressed="true" data-i18n="calMonth"></button>
+          <button type="button" id="calTabTable" aria-pressed="false" data-i18n="calTable"></button>
+        </div>
+        <button type="button" class="ghost cal-today" id="calToday"></button>
+      </div>
+      <div class="cal-body" id="calBody">
+        <div id="calMonth">
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-day" id="calDay">
+            <strong id="calDayTitle"></strong>
+            <span class="cal-day-h" id="calDayHijri"></span>
+            <div class="cal-times" id="calDayTimes"></div>
+          </div>
+          <p class="muted small cal-note" data-i18n="daysNote"></p>
+        </div>
+        <table class="cal-tt" id="calTable" hidden><thead><tr id="calHead"></tr></thead><tbody id="calRows"></tbody></table>
+      </div>
+      <div class="btns cal-btns">
+        <button type="button" class="ghost" id="calDays" data-i18n="islamicDays"></button>
+        <button type="button" class="primary" id="calClose" data-i18n="close"></button>
       </div>
     </div>
   </div>
@@ -422,6 +460,7 @@
   <script src="quran-list.js"></script>
   <script src="quran.js"></script>
   <script src="qibla.js"></script>
+  <script src="calendar.js"></script>
   <script src="renderer.js"></script>
   
 </body>

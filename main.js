@@ -674,6 +674,12 @@ function registerIpc() {
     const plan = dayPlan();
     return plan ? { tz: plan.tz, dateKey: plan.dateKey, today: plan.today, tomorrow: plan.tomorrow } : null;
   });
+  // The Calendar asks for the times of a run of days, such as a whole month.
+  ipcMain.handle('times:range', (_e, a) => {
+    const loc = settings.location;
+    const days = loc && a ? prayer.computeRange(loc, settings, a, a.n) : null;
+    return days ? { tz: prayer.safeTz(loc.tz), days } : null;
+  });
 
   ipcMain.handle('settings:set', (_e, patch) => {
     let p = patch || {};

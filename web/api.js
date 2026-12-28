@@ -311,6 +311,11 @@ window.api = {
     const plan = dayPlan();
     return plan ? { tz: plan.tz, dateKey: plan.dateKey, today: plan.today, tomorrow: plan.tomorrow } : null;
   },
+  timesRange: async (y, m, d, n) => {
+    const loc = settings.location;
+    const days = loc ? prayer.computeRange(loc, settings, { y, m, d }, n) : null;
+    return days ? { tz: prayer.safeTz(loc.tz), days } : null;
+  },
   setSettings: async (patch) => setSettings(patch),
   locateAuto: async () => {
     settings.locationMode = 'auto';

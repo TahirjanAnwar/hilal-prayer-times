@@ -60,6 +60,7 @@ function qRenderHome() {
 
 // ---------- the reader ----------
 function qShowReader(on) {
+  qMenuShow(false);
   q$('qHome').hidden = on;
   q$('qReader').hidden = !on;
   q$('view-quran').classList.toggle('reading', on);
@@ -260,10 +261,110 @@ qAudio.addEventListener('error', () => {
 q$('qPlay').addEventListener('click', () => { if (qAudio.paused) qPlay(); else qAudio.pause(); });
 q$('qPrev').addEventListener('click', () => qSeek(Math.max(0, q.vi - 1), -1, !qAudio.paused));
 q$('qNext').addEventListener('click', () => qSeek(Math.min(q.rows.length - 1, q.vi + 1), -1, !qAudio.paused));
-q$('qSpeed').addEventListener('click', () => {
-  const s = qStore.get('quranSpeed', 1);
-  qStore.set('quranSpeed', Q_SPEEDS[(Q_SPEEDS.indexOf(s) + 1) % Q_SPEEDS.length]);
+
+// The speed button. A press goes to the next speed. Holding it down (or a right click, or
+// the menu key) opens a small menu with every speed: slide to one and let go, or let go
+// first and then tap one.
+const Q_HOLD_MS = 450;
+const qSpeedBtn = q$('qSpeed');
+const qMenu = q$('qSpeedMenu');
+let qHold = null;      // { id, timer, opened } while the button is pressed
+let qHeldOpen = false; // the press that opened the menu must not also change the speed
+
+const qSpeedNow = () => (Q_SPEEDS.includes(qStore.get('quranSpeed', 1)) ? qStore.get('quranSpeed', 1) : 1);
+function qSetSpeed(s) {
+  qStore.set('quranSpeed', s);
   qApplySpeed();
+}
+function qMenuShow(on) {
+  if (on === !qMenu.hidden) return;
+  if (on) {
+    const now = qSpeedNow();
+    qMenu.replaceChildren(...[...Q_SPEEDS].reverse().map((s) => { // the fastest at the top
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'menuitemradio');
+      b.setAttribute('aria-checked', String(s === now));
+      b.dataset.speed = s;
+      b.textContent = `${s}×`;
+      return b;
+    }));
+  }
+  qMenu.hidden = !on;
+  qSpeedBtn.setAttribute('aria-expanded', String(on));
+}
+// The speed under the finger or the mouse, if any.
+const qMenuAt = (e) => {
+  const hit = document.elementFromPoint(e.clientX, e.clientY);
+  return hit && hit.closest ? hit.closest('#qSpeedMenu button') : null;
+};
+const qMenuHot = (b) => { for (const x of qMenu.children) x.classList.toggle('hot', x === b); };
+function qHoldOpen() {
+  const fresh = qMenu.hidden;
+  if (qHold) qHold.opened = true;
+  qMenuShow(true);
+  // A short buzz tells the finger that the menu is there.
+  if (fresh && qHold && navigator.vibrate) { try { navigator.vibrate(10); } catch { /* not allowed yet */ } }
+}
+
+qSpeedBtn.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (qHold) clearTimeout(qHold.timer);
+  qHold = { id: e.pointerId, opened: false, timer: qMenu.hidden ? setTimeout(qHoldOpen, Q_HOLD_MS) : 0 };
+  try { qSpeedBtn.setPointerCapture(e.pointerId); } catch { /* the pointer is already gone */ }
+});
+qSpeedBtn.addEventListener('pointermove', (e) => {
+  if (qHold && qHold.opened && e.pointerId === qHold.id) qMenuHot(qMenuAt(e));
+});
+for (const ev of ['pointerup', 'pointercancel']) {
+  qSpeedBtn.addEventListener(ev, (e) => {
+    const h = qHold;
+    if (!h || e.pointerId !== h.id) return;
+    qHold = null;
+    clearTimeout(h.timer);
+    if (!h.opened) return; // a short press: the click that follows changes the speed
+    qHeldOpen = true;      // a long one: the click that follows does nothing
+    setTimeout(() => { qHeldOpen = false; }, 400);
+    const b = ev === 'pointerup' ? qMenuAt(e) : null;
+    qMenuHot(null);
+    if (b) { qSetSpeed(Number(b.dataset.speed)); qMenuShow(false); }
+  });
+}
+qSpeedBtn.addEventListener('contextmenu', (e) => {
+  e.preventDefault(); // a long press on Android, a right click, or the menu key
+  const byFinger = !!qHold;
+  qHoldOpen();
+  if (!byFinger) { const on = qMenu.querySelector('[aria-checked="true"]'); if (on) on.focus(); }
+});
+qSpeedBtn.addEventListener('click', () => {
+  if (qHeldOpen) { qHeldOpen = false; return; }
+  if (!qMenu.hidden) { qMenuShow(false); return; }
+  qSetSpeed(Q_SPEEDS[(Q_SPEEDS.indexOf(qSpeedNow()) + 1) % Q_SPEEDS.length]);
+});
+qMenu.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  qSetSpeed(Number(b.dataset.speed));
+  qMenuShow(false);
+  qSpeedBtn.focus();
+});
+qMenu.addEventListener('keydown', (e) => {
+  const items = [...qMenu.children];
+  const i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    e.preventDefault();
+    items[(i + (e.key === 'ArrowUp' ? -1 : 1) + items.length) % items.length].focus();
+  }
+});
+document.addEventListener('pointerdown', (e) => { if (!qMenu.hidden && !e.target.closest('.q-speed')) qMenuShow(false); });
+qSpeedBtn.parentNode.addEventListener('focusout', (e) => { // the keyboard moved on to something else
+  if (!qMenu.hidden && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) qMenuShow(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || qMenu.hidden) return;
+  const inside = qMenu.contains(document.activeElement);
+  qMenuShow(false);
+  if (inside) qSpeedBtn.focus();
 });
 q$('qRepeat').addEventListener('click', () => {
   q.repeat = !q.repeat;
@@ -284,6 +385,7 @@ function quranOnState() {
   q$('qPrev').title = t('quranPrev');
   q$('qNext').title = t('quranNext');
   q$('qRepeat').title = t('quranRepeat');
+  q$('qSpeed').title = t('quranSpeed');
   q$('qBack').title = t('quranBack');
   qPlayUi();
   qApplySpeed();
@@ -292,6 +394,7 @@ function quranOnState() {
   if (q.ch && q.lang !== state.settings.language) qOpen(q.ch, q.data && q.vi >= 0 ? q.data.verses[q.vi].n : 1);
 }
 function quranOnView(name) {
+  qMenuShow(false);
   if (name !== 'quran') qAudio.pause();
   qRenderHome();
 }
