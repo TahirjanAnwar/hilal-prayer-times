@@ -118,7 +118,7 @@ Some minutes before each prayer (15 by default; 5 to 60 can be chosen in Setting
 
 ## Qibla finder
 
-In the web version (the phone design) the tab bar has a Qibla finder in place of Ask AI; Ask AI is the round floating button there (see "Ask AI button" below).
+The web version (the phone design) has a Qibla finder in its tab bar.
 
 Tapping the Qibla tab opens a compass. The dial turns with the phone, the Kaaba mark sits on its rim, and the page says to turn left or right, and by how many degrees, until the mark is under the pointer at the top; then the compass turns green and the phone vibrates. Holding the tab down shows the same live direction in a small pop-up, without leaving the page you are on.
 
@@ -130,7 +130,7 @@ The Qibla direction is calculated from your place. A phone's compass points to m
 
 ## Ask AI button
 
-Ask AI is also a round button with a robot face that floats over the page, in the desktop app (next to its Ask AI tab) and in the web version. Drag it to any place above the tab bar; a tap opens Ask AI.
+Ask AI has no tab in the tab bar: it is opened with a round button with a robot face that floats over the page, in the desktop app and in the web version. Drag it to any place above the tab bar; a click or a tap opens Ask AI, and any tab leaves it again.
 
 The button only rests where the page is empty. Let go of it over the logo, the app name, the countdown, a prayer time or any other text or picture, and it waits two seconds, with a soft ring around it, and then slides to the nearest free spot. It comes back to the place you chose whenever that place is free, and it moves out of the way when the page under it changes (another tab, the adhan banner). On a page that is full, such as the list of surahs, it rests on the empty part of a row, never on text; in the Quran reader it keeps to the line with the surah's name, outside the text that moves with the recitation. It is not shown on the Ask AI page and in Settings.
 

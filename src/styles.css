@@ -643,7 +643,7 @@ body.remind .lock-count { font-size: 96px; margin-bottom: 0; color: var(--accent
 }
 
 /* The Qibla finder belongs to the phone design (the web version, web/web.css): a computer
-   has no compass. The desktop app has Ask AI both as a tab and as the floating button. */
+   has no compass. Ask AI has no tab, in the desktop app or on the web: it is the floating button below. */
 html:not(.web) .tab[data-view="qibla"] { display: none; }
 
 /* ---------- Ask AI as a floating button ---------- */
