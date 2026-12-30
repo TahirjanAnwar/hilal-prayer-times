@@ -621,9 +621,11 @@ async function checkUpdates() {
 // word timings are Quran data provided by Quran Foundation, through the Quran.com API. Its
 // developer terms let an app keep a copy for no longer than a week. So a surah that was read
 // is saved on this computer for just under 7 days; after that the copy is removed, and the
-// surah is fetched again the next time it is opened.
+// surah is fetched again the next time it is opened. The same goes for the recitation of a
+// verse that a dua on the widget is taken from.
 const QURAN_API = 'https://api.quran.com/api/v4';
 const QURAN_AUDIO_HOST = 'https://download.quranicaudio.com/';
+const QURAN_VERSE_HOST = 'https://verses.quran.com/';
 const QURAN_RECITER = 7; // Mishari Rashid al-Afasy
 // Whoever changes a translation here also changes its translator's name in that language's
 // quranSource text (src/i18n.js, src/lang).
@@ -642,12 +644,13 @@ function quranFresh(file) {
     return age > -QURAN_CLOCK_SLACK_MS && age < QURAN_KEEP_MS;
   } catch { return false; } // not saved
 }
-// Removes every saved surah that has had its time, also the ones nobody opens again.
+// Removes every saved surah and verse recitation that has had its time, also the ones nobody
+// opens again.
 function quranSweep() {
   let names;
   try { names = fs.readdirSync(quranDir()); } catch { return; } // nothing was saved yet
   for (const name of names) {
-    if (!/^s\d+-t\d+-r\d+\.json$/.test(name)) continue; // only the files this app saved
+    if (!/^(s\d+-t\d+|v\d+-\d+)-r\d+\.json$/.test(name)) continue; // only the files this app saved
     const file = path.join(quranDir(), name);
     if (!quranFresh(file)) { try { fs.unlinkSync(file); } catch { /* the next sweep tries again */ } }
   }
@@ -697,10 +700,53 @@ async function quranChapter(n, lang) {
   }
   return data;
 }
+// One verse as it is recited: its file on verses.quran.com and, for each of its words, when
+// the word is recited in that file (milliseconds). Kept like a surah, for under a week.
+async function quranVerse(key) {
+  const dir = quranDir();
+  const file = path.join(dir, `v${key.replace(':', '-')}-r${QURAN_RECITER}.json`);
+  if (quranFresh(file)) {
+    try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* not readable: fetch it again */ }
+  }
+  try { fs.unlinkSync(file); } catch { /* there was no copy */ }
+  const a = ((await quranJson(`${QURAN_API}/recitations/${QURAN_RECITER}/by_ayah/${key}?fields=segments`)).audio_files || [])[0];
+  if (!a || a.verse_key !== key) throw new Error('audio');
+  const url = new URL(String(a.url), QURAN_VERSE_HOST).href;
+  if (!url.startsWith(QURAN_VERSE_HOST)) throw new Error('audio'); // the widget plays from this host only
+  // The API gives [word - 1, word, from, to] for every word of the verse.
+  const seg = (a.segments || []).filter((s) => s.length === 4 && s.every(Number.isFinite) && s[1] - s[0] === 1).map((s) => [s[1], s[2], s[3]]);
+  if (!seg.length) throw new Error('timings');
+  const data = { url, seg };
+  try { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(file, JSON.stringify(data)); } catch { /* asked again next time */ }
+  return data;
+}
+// The recitation of a dua on the widget. A dua is one or more parts, each a verse with the
+// numbers of the first and the last word of it that belong to the dua (src/wisdom.js). The
+// answer gives for each part the verse's file, where the dua begins and ends in it (to: null
+// when it runs to the end of the verse) and the time of each of its words.
+async function quranDua(parts) {
+  if (!Array.isArray(parts) || !parts.length || parts.length > 6) throw new Error('parts');
+  const out = [];
+  for (const part of parts) {
+    const [key, first, last] = Array.isArray(part) ? part : [];
+    if (!/^\d{1,3}:\d{1,3}$/.test(String(key)) || !Number.isInteger(first) || !Number.isInteger(last) || first < 1 || last < first || last > 300) throw new Error('parts');
+    const verse = await quranVerse(key);
+    const words = [];
+    for (let w = first; w <= last; w++) {
+      const s = verse.seg.find((x) => x[0] === w);
+      if (!s) throw new Error('timings');
+      words.push([s[1], s[2]]);
+    }
+    const lastOfVerse = Math.max(...verse.seg.map((x) => x[0]));
+    out.push({ url: verse.url, from: words[0][0], to: last >= lastOfVerse ? null : words[words.length - 1][1], words });
+  }
+  return out;
+}
 
 // ---------- IPC ----------
 function registerIpc() {
   ipcMain.handle('quran:chapter', (_e, { n, lang } = {}) => quranChapter(n, lang));
+  ipcMain.handle('quran:dua', (_e, parts) => quranDua(parts));
   ipcMain.handle('state:get', () => publicState());
   ipcMain.handle('times:get', () => {
     const plan = dayPlan();
@@ -862,7 +908,7 @@ app.whenReady().then(async () => {
   refreshWeather();
   setInterval(refreshWeather, 15 * 60000);
   if (settings.locationMode === 'auto') refreshAutoLocation();
-  quranSweep(); // saved surahs are kept no longer than a week
+  quranSweep(); // saved surahs and verse recitations are kept no longer than a week
   setInterval(quranSweep, QURAN_SWEEP_MS);
   setTimeout(updater.cleanup, 5000); // the app started fine: keep this version, remove older downloads
   setTimeout(checkUpdates, 30000);

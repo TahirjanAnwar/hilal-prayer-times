@@ -36,6 +36,7 @@ contextBridge.exposeInMainWorld('api', {
   lockInfo: () => ipcRenderer.invoke('lock:info'),
   lockPin: (pin) => ipcRenderer.invoke('lock:pin', pin),
   quranChapter: (n, lang) => ipcRenderer.invoke('quran:chapter', { n, lang }),
+  quranDua: (parts) => ipcRenderer.invoke('quran:dua', parts),
   updateRun: () => ipcRenderer.invoke('update:run'),
   updatePage: () => ipcRenderer.send('update:page'),
   onUpdateProgress: on('update:progress'),

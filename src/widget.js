@@ -69,9 +69,14 @@ function renderWisdom() {
 // ---------- the dua read aloud ----------
 // The play button plays the verse from Quran.com (only the part that is the dua) and
 // lights up each word, in Arabic and in English letters, while it is being recited.
-const AUDIO_BASE = 'https://verses.quran.com/';
+// Where the dua stands in the recording, and when each word is recited, is Quran data provided
+// by Quran Foundation. It is not kept in the app's files: the main program asks the Quran.com
+// API for it when Play is pressed (and keeps the answer on this computer for under a week).
 const audio = $('duaAudio');
 let dua = null; // the dua on show
+let parts = null; // its recitation while it plays or is paused: per part { url, from, to, words }
+let asked = 0; // counts the requests for a recitation, so that an answer that comes too late is dropped
+let waiting = false; // Play was pressed and the recitation has not come yet
 let wordEls = []; // per word: [Arabic span, English-letter span]
 let partIndex = -1; // which part is loaded, -1 when stopped
 let frame = 0;
@@ -130,6 +135,9 @@ function setPlaying(on) {
 }
 
 function stopDua() {
+  asked++; // an answer that is still on its way is not wanted any more
+  waiting = false;
+  parts = null;
   partIndex = -1;
   audio.pause();
   audio.removeAttribute('src');
@@ -138,9 +146,9 @@ function stopDua() {
 }
 
 function startPart(i) {
-  const part = dua.parts[i];
+  const part = parts[i];
   partIndex = i;
-  audio.src = AUDIO_BASE + part.url;
+  audio.src = part.url;
   audio.volume = state.settings.volume;
   const begin = () => {
     if (partIndex !== i) return;
@@ -152,18 +160,19 @@ function startPart(i) {
 }
 
 function nextPart() {
-  if (partIndex >= 0 && partIndex + 1 < dua.parts.length) startPart(partIndex + 1); else stopDua();
+  if (partIndex < 0) return; // already stopped
+  if (partIndex + 1 < parts.length) startPart(partIndex + 1); else stopDua();
 }
 
 // Runs while the recitation plays: finds the word being recited and stops at the end of the dua.
 function follow() {
   if (partIndex < 0 || audio.paused) return;
-  const part = dua.parts[partIndex];
+  const part = parts[partIndex];
   const t = audio.currentTime * 1000;
   if (part.to !== null && t >= part.to + 120) { nextPart(); return; }
   // let the last word of a cut clip fade instead of stopping dead
   audio.volume = part.to !== null && t > part.to ? state.settings.volume * Math.max(0, 1 - (t - part.to) / 120) : state.settings.volume;
-  const before = dua.parts.slice(0, partIndex).reduce((n, p) => n + p.words.length, 0);
+  const before = parts.slice(0, partIndex).reduce((n, p) => n + p.words.length, 0);
   let at = -1;
   part.words.forEach(([from], n) => { if (t >= from - 40) at = n; });
   mark(at < 0 ? -1 : before + at);
@@ -178,11 +187,21 @@ function failDua() {
   noteTimer = setTimeout(() => { $('duaNote').hidden = true; }, 6000);
 }
 
-$('duaPlay').addEventListener('click', () => {
+$('duaPlay').addEventListener('click', async () => {
   if (!dua || !dua.parts) return;
   $('duaNote').hidden = true;
+  if (waiting) { stopDua(); return; } // pressed again before the recitation came: leave it
   if (partIndex >= 0 && !audio.paused) { audio.pause(); setPlaying(false); return; } // pause: the word stays lit
   if (partIndex >= 0) { audio.play().then(() => setPlaying(true)).catch(() => failDua()); return; } // go on
+  const mine = ++asked;
+  waiting = true;
+  setPlaying(true); // the button shows at once that the press was taken
+  let got = null;
+  try { got = await api.quranDua(dua.parts); } catch { /* no internet, or the verse has no timings */ }
+  if (mine !== asked) return; // stopped, or another dua came, while the answer was on its way
+  waiting = false;
+  if (!got) { failDua(); return; }
+  parts = got;
   startPart(0);
 });
 $('duaSpeed').addEventListener('click', () => {

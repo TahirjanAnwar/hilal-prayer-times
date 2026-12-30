@@ -1,6 +1,8 @@
 // Checks that a surah which was read is kept for less than a week and then removed, in the
 // desktop app (main.js) and in the web version (web/api.js). Quran Foundation's developer
-// terms let an app keep a copy "no longer than 1 week".
+// terms let an app keep a copy "no longer than 1 week". Also checks the recitation of the
+// widget's duas: its timings are asked from the API when a dua is played, kept under a week
+// too, and are not in the app's own files (src/wisdom.js).
 // Nothing is asked from the internet: the answers of the API are made up here.
 // Run: node scripts/test-quran-keep.js
 const fs = require('fs');
@@ -24,10 +26,20 @@ const part = (file, from, to) => {
 // What the API answers: one verse of two words, and the recording with its word timings.
 const VERSES = { verses: [{ verse_number: 1, words: [{ char_type_name: 'word', text_uthmani: 'a' }, { char_type_name: 'word', text_uthmani: 'b' }, { char_type_name: 'end', text_uthmani: '1' }], translations: [{ text: 'In the name<sup foot_note="1">1</sup> of God' }] }], pagination: { next_page: null } };
 const AUDIO = { audio_file: { audio_url: 'https://download.quranicaudio.com/test.mp3', timestamps: [{ verse_key: '1:1', timestamp_from: 0, timestamp_to: 900, segments: [[1, 0, 400], [2, 400, 900]] }] } };
+// One verse as recited, as the API gives it: the file and [word - 1, word, from, to] per word.
+const RECITED = {
+  '20:114': { url: 'Alafasy/mp3/020114.mp3', segments: [[0, 1, 30, 1000], [1, 2, 1010, 2000], [2, 3, 2010, 3000], [3, 4, 3010, 4000]] },
+  '20:25': { url: 'Alafasy/mp3/020025.mp3', segments: [[0, 1, 50, 700], [1, 2, 740, 1340], [2, 3, 1350, 2030]] },
+  '20:26': { url: 'Alafasy/mp3/020026.mp3', segments: [[0, 1, 100, 940], [1, 2, 950, 3030]] },
+  '1:1': { url: 'https://example.org/001001.mp3', segments: [[0, 1, 0, 500]] }, // a file on another host
+  '1:2': { url: 'Alafasy/mp3/001002.mp3', segments: [] }, // a verse without timings
+};
 const net = { asked: 0, online: true };
 const answer = (url) => {
   net.asked++;
   if (!net.online) throw new Error('offline');
+  const verse = /\/by_ayah\/(\d+:\d+)\?fields=segments$/.exec(url);
+  if (verse) return { audio_files: RECITED[verse[1]] ? [{ verse_key: verse[1], ...RECITED[verse[1]] }] : [] };
   return url.includes('/chapter_recitations/') ? AUDIO : VERSES;
 };
 const rejects = async (promise) => { try { await promise; return false; } catch { return true; } };
@@ -36,7 +48,7 @@ async function desktop() {
   console.log('desktop app (main.js)');
   const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'hilal-quran-test-'));
   const ctx = vm.createContext({
-    path, fs, AbortSignal,
+    path, fs, AbortSignal, URL,
     app: { getPath: () => userData },
     fetch: async (url) => ({ ok: true, json: async () => answer(String(url)) }),
   });
@@ -98,6 +110,74 @@ async function desktop() {
   }
 }
 
+// The recitation of a dua on the widget.
+async function duas() {
+  console.log('the widget\'s duas (main.js, src/wisdom.js)');
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'hilal-quran-test-'));
+  const ctx = vm.createContext({
+    path, fs, AbortSignal, URL,
+    app: { getPath: () => userData },
+    fetch: async (url) => ({ ok: true, json: async () => answer(String(url)) }),
+  });
+  vm.runInContext(part('main.js', '// ---------- Quran ----------', '// ---------- IPC ----------'), ctx);
+  const q = vm.runInContext('({ quranDua, quranSweep, quranDir, QURAN_KEEP_MS })', ctx);
+  const file = (name) => path.join(q.quranDir(), name);
+  const age = (name, ms) => { const at = new Date(Date.now() - ms); fs.utimesSync(file(name), at, at); };
+  const asks = async (fn) => { const before = net.asked; await fn(); return net.asked - before; };
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const saved = 'v20-114-r7.json';
+  try {
+    let got;
+    check('playing a dua asks the API for its verse', await asks(async () => { got = await q.quranDua([['20:114', 3, 4]]); }) === 1);
+    check('the answer has the file, where the dua begins, and the time of each word', same(got, [{ url: 'https://verses.quran.com/Alafasy/mp3/020114.mp3', from: 2010, to: null, words: [[2010, 3000], [3010, 4000]] }]));
+    check('the verse\'s recitation is saved on the computer', fs.existsSync(file(saved)));
+    check('a dua that ends before its verse does stops after its last word, from the saved copy', await asks(async () => { got = await q.quranDua([['20:114', 1, 2]]); }) === 0 && same(got, [{ url: 'https://verses.quran.com/Alafasy/mp3/020114.mp3', from: 30, to: 2000, words: [[30, 1000], [1010, 2000]] }]));
+    check('a dua of two verses has two parts', await asks(async () => { got = await q.quranDua([['20:25', 2, 3], ['20:26', 1, 2]]); }) === 2 && same(got, [{ url: 'https://verses.quran.com/Alafasy/mp3/020025.mp3', from: 740, to: null, words: [[740, 1340], [1350, 2030]] }, { url: 'https://verses.quran.com/Alafasy/mp3/020026.mp3', from: 100, to: null, words: [[100, 940], [950, 3030]] }]));
+
+    age(saved, q.QURAN_KEEP_MS - MINUTE);
+    check('a copy just under the limit is still used', await asks(() => q.quranDua([['20:114', 3, 4]])) === 0);
+    age(saved, q.QURAN_KEEP_MS + MINUTE);
+    check('a copy over the limit is fetched again', await asks(() => q.quranDua([['20:114', 3, 4]])) === 1 && Date.now() - fs.statSync(file(saved)).mtimeMs < MINUTE);
+
+    net.online = false;
+    check('a copy that is still in time works without internet', await asks(() => q.quranDua([['20:114', 3, 4]])) === 0);
+    age(saved, 8 * 24 * 3600000);
+    check('without internet an old copy is not used', await rejects(q.quranDua([['20:114', 3, 4]])));
+    check('and it is removed', !fs.existsSync(file(saved)));
+    net.online = true;
+
+    check('a word the API gives no time for is an error, not a guess', await rejects(q.quranDua([['20:114', 3, 5]])) && await rejects(q.quranDua([['1:2', 1, 1]])) && await rejects(q.quranDua([['9:9', 1, 2]])));
+    check('a recording on another host is refused', await rejects(q.quranDua([['1:1', 1, 1]])) && !fs.existsSync(file('v1-1-r7.json')));
+    const wrong = [null, 'x', [], [['../x', 1, 2]], [['20:114', 0, 2]], [['20:114', 3, 2]], [['20:114', 1.5, 2]], [['20:114']], [[20, 1, 2]], new Array(7).fill(['20:114', 1, 2])];
+    let refused = 0;
+    const asked = await asks(async () => { for (const w of wrong) if (await rejects(q.quranDua(w))) refused++; });
+    check('a wrong request is refused without asking the API', refused === wrong.length && asked === 0);
+
+    await q.quranDua([['20:25', 2, 3], ['20:26', 1, 2]]);
+    age('v20-25-r7.json', 8 * 24 * 3600000);
+    q.quranSweep();
+    const left = fs.readdirSync(q.quranDir()).sort().join(' ');
+    check(`the sweep removes an old verse recitation and keeps the others (left: ${left})`, left === 'v20-114-r7.json v20-26-r7.json');
+  } finally {
+    fs.rmSync(userData, { recursive: true, force: true });
+  }
+
+  // The app's own file says only which words of which verse a dua is.
+  const text = fs.readFileSync(path.join(root, 'src', 'wisdom.js'), 'utf8');
+  const box = { window: {} };
+  vm.runInNewContext(text, box);
+  const list = box.window.WISDOM.duas;
+  const recited = list.filter((d) => d.parts);
+  const plain = recited.every((d) => /^\[\["\d{1,3}:\d{1,3}",\d+,\d+\](,\["\d{1,3}:\d{1,3}",\d+,\d+\])*\]$/.test(JSON.stringify(d.parts)));
+  check(`src/wisdom.js holds no timings: each of the ${recited.length} recited duas names only its verse and word numbers`, recited.length > 0 && plain && !/\.mp3|"words"|"url"|"from"/.test(text));
+  const counts = list.filter((d) => {
+    const words = d.ar.split(' ').length;
+    const covered = d.parts ? d.parts.reduce((n, p) => n + p[2] - p[1] + 1, 0) : words;
+    return words !== d.tr.length || words !== covered;
+  });
+  check(`every dua has as many Arabic words as pieces in English letters and as words in its parts (${list.length} duas)`, counts.length === 0);
+}
+
 async function web() {
   console.log('web version (web/api.js)');
   let now = 1800000000000;
@@ -139,6 +219,7 @@ async function web() {
 
 (async () => {
   await desktop();
+  await duas();
   await web();
   if (failed) { console.error(`${failed} check(s) failed`); process.exit(1); }
   console.log('all checks passed');
