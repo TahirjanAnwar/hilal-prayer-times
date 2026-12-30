@@ -213,7 +213,7 @@ module.exports = {
   quranRepeat: "यह आयत दोहराएँ",
   quranSpeed: "गति – अगली के लिए दबाएँ, चुनने के लिए दबाए रखें",
   quranBack: "सभी सूरतें",
-  quranSource: "पाठ, अनुवाद और शब्दों का समय: Quran.com। तिलावत: मिशारी राशिद अल-अफ़ासी।",
+  quranSource: "अनुवाद: Maulana Azizul Haque al-Umari। तिलावत: मिशारी राशिद अल-अफ़ासी।",
   quranPrev: "पिछली आयत",
   quranNext: "अगली आयत",
   quranPlay: "चलाएँ",

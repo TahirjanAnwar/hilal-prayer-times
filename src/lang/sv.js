@@ -213,7 +213,7 @@ module.exports = {
   quranRepeat: "Upprepa den här versen",
   quranSpeed: "Hastighet – tryck för nästa, håll in för att välja",
   quranBack: "Alla suror",
-  quranSource: "Text, översättningar och ordtider: Quran.com. Recitation: Mishari Rashid al-Afasy.",
+  quranSource: "Översättning: Knut Bernström. Recitation: Mishari Rashid al-Afasy.",
   quranPrev: "Föregående vers",
   quranNext: "Nästa vers",
   quranPlay: "Spela upp",

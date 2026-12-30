@@ -213,7 +213,7 @@ module.exports = {
   quranRepeat: "Repetir este versículo",
   quranSpeed: "Velocidade – toque para a próxima, segure para escolher",
   quranBack: "Todas as suras",
-  quranSource: "Texto, traduções e tempos das palavras: Quran.com. Recitação: Mishari Rashid al-Afasy.",
+  quranSource: "Tradução: Samir El-Hayek. Recitação: Mishari Rashid al-Afasy.",
   quranPrev: "Versículo anterior",
   quranNext: "Versículo seguinte",
   quranPlay: "Reproduzir",

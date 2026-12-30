@@ -1,7 +1,8 @@
 // The Quran tab: the list of surahs and a reader that plays the recitation and lights up
-// each word as it is recited. The text, the translations and the word timings come from
-// Quran.com (fetched by the main process and kept on this computer after the first read);
-// the audio is streamed. Nothing here writes or changes a single word of the text.
+// each word as it is recited. The text, the translations and the word timings are Quran data
+// provided by Quran Foundation (fetched by the main process from the Quran.com API and kept
+// on this computer for no longer than a week); the audio is streamed. Nothing here writes or
+// changes a single word of the text.
 /* global QURAN_LIST, t, state, api, showView, fabPlace */
 
 const q$ = (id) => document.getElementById(id);

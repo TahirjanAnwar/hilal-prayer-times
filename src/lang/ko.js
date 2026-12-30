@@ -213,7 +213,7 @@ module.exports = {
   quranRepeat: "이 절 반복",
   quranSpeed: "속도 – 누르면 다음 속도, 길게 누르면 선택",
   quranBack: "모든 장",
-  quranSource: "본문, 번역, 단어 타이밍: Quran.com. 낭송: 미샤리 라시드 알아파시.",
+  quranSource: "낭송: 미샤리 라시드 알아파시.",
   quranPrev: "이전 절",
   quranNext: "다음 절",
   quranPlay: "재생",

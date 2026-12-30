@@ -213,7 +213,7 @@ module.exports = {
   quranRepeat: "Ulangi ayat ini",
   quranSpeed: "Kecepatan – tekan untuk berikutnya, tahan untuk memilih",
   quranBack: "Semua surah",
-  quranSource: "Teks, terjemahan, dan waktu per kata: Quran.com. Tilawah: Mishari Rashid al-Afasy.",
+  quranSource: "Terjemahan: Kementerian Agama Republik Indonesia. Tilawah: Mishari Rashid al-Afasy.",
   quranPrev: "Ayat sebelumnya",
   quranNext: "Ayat berikutnya",
   quranPlay: "Putar",

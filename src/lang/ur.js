@@ -214,7 +214,7 @@ module.exports = {
   quranRepeat: "یہ آیت دہرائیں",
   quranSpeed: "رفتار – اگلی کے لیے دبائیں، منتخب کرنے کے لیے دبائے رکھیں",
   quranBack: "تمام سورتیں",
-  quranSource: "متن، تراجم اور الفاظ کے اوقات: Quran.com۔ تلاوت: مشاری راشد العفاسی۔",
+  quranSource: "ترجمہ: Fatah Muhammad Jalandhari۔ تلاوت: مشاری راشد العفاسی۔",
   quranPrev: "پچھلی آیت",
   quranNext: "اگلی آیت",
   quranPlay: "چلائیں",

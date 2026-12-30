@@ -213,7 +213,7 @@ module.exports = {
   quranRepeat: "Bu ayeti tekrarla",
   quranSpeed: "Hız – sonraki için dokunun, seçmek için basılı tutun",
   quranBack: "Tüm sureler",
-  quranSource: "Metin, mealler ve kelime zamanlamaları: Quran.com. Kıraat: Mişari Raşid el-Afasi.",
+  quranSource: "Meal: Diyanet İşleri. Kıraat: Mişari Raşid el-Afasi.",
   quranPrev: "Önceki ayet",
   quranNext: "Sonraki ayet",
   quranPlay: "Oynat",

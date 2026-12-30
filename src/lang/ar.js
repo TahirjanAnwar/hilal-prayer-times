@@ -214,7 +214,7 @@ module.exports = {
   quranRepeat: "تكرار هذه الآية",
   quranSpeed: "السرعة – اضغط للتالية، واضغط مطولًا للاختيار",
   quranBack: "كل السور",
-  quranSource: "النص والترجمات وتوقيت الكلمات: Quran.com. التلاوة: مشاري راشد العفاسي.",
+  quranSource: "التلاوة: مشاري راشد العفاسي.",
   quranPrev: "الآية السابقة",
   quranNext: "الآية التالية",
   quranPlay: "تشغيل",

@@ -193,19 +193,31 @@ function tick() {
 const QURAN_API = 'https://api.quran.com/api/v4';
 const QURAN_AUDIO_HOST = 'https://download.quranicaudio.com/';
 const QURAN_RECITER = 7; // Mishari Rashid al-Afasy
+// Whoever changes a translation here also changes its translator's name in that language's
+// quranSource text (src/i18n.js, src/lang).
 const QURAN_TR = { en: 20, nl: 144, ug: 76, tr: 77, de: 27, no: 41, fr: 31, ja: 35, ur: 234, hi: 122, id: 33, ru: 45, uz: 55, es: 83, it: 153, pt: 43, ko: 36, fi: 30, sv: 48 };
 const quranPlain = (html) => String(html || '')
   .replace(/<sup[^>]*>.*?<\/sup>/g, '').replace(/<[^>]+>/g, '')
   .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
   .replace(/\s+/g, ' ').trim();
-const quranRead = new Map(); // surahs read in this visit
+// Quran data provided by Quran Foundation. Its developer terms let an app keep a copy for no
+// longer than a week. This page keeps a surah only while it is open, and a page that stays
+// open drops a copy that is nearly a week old, as the desktop app does.
+const QURAN_SWEEP_MS = 30 * 60000;
+const QURAN_KEEP_MS = 7 * 24 * 3600000 - 2 * QURAN_SWEEP_MS;
+const QURAN_CLOCK_SLACK_MS = 5 * 60000; // the device puts its clock right by a few seconds now and then
+const quranRead = new Map(); // surahs read in this visit: id -> { at, data }
+const quranFresh = (copy) => { const age = Date.now() - copy.at; return age > -QURAN_CLOCK_SLACK_MS && age < QURAN_KEEP_MS; };
+setInterval(() => { for (const [id, copy] of quranRead) if (!quranFresh(copy)) quranRead.delete(id); }, QURAN_SWEEP_MS);
 
 async function quranChapter(n, lang) {
   n = Math.round(Number(n));
   if (!(n >= 1 && n <= 114)) throw new Error('surah');
   const tr = QURAN_TR[lang] || 0; // Arabic: the text alone
   const id = `${n}-${tr}`;
-  if (quranRead.has(id)) return quranRead.get(id);
+  const had = quranRead.get(id);
+  if (had && quranFresh(had)) return had.data;
+  quranRead.delete(id);
   const verses = [];
   for (let page = 1; page;) {
     const j = await getJson(`${QURAN_API}/verses/by_chapter/${n}?words=true&word_fields=text_uthmani&per_page=50&page=${page}${tr ? `&translations=${tr}` : ''}`, 20000);
@@ -227,7 +239,7 @@ async function quranChapter(n, lang) {
     times[verse] = { from: ts.timestamp_from, to: ts.timestamp_to, seg };
   }
   const data = { verses, times, audio: a.audio_url };
-  if (verses.length) quranRead.set(id, data);
+  if (verses.length) quranRead.set(id, { at: Date.now(), data });
   return data;
 }
 

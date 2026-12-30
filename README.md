@@ -112,7 +112,7 @@ The spoken istighfar (`tasbih/voice/`, packed into `src/tasbih.js`) is by Arabic
 
 The Quran tab lists the 114 surahs. Opening one shows the Arabic text with a translation in the app's language under each verse, and plays the recitation of Mishari Rashid al-Afasy while each word lights up as it is recited. Click a word or a verse to recite from there; the bar at the bottom has previous and next verse, a speed button (0.5× to 1.25×) and a button that repeats the current verse. A press on the speed button goes to the next speed; holding it down (or a right click) opens a small menu with every speed, to choose one directly. The app remembers where you stopped and offers to continue from the Prayer times page.
 
-The text, the translations and the word timings come from [Quran.com](https://quran.com) and are kept on the computer after a surah has been read once; the audio is streamed, so listening needs an internet connection.
+Quran data provided by Quran Foundation: the text, the translations and the word timings come from the [Quran.com](https://quran.com) API. The line under the list of surahs gives this credit and names the translator of the translation in use and the reciter. A surah that has been read is kept on the computer for just under a week, which is as long as Quran Foundation's [developer terms](https://api-docs.quran.foundation/legal/developer-terms/) allow, and is then removed and fetched again the next time it is opened. So after a week without internet the reader asks for a connection. The audio is streamed, so listening always needs one.
 
 ## Reminder before the prayer
 

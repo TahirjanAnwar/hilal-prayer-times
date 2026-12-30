@@ -618,11 +618,40 @@ async function checkUpdates() {
 
 // ---------- Quran ----------
 // The text (word by word), one published translation per app language and the reciter's
-// word timings come from Quran.com. A surah is fetched once and then kept on this computer.
+// word timings are Quran data provided by Quran Foundation, through the Quran.com API. Its
+// developer terms let an app keep a copy for no longer than a week. So a surah that was read
+// is saved on this computer for just under 7 days; after that the copy is removed, and the
+// surah is fetched again the next time it is opened.
 const QURAN_API = 'https://api.quran.com/api/v4';
 const QURAN_AUDIO_HOST = 'https://download.quranicaudio.com/';
 const QURAN_RECITER = 7; // Mishari Rashid al-Afasy
+// Whoever changes a translation here also changes its translator's name in that language's
+// quranSource text (src/i18n.js, src/lang).
 const QURAN_TR = { en: 20, nl: 144, ug: 76, tr: 77, de: 27, no: 41, fr: 31, ja: 35, ur: 234, hi: 122, id: 33, ru: 45, uz: 55, es: 83, it: 153, pt: 43, ko: 36, fi: 30, sv: 48 };
+const QURAN_SWEEP_MS = 30 * 60000;
+const QURAN_KEEP_MS = 7 * 24 * 3600000 - 2 * QURAN_SWEEP_MS; // an hour under a week, so the sweep is always in time
+const QURAN_CLOCK_SLACK_MS = 5 * 60000;
+const quranDir = () => path.join(app.getPath('userData'), 'quran');
+// A saved copy may be used while it is younger than QURAN_KEEP_MS. One with a time in the
+// future (the clock was set back since) counts as too old, or it could stay longer than a
+// week. A few minutes are allowed for: a file's time and the clock differ by a fraction of a
+// millisecond, and the computer puts its clock right by a few seconds now and then.
+function quranFresh(file) {
+  try {
+    const age = Date.now() - fs.statSync(file).mtimeMs;
+    return age > -QURAN_CLOCK_SLACK_MS && age < QURAN_KEEP_MS;
+  } catch { return false; } // not saved
+}
+// Removes every saved surah that has had its time, also the ones nobody opens again.
+function quranSweep() {
+  let names;
+  try { names = fs.readdirSync(quranDir()); } catch { return; } // nothing was saved yet
+  for (const name of names) {
+    if (!/^s\d+-t\d+-r\d+\.json$/.test(name)) continue; // only the files this app saved
+    const file = path.join(quranDir(), name);
+    if (!quranFresh(file)) { try { fs.unlinkSync(file); } catch { /* the next sweep tries again */ } }
+  }
+}
 const quranPlain = (html) => String(html || '')
   .replace(/<sup[^>]*>.*?<\/sup>/g, '').replace(/<[^>]+>/g, '')
   .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
@@ -636,9 +665,12 @@ async function quranChapter(n, lang) {
   n = Math.round(Number(n));
   if (!(n >= 1 && n <= 114)) throw new Error('surah');
   const tr = QURAN_TR[lang] || 0; // Arabic: the text alone
-  const dir = path.join(app.getPath('userData'), 'quran');
+  const dir = quranDir();
   const file = path.join(dir, `s${n}-t${tr}-r${QURAN_RECITER}.json`);
-  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* not read before */ }
+  if (quranFresh(file)) {
+    try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* not readable: fetch it again */ }
+  }
+  try { fs.unlinkSync(file); } catch { /* there was no copy */ }
   const verses = [];
   for (let page = 1; page;) {
     const j = await quranJson(`${QURAN_API}/verses/by_chapter/${n}?words=true&word_fields=text_uthmani&per_page=50&page=${page}${tr ? `&translations=${tr}` : ''}`);
@@ -830,6 +862,8 @@ app.whenReady().then(async () => {
   refreshWeather();
   setInterval(refreshWeather, 15 * 60000);
   if (settings.locationMode === 'auto') refreshAutoLocation();
+  quranSweep(); // saved surahs are kept no longer than a week
+  setInterval(quranSweep, QURAN_SWEEP_MS);
   setTimeout(updater.cleanup, 5000); // the app started fine: keep this version, remove older downloads
   setTimeout(checkUpdates, 30000);
   setInterval(checkUpdates, UPDATE_EVERY);

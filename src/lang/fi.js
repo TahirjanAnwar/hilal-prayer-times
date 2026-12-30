@@ -213,7 +213,7 @@ module.exports = {
   quranRepeat: "Toista tämä jae",
   quranSpeed: "Nopeus – paina vaihtaaksesi seuraavaan, pidä pohjassa valitaksesi",
   quranBack: "Kaikki suurat",
-  quranSource: "Teksti, käännökset ja sanojen ajoitus: Quran.com. Resitaatio: Mishari Rashid al-Afasy.",
+  quranSource: "Resitaatio: Mishari Rashid al-Afasy.",
   quranPrev: "Edellinen jae",
   quranNext: "Seuraava jae",
   quranPlay: "Toista",

@@ -213,7 +213,7 @@ module.exports = {
   quranRepeat: "Повторять этот аят",
   quranSpeed: "Скорость – нажмите для следующей, удерживайте для выбора",
   quranBack: "Все суры",
-  quranSource: "Текст, переводы и разметка слов: Quran.com. Чтец: Мишари Рашид аль-Афаси.",
+  quranSource: "Перевод: Elmir Kuliev. Чтец: Мишари Рашид аль-Афаси.",
   quranPrev: "Предыдущий аят",
   quranNext: "Следующий аят",
   quranPlay: "Воспроизвести",

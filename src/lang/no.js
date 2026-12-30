@@ -213,7 +213,7 @@ module.exports = {
   quranRepeat: "Gjenta dette verset",
   quranSpeed: "Hastighet – trykk for neste, hold inne for å velge",
   quranBack: "Alle surer",
-  quranSource: "Tekst, oversettelser og ordtider: Quran.com. Resitasjon: Mishari Rashid al-Afasy.",
+  quranSource: "Resitasjon: Mishari Rashid al-Afasy.",
   quranPrev: "Forrige vers",
   quranNext: "Neste vers",
   quranPlay: "Spill av",

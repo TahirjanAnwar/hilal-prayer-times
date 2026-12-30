@@ -213,7 +213,7 @@ module.exports = {
   quranRepeat: "この節を繰り返す",
   quranSpeed: "速度 – 押すと次へ、長押しで選択",
   quranBack: "すべての章",
-  quranSource: "本文・翻訳・単語のタイミング: Quran.com。朗誦: ミシャリ・ラシード・アル＝アファシ。",
+  quranSource: "翻訳: Ryoichi Mita。朗誦: ミシャリ・ラシード・アル＝アファシ。",
   quranPrev: "前の節",
   quranNext: "次の節",
   quranPlay: "再生",

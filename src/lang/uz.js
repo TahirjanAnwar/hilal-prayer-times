@@ -213,7 +213,7 @@ module.exports = {
   quranRepeat: "Shu oyatni takrorlash",
   quranSpeed: "Tezlik – keyingisi uchun bosing, tanlash uchun bosib turing",
   quranBack: "Barcha suralar",
-  quranSource: "Matn, tarjimalar va soʻz vaqtlari: Quran.com. Qiroat: Mishoriy Roshid al-Afosiy.",
+  quranSource: "Tarjima: Muhammad Sodiq Muhammad Yusuf. Qiroat: Mishoriy Roshid al-Afosiy.",
   quranPrev: "Oldingi oyat",
   quranNext: "Keyingi oyat",
   quranPlay: "Ijro etish",
