@@ -470,6 +470,9 @@
     show(mo.y, mo.m, greg(onScreen[from].ms + n * DAY)).then(() => { const on = el('calGrid').querySelector('.cal-cell.on'); if (on) on.focus(); });
   });
 
+  // The words for dates and the first day of the week, for the record of the Tasbih tab.
+  window.calendarWords = () => ({ ...words(), weekStart: WEEK_START[state.settings.language] ?? 1 });
+
   // Called by the page each time it has read the times again: after a change of settings,
   // language or place, and when the day changes.
   window.calendarOnTimes = () => {

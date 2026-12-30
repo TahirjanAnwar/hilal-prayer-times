@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hilal Prayer Times</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tasbih.css">
 </head>
 <body>
   <header class="top">
@@ -329,6 +330,81 @@
       <p class="muted small center" id="version"></p>
     </section>
 
+    <!-- Tasbih: 33 beads, and istighfar as clear drops in a glass of black water (tasbih/, src/tasbih.js) -->
+    <section class="view" id="view-tasbih" hidden>
+      <div class="tasbih" id="tasbih">
+        <div class="tb-page" id="tbBeads">
+          <button type="button" class="tb-stage" id="tbStage" data-i18n-label="tbTap" aria-describedby="tbDone"></button>
+          <i class="tb-scene" aria-hidden="true"></i>
+          <div class="tb-head">
+            <p class="tb-ar" id="tbArabic" lang="ar" dir="rtl"></p>
+            <p class="tb-say" id="tbSay"></p>
+            <div class="tb-rounds" id="tbRounds" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="tb-num" aria-live="polite">
+            <b id="tbDone">0</b>
+            <span id="tbOf" dir="ltr"></span>
+            <span class="tb-hint" id="tbHint" data-i18n="tbTap"></span>
+          </div>
+        </div>
+
+        <div class="tb-page" id="tbGlass" hidden>
+          <button type="button" class="tb-stage" id="tbGlassStage" data-i18n-label="tbDrop" aria-describedby="tbDrops"></button>
+          <i class="tb-scene" aria-hidden="true"></i>
+          <div class="tb-head">
+            <div class="tb-spoken">
+              <p class="tb-ar" lang="ar" dir="rtl">أَسْتَغْفِرُ اللَّهَ</p>
+              <button type="button" class="tb-voice" id="tbVoice" aria-pressed="false" data-i18n-label="tbRead" title="">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="box" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="near" d="M15 9.3a4 4 0 0 1 0 5.4"/><path class="far" d="M17.6 6.8a7.5 7.5 0 0 1 0 10.4"/></svg>
+              </button>
+            </div>
+            <p class="tb-say" data-i18n="tbAstaghfir"></p>
+          </div>
+          <button type="button" class="tb-today" id="tbToday" aria-haspopup="dialog" title="" data-i18n-label="calendar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+            <span><span id="tbDayWord"></span> <b id="tbDay">0</b></span><i id="tbDayMedal"></i><span class="tb-kept" id="tbKept" hidden></span>
+          </button>
+          <div class="tb-foot">
+            <p class="tb-drops" dir="ltr"><b id="tbDrops">0</b> <span id="tbDropsOf"></span></p>
+            <div class="tb-bar" aria-hidden="true"><i id="tbBar"></i></div>
+            <p class="tb-hint" id="tbDropHint" data-i18n="tbDrop"></p>
+            <button type="button" class="tb-next" id="tbNext" data-i18n="tbNext"></button>
+          </div>
+          <div class="tb-award" id="tbAward" role="status" hidden></div>
+        </div>
+
+        <div class="tb-switch" id="tbSwitch" role="group">
+          <button type="button" data-page="beads" data-i18n="tabTasbih"></button>
+          <button type="button" data-page="glass" data-i18n="tbIstighfar"></button>
+        </div>
+        <button type="button" class="tb-round tb-more" id="tbMore" aria-controls="tbMenu" aria-expanded="false" title="" data-i18n-label="tbMenu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg>
+        </button>
+        <button type="button" class="tb-round tb-undo" id="tbUndo" title="" data-i18n-label="tbUndo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5L4 9.5 8.5 14M4.5 9.5H14a5.5 5.5 0 0 1 0 11H9"/></svg>
+        </button>
+
+        <div class="tb-menu" id="tbMenu" role="group" data-i18n-label="tbMenu" hidden>
+          <h2 class="only-beads" data-i18n="tbBeads"></h2>
+          <div class="tb-row only-beads">
+            <button type="button" class="tb-swatch jade" data-set="beads" data-value="jade"><i></i><span data-i18n="tbJade"></span></button>
+            <button type="button" class="tb-swatch moon" data-set="beads" data-value="moon"><i></i><span data-i18n="tbMoon"></span></button>
+            <button type="button" class="tb-swatch amber" data-set="beads" data-value="amber"><i></i><span data-i18n="tbAmber"></span></button>
+            <button type="button" class="tb-swatch olive" data-set="beads" data-value="olive"><i></i><span data-i18n="tbWood"></span></button>
+          </div>
+          <h2 class="only-beads" data-i18n="tbCount"></h2>
+          <div class="tb-row only-beads">
+            <button type="button" data-set="mode" data-value="prayer" data-i18n="tbPrayer"></button>
+            <button type="button" data-set="mode" data-value="free" data-i18n="tbFree"></button>
+          </div>
+          <p class="tb-line only-glass"><span data-i18n="tbAll"></span><b id="tbAll">0</b></p>
+          <button type="button" class="tb-line" id="tbSound" role="switch" aria-checked="true"><span data-i18n="tbSound"></span><i></i></button>
+          <button type="button" class="tb-line" id="tbRestart" data-i18n="tbRestart"></button>
+          <p class="tb-credit only-glass" data-i18n="tbCredit"></p>
+        </div>
+      </div>
+    </section>
+
     <!-- Family panel (parent's computer) -->
     <section class="view" id="view-family" hidden>
       <div class="card">
@@ -432,6 +508,25 @@
     </div>
   </div>
 
+  <!-- The istighfar said on every day, and the medals (opened from the Tasbih tab) -->
+  <div class="modal" id="tbRecord" hidden>
+    <div class="card tb-card" role="dialog" aria-labelledby="tbMonth">
+      <div class="cal-top">
+        <button type="button" class="cal-nav" id="tbPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+        <div class="cal-title" aria-live="polite"><strong id="tbMonth"></strong><small id="tbMonthSum"></small></div>
+        <button type="button" class="cal-nav" id="tbNextMonth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+      </div>
+      <div class="cal-grid" id="tbGrid"></div>
+      <div class="tb-day" aria-live="polite">
+        <span id="tbDayName"></span>
+        <strong id="tbDaySaid"></strong>
+        <ul class="tb-medals" id="tbMedals"></ul>
+        <small id="tbGoal"></small>
+      </div>
+      <button type="button" class="primary wide" id="tbRecordClose" data-i18n="close"></button>
+    </div>
+  </div>
+
   <!-- Ask AI has no tab: its button floats over the page and can be dragged anywhere that is empty -->
   <button type="button" class="ai-fab" id="aiFab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 7.2L8.1 3.8M14.4 7.2l2.1-2.9"/><rect x="4" y="7.2" width="16" height="12.8" rx="4.5"/><path d="M8.2 12.9q1.1-1.5 2.2 0M13.6 12.9q1.1-1.5 2.2 0M9.3 16q2.7 1.9 5.4 0"/></svg></button>
 
@@ -452,6 +547,7 @@
     <button type="button" class="tab active" data-view="times"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M5 20.5v-5.2c0-4 4-5 7-8.3 3 3.3 7 4.3 7 8.3v5.2M10 20.5v-2.8a2 2 0 0 1 4 0v2.8M12 7V5.2"/><path d="M13.3 1.6a1.7 1.7 0 1 0 0 3 1.5 1.5 0 0 1 0-3z"/></svg><span data-i18n="tabTimes"></span></button>
     <button type="button" class="tab" data-view="quran"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13"/></svg><span data-i18n="tabQuran"></span></button>
     <button type="button" class="tab" data-view="qibla"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.6 7.6l8.8 3-3.9 1.9-1.9 3.9z"/></svg><span data-i18n="tabQibla"></span></button>
+    <button type="button" class="tab" data-view="tasbih"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="3.6" r="1.7"/><circle cx="16.7" cy="5.6" r="1.7"/><circle cx="18.6" cy="10.3" r="1.7"/><circle cx="16.7" cy="15" r="1.7"/><circle cx="7.3" cy="15" r="1.7"/><circle cx="5.4" cy="10.3" r="1.7"/><circle cx="7.3" cy="5.6" r="1.7"/><path d="M12 14.8v3.4M10.2 22l1.8-3.8 1.8 3.8"/><circle cx="12" cy="16.5" r="1.5"/></svg><span data-i18n="tabTasbih"></span></button>
     <button type="button" class="tab" data-view="family" hidden><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.2" cy="9.2" r="2.4"/><path d="M16.5 14.3c2.6.3 4.5 2.7 4.5 5.7"/></svg><span data-i18n="tabFamily"></span></button>
     <button type="button" class="tab" data-view="settings"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-i18n="tabSettings"></span></button>
   </nav>

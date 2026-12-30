@@ -10,7 +10,7 @@ macOS: get `Hilal-Prayer-Times-<version>.dmg` from the same page. It runs on mac
 
 ## Web version
 
-The app also runs in a browser, on a computer or a phone: <https://tahirjananwar.github.io/hilal-prayer-times/>. It has the prayer times, the Islamic days and the calendar, the Quran reader, a Qibla finder, the colour modes and all languages. A web page cannot do everything a program can, so the desktop widget, starting with Windows, family mode and an own adhan file are only in the desktop app, and the adhan sounds only while the page is open. Ask AI works with your own Claude API key, which stays in your browser.
+The app also runs in a browser, on a computer or a phone: <https://tahirjananwar.github.io/hilal-prayer-times/>. It has the prayer times, the Islamic days and the calendar, the Quran reader, a Qibla finder, the tasbih, the colour modes and all languages. A web page cannot do everything a program can, so the desktop widget, starting with Windows, family mode and an own adhan file are only in the desktop app, and the adhan sounds only while the page is open. Ask AI works with your own Claude API key, which stays in your browser.
 
 The site is built from the same files as the desktop app by `node scripts/build-web.js` (into `_site/`) and published by the "Web version" workflow on every push to `main`.
 
@@ -106,6 +106,8 @@ Fajr always plays `assets/fajr.mp3`. The other prayers play one of `assets/adhan
 
 The source code is under the MIT license (see LICENSE). The adhan recordings in `assets/*.mp3` are not covered by it.
 
+The spoken istighfar (`tasbih/voice/`, packed into `src/tasbih.js`) is by ArabicAudios, from Wikimedia Commons, under CC BY-SA 3.0; what was changed is in `tasbih/voice/CREDITS.txt`. The app names the source in the menu of the Istighfar page. `src/tasbih.js` contains three.js (MIT license).
+
 ## Quran
 
 The Quran tab lists the 114 surahs. Opening one shows the Arabic text with a translation in the app's language under each verse, and plays the recitation of Mishari Rashid al-Afasy while each word lights up as it is recited. Click a word or a verse to recite from there; the bar at the bottom has previous and next verse, a speed button (0.5× to 1.25×) and a button that repeats the current verse. A press on the speed button goes to the next speed; holding it down (or a right click) opens a small menu with every speed, to choose one directly. The app remembers where you stopped and offers to continue from the Prayer times page.
@@ -127,6 +129,23 @@ The Qibla direction is calculated from your place. A phone's compass points to m
 - An iPhone asks once whether the page may use "Motion & Orientation". Safari cannot vibrate from a web page, so on an iPhone finding the Qibla shows (green), but the phone does not vibrate.
 - A computer has no compass: it shows the direction on a dial with north at the top.
 - A phone's compass is only as good as its calibration. Hold the phone flat, away from metal, and move it in a figure of eight if the direction looks wrong.
+
+## Tasbih
+
+The Tasbih tab has two pages, drawn in 3D in the colours of the chosen look. A click or a tap anywhere on the picture counts one; the space bar counts too. The arrow button takes one back, also with Backspace.
+
+- **Tasbih**: a string of 33 beads. "After prayer" goes through Subhan Allah, Al-hamdu lillah and Allahu akbar, 33 times each, and one sentence that makes the hundred (Sahih Muslim 597). "Free" only counts. The menu has four kinds of beads.
+- **Istighfar**: a glass of black water stands for a heart that has turned dark. Every istighfar is a drop of clear water, and after 1000 the glass is clear. "Continue" puts it on the shelf and brings the next one. The speaker button reads every istighfar aloud, for people who cannot read it.
+
+One can be counted every 0.75 seconds (`tasbih/pace.js`); a faster click does not count. The voice takes longer than that, so with fast clicks it finishes what it is saying and joins in again with a later one.
+
+The istighfar of each day is kept in a calendar (the button with today's number). The count starts again at midnight on the clock of the device. A day earns a medal: bronze at 25,000, silver at 50,000, gold at 75,000 and diamond at 100,000. Everything is kept on the device only.
+
+The source is in `tasbih/`. It is bundled with three.js into `src/tasbih.js`, which the page fetches when the tab is first opened. After a change in `tasbih/`, run:
+
+```bash
+npm run tasbih
+```
 
 ## Ask AI button
 

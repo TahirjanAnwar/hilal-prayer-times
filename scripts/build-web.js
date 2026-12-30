@@ -16,7 +16,7 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
 
 // The page's own files, unchanged.
-for (const f of ['hijri.js', 'weather.js', 'quran-list.js', 'quran.js', 'qibla.js', 'calendar.js', 'renderer.js']) fs.copyFileSync(path.join(root, 'src', f), path.join(out, f));
+for (const f of ['hijri.js', 'weather.js', 'quran-list.js', 'quran.js', 'qibla.js', 'calendar.js', 'renderer.js', 'tasbih.js', 'tasbih.css']) fs.copyFileSync(path.join(root, 'src', f), path.join(out, f));
 fs.cpSync(path.join(root, 'src', 'fonts'), path.join(out, 'fonts'), { recursive: true });
 for (const f of fs.readdirSync(path.join(root, 'assets'))) {
   if (/\.(mp3|svg)$/.test(f) || f === 'icon.png') fs.copyFileSync(path.join(root, 'assets', f), path.join(out, 'assets', f));

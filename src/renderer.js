@@ -1,4 +1,4 @@
-/* global api, HIJRI, WX, calendarOnTimes */
+/* global api, HIJRI, WX, calendarOnTimes, tasbihOnView, tasbihOnState */
 const $ = (id) => document.getElementById(id);
 
 const METHOD_NAMES = {
@@ -136,6 +136,11 @@ function applyStrings() {
   document.title = S.appName;
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+  // Buttons without a word on them: their name for a screen reader, and as a hint where the page asks for one.
+  document.querySelectorAll('[data-i18n-label]').forEach((el) => {
+    el.setAttribute('aria-label', t(el.dataset.i18nLabel));
+    if (el.hasAttribute('title')) el.title = t(el.dataset.i18nLabel);
+  });
 }
 
 // ---------- colours ----------
@@ -993,7 +998,10 @@ const FAB_GRADES = [
 // What counts as a whole, with its empty parts: a prayer time's row, a button, a card.
 const FAB_BOX = 'button, a[href], select, .row, .card, .banner, table';
 // What is something to look at wherever it stands.
-const FAB_INK = 'img, svg, canvas, video, input, textarea';
+const FAB_INK = 'img, svg, canvas, video, input, textarea, .tb-scene';
+// A button as large as the page is the page (the tasbih, that counts wherever it is clicked).
+// The part of it that shows the picture is marked with .tb-scene.
+const FAB_PAGE = '.tb-stage';
 // Text that moves on by itself: the surah in the Quran reader, which follows the recitation.
 const FAB_MOVING = '.q-body';
 let fabHome = null;
@@ -1047,7 +1055,7 @@ function fabBlocks() {
       for (const r of range.getClientRects()) put(ink, r, clip);
       return;
     }
-    if (node.nodeType !== 1 || node === fab) return;
+    if (node.nodeType !== 1 || node === fab || node.matches(FAB_PAGE)) return;
     const r = node.getBoundingClientRect();
     const seen = r.right > clip.left && r.left < clip.right && r.bottom > clip.top && r.top < clip.bottom;
     if (!seen && r.width > 0 && r.height > 0) return; // scrolled away, with all that is in it
@@ -1226,15 +1234,30 @@ if (window.ResizeObserver) {
   for (const part of document.querySelectorAll('.top, .top-text > *, main, main > .view > *')) watch.observe(part);
 }
 
+// ---------- tasbih ----------
+// The Tasbih tab draws in 3D, which takes a large script: it is fetched when the tab is
+// first opened, and looks then by itself which tab is open.
+let tasbihAsked = false;
+function tasbihView(name) {
+  if (window.tasbihOnView) { tasbihOnView(name); return; }
+  if (name !== 'tasbih' || tasbihAsked) return;
+  tasbihAsked = true;
+  const script = document.createElement('script');
+  script.src = 'tasbih.js';
+  script.onerror = () => { script.remove(); tasbihAsked = false; }; // no connection (web version): the next visit to the tab tries again
+  document.body.append(script);
+}
+
 // ---------- navigation & state ----------
 async function showView(name, force) {
   const f = state.family;
   if (!force && name === 'settings' && f.role === 'child' && !(await askPin(t('gateChild')))) return;
   if (!force && name === 'family' && f.role === 'parent' && !(await askPin(t('gateParent')))) return;
   currentView = name;
-  for (const v of ['times', 'quran', 'qibla', 'ai', 'family', 'settings']) $(`view-${v}`).hidden = v !== name;
+  for (const v of ['times', 'quran', 'qibla', 'tasbih', 'ai', 'family', 'settings']) $(`view-${v}`).hidden = v !== name;
   quranOnView(name);
   qiblaOnView(name);
+  tasbihView(name);
   fabPlace();
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.view === name));
   if (name === 'ai') input.focus();
@@ -1263,6 +1286,7 @@ function setState(next) {
   loadTimes();
   quranOnState();
   qiblaOnState();
+  if (window.tasbihOnState) tasbihOnState();
   fab.title = t('tabAi');
   fab.setAttribute('aria-label', t('tabAi'));
   fabPlace();

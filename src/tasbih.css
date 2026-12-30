@@ -1,0 +1,210 @@
+/* The Tasbih tab (tasbih/, src/tasbih.js). All colours come from the app's look (styles.css). */
+#view-tasbih { padding: 0; overflow: hidden; display: flex; }
+.tasbih { position: relative; flex: 1; min-width: 0; overflow: hidden; -webkit-user-select: none; }
+.tasbih button { -webkit-tap-highlight-color: transparent; }
+.tasbih :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tasbih p { margin: 0; }
+.tb-page { position: absolute; inset: 0; }
+
+/* Tasbih or Istighfar */
+.tb-switch { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; border-radius: 21px; background: var(--card); border: 1px solid var(--line); }
+.tb-switch button { min-width: 92px; height: 34px; padding: 0 12px; border: 0; border-radius: 17px; background: none; color: var(--muted); font-size: 14.5px; white-space: nowrap; }
+.tb-switch button:hover { color: var(--text); }
+.tb-switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+/* The whole page is the button. A soft light sits behind the beads. --pad-top and --pad-bottom
+   are the room the picture leaves for the words; the script reads them. */
+.tb-page { --pad-top: 152px; --pad-bottom: 12px; }
+#tbGlass { --pad-top: 172px; --pad-bottom: 112px; }
+.tb-stage {
+  position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; touch-action: manipulation;
+  background: radial-gradient(circle at 50% var(--mid, 45%), color-mix(in srgb, var(--accent) 20%, transparent), transparent min(62vw, 300px));
+}
+#tbGlassStage { background: none; }
+.tasbih .tb-stage:focus-visible { outline-offset: -4px; border-radius: 14px; }
+.tb-stage canvas { position: absolute; inset: 0; display: block; pointer-events: none; }
+.tb-scene { position: absolute; inset: calc(var(--pad-top) - 12px) 0 0; visibility: hidden; pointer-events: none; } /* where the floating Ask AI button must not rest */
+
+.tb-head { position: absolute; inset: 0 0 auto; padding: 54px 20px 0; text-align: center; pointer-events: none; }
+.tb-ar { font-family: "Hilal Uyghur", "Segoe UI", "Geeza Pro", sans-serif; font-size: 32px; line-height: 1.6; min-height: 1.6em; }
+.tb-say { color: var(--muted); font-size: 14.5px; }
+.last .tb-ar { max-width: 23em; margin-inline: auto; font-size: 19px; line-height: 1.9; }
+.last .tb-say { display: none; }
+.tb-rounds { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+.tb-rounds i { width: 22px; height: 4px; border-radius: 2px; background: var(--line); transition: background 0.4s; }
+.tb-rounds i:last-child { width: 4px; }
+.tb-rounds .full { background: var(--accent); }
+.tb-rounds .now { background: color-mix(in srgb, var(--accent) 55%, transparent); }
+.free .tb-head { visibility: hidden; }
+
+.tb-num { position: absolute; left: 50%; top: var(--mid, 45%); transform: translate(-50%, -50%); display: grid; justify-items: center; pointer-events: none; text-align: center; }
+.tb-num b { font-size: clamp(40px, calc(var(--unit, 30px) * 2.7), 118px); font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
+.tb-num span { color: var(--muted); font-size: 15px; margin-top: 4px; }
+.tb-num .tb-hint { font-size: 13.5px; margin-top: 2px; }
+.bump { animation: tb-bump 0.26s ease-out; }
+@keyframes tb-bump { 35% { transform: scale(1.09); } }
+
+.tb-round {
+  position: absolute; bottom: 14px; width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--card); display: grid; place-items: center;
+}
+.tb-round:hover:not(:disabled) { border-color: var(--accent); }
+.tb-round:disabled { opacity: 0.35; cursor: default; }
+.tb-round svg { width: 22px; height: 22px; fill: none; stroke: var(--text); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tb-more svg { fill: var(--text); stroke: none; }
+.tb-more { inset-inline-start: 16px; }
+.tb-undo { inset-inline-end: 16px; }
+
+/* above the floating Ask AI button (5) */
+.tb-menu {
+  position: absolute; z-index: 6; bottom: 68px; inset-inline-start: 16px; width: min(330px, calc(100% - 32px)); max-height: calc(100% - 78px); overflow-y: auto; padding: 14px 16px 8px;
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+}
+.tb-menu h2 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--accent); }
+.tb-row { display: flex; gap: 6px; margin-bottom: 14px; }
+.tb-row button { flex: 1; min-width: 0; min-height: 44px; padding: 4px; border: 1px solid transparent; border-radius: 10px; background: var(--card); font-size: 13.5px; line-height: 1.25; }
+.tb-row button:hover { border-color: var(--line); }
+.tb-row button[aria-pressed="true"] { border-color: var(--accent); background: var(--card-strong); }
+.tb-row .tb-swatch { display: grid; justify-items: center; gap: 4px; padding: 9px 2px 6px; font-size: 13px; }
+.tb-swatch span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.tb-swatch i { width: 26px; height: 26px; border-radius: 50%; box-shadow: inset -3px -4px 7px rgba(0, 0, 0, 0.28); }
+.jade i { background: radial-gradient(circle at 34% 30%, #dcefe2, #6c9c8a 55%, #355a4f); }
+.moon i { background: radial-gradient(circle at 34% 30%, #e6f3ff, #6fa3cf 55%, #274f78); }
+.amber i { background: radial-gradient(circle at 34% 30%, #ffe2ab, #c98a4b 55%, #6f3813); }
+.olive i { background: radial-gradient(circle at 34% 30%, #ecd2ad, #a98363 55%, #5a3a26); }
+.tb-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: start; font-size: 15px; }
+button.tb-line:hover { color: var(--accent); }
+[data-page="glass"] p.tb-line { border-top: 0; }
+.tb-line b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tasbih[data-page="beads"] .only-glass, .tasbih[data-page="glass"] .only-beads { display: none; }
+.tb-line i { flex: none; width: 40px; height: 24px; border-radius: 12px; background: var(--line); position: relative; transition: background 0.2s; }
+.tb-line i::before { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--muted); transition: transform 0.2s; }
+.tb-line[aria-checked="true"] i { background: var(--accent); }
+.tb-line[aria-checked="true"] i::before { background: var(--accent-ink); transform: translateX(16px); }
+[dir="rtl"] .tb-line[aria-checked="true"] i::before { transform: translateX(-16px); }
+.tasbih .tb-credit { margin: 4px 0 6px; font-size: 11.5px; line-height: 1.4; color: var(--muted); }
+
+/* ---------- istighfar ---------- */
+/* the words, with the read-aloud button beside them */
+.tb-spoken { position: relative; display: inline-block; }
+.tb-voice {
+  position: absolute; inset-inline-start: calc(100% + 12px); top: 50%; width: 40px; height: 40px; margin-top: -20px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; pointer-events: auto; border: 1px solid var(--line); background: var(--card);
+}
+.tb-voice svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tb-voice .box { fill: currentColor; }
+.tb-voice:hover { border-color: var(--accent); }
+.tb-voice[aria-pressed="false"] :is(.near, .far) { opacity: 0.45; }
+.tb-voice[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.talking .near { animation: tb-wave 0.5s ease-in-out infinite; }
+.talking .far { animation: tb-wave 0.5s ease-in-out 0.14s infinite; }
+@keyframes tb-wave { 50% { opacity: 0.2; } }
+
+/* today's count: opens the record */
+.tb-today {
+  position: absolute; top: calc(var(--shelf, 170px) - 38px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 7px;
+  height: 30px; padding: 0 13px 0 11px; border-radius: 15px; border: 1px solid var(--line); background: var(--card); white-space: nowrap; font-size: 13.5px;
+}
+.tb-today:hover { border-color: var(--accent); }
+.tb-today svg { width: 16px; height: 16px; }
+.tb-today > svg { fill: none; stroke: var(--muted); stroke-width: 1.7; stroke-linecap: round; }
+.tb-today b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tb-today i { display: flex; }
+.tb-today i:empty { display: none; }
+.tb-kept { color: var(--muted); padding-inline-start: 8px; border-inline-start: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+
+.tb-foot { position: absolute; left: 72px; right: 72px; bottom: 14px; height: 90px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; pointer-events: none; text-align: center; }
+.tb-drops b { display: inline-block; font-size: 44px; font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
+.tb-drops span { color: var(--muted); font-size: 15px; }
+.tb-bar { width: min(200px, 100%); height: 4px; margin: 9px 0 7px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.tb-bar i { display: block; height: 100%; width: 0; border-radius: 2px; background: var(--accent); }
+.tb-foot .tb-hint { color: var(--muted); font-size: 13.5px; line-height: 1.25; }
+.tb-next { display: none; pointer-events: auto; min-width: 160px; height: 44px; padding: 0 26px; border: 0; border-radius: 22px; font-size: 16px; font-weight: 600; background: var(--accent); color: var(--accent-ink); }
+.tb-next:hover { filter: brightness(1.07); }
+.done .tb-next { display: block; margin-top: 4px; }
+.done :is(.tb-bar, .tb-hint) { display: none; }
+.tb-page:not(.done) #tbDropHint[hidden] { display: block !important; visibility: hidden; } /* keeps its place, so nothing jumps at the first drop */
+
+/* a medal is earned */
+.tb-award {
+  position: absolute; z-index: 6; left: 50%; top: 47%; transform: translate(-50%, -50%); width: 250px; padding: 22px 18px 20px; border-radius: 24px; pointer-events: none;
+  display: grid; justify-items: center; text-align: center; background: color-mix(in srgb, var(--bg2) 88%, transparent); border: 1px solid var(--line);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35); perspective: 700px; animation: tb-in 0.45s ease-out; transition: opacity 0.5s;
+}
+.tb-award.gone { opacity: 0; }
+.tb-award .tb-medal { width: 120px; animation: tb-turn 1.7s cubic-bezier(0.2, 0.75, 0.25, 1); }
+.tb-award span { margin-top: 10px; color: var(--muted); font-size: 14px; }
+.tb-award strong { font-size: 23px; line-height: 1.35; font-weight: 600; }
+.tb-award small { font-size: 14px; font-variant-numeric: tabular-nums; }
+.tb-rays { position: absolute; top: 96px; left: 50%; width: 220px; height: 220px; margin: -110px; border-radius: 50%; background: radial-gradient(circle, var(--ray), transparent 68%); animation: tb-breathe 2.4s ease-in-out infinite; }
+.tb-rays.bronze { --ray: rgba(222, 144, 88, 0.55); }
+.tb-rays.silver { --ray: rgba(205, 221, 238, 0.55); }
+.tb-rays.gold { --ray: rgba(246, 199, 82, 0.6); }
+.tb-rays.diamond { --ray: rgba(140, 220, 255, 0.65); }
+@keyframes tb-in { from { opacity: 0; transform: translate(-50%, -44%) scale(0.92); } }
+@keyframes tb-turn { from { transform: rotateY(-900deg) scale(0.35); } }
+@keyframes tb-breathe { 50% { opacity: 0.55; transform: scale(1.1); } }
+.tb-tones { position: absolute; width: 0; height: 0; overflow: hidden; }
+.tb-medal { position: relative; display: block; width: 100%; height: auto; }
+
+/* ---------- the record: made like the app's calendar (.cal-*) ---------- */
+#tbRecord { padding: 14px; }
+#tbRecord .tb-card { max-width: 380px; max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.tb-cell {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 42px; padding: 0;
+  background: none; border: 1px solid transparent; border-radius: 10px; line-height: 1.15; font-variant-numeric: tabular-nums;
+}
+.tb-cell b { font-size: 14.5px; font-weight: 500; }
+.tb-cell small { min-height: 1.15em; font-size: 10.5px; letter-spacing: -0.02em; color: var(--accent); }
+.tb-cell:hover:not(:disabled) { background: var(--card); }
+.tb-cell:disabled { opacity: 0.35; cursor: default; }
+.tb-cell.today { border-color: var(--accent); }
+.tb-cell.today b { color: var(--accent); font-weight: 700; }
+.tb-cell[aria-pressed="true"] { background: var(--card-strong); border-color: var(--accent); }
+.tb-dot { width: 15px; height: 15px; }
+.tb-cell .tb-dot { position: absolute; top: 1px; inset-inline-end: 0; width: 13px; height: 13px; }
+.tb-day { display: grid; justify-items: center; padding-top: 10px; border-top: 1px solid var(--line); text-align: center; }
+.tb-day > span { font-size: 13px; color: var(--muted); }
+.tb-day > strong { font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tb-day > small { min-height: 1.5em; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tb-medals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; width: 100%; margin: 8px 0 6px; padding: 0; list-style: none; }
+.tb-medals li { display: grid; justify-items: center; font-size: 12.5px; line-height: 1.35; }
+.tb-medals .tb-medal { width: 44px; margin-bottom: 2px; }
+.tb-medals li:not(.won) .tb-medal { filter: grayscale(1); opacity: 0.3; }
+.tb-medals b { max-width: 100%; font-weight: 600; }
+.tb-medals li:not(.won) b { font-weight: 400; color: var(--muted); }
+.tb-medals small { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- the glass looks ---------- */
+/* The panes keep the words readable, also when the desktop shows through the window. */
+:root[data-theme^="glass"] .tasbih { background: var(--pane); }
+:root[data-theme^="glass"] :is(.tb-switch, .tb-round, .tb-voice:not([aria-pressed="true"]), .tb-today) { box-shadow: inset 0 1px 0 var(--pane-hi); }
+:root.see-through .tasbih { margin: 0 8px 8px; border: 1px solid var(--pane-edge); border-radius: var(--pane-r); }
+:root.see-through .tb-stage { border-radius: calc(var(--pane-r) - 1px); overflow: hidden; }
+
+/* No 3D on this device: the number and the buttons still work. */
+.flat .tb-stage::before { content: ""; position: absolute; left: 50%; top: var(--mid, 45%); width: 230px; height: 230px; transform: translate(-50%, -50%); border-radius: 50%; border: 11px dotted var(--accent); }
+.flat.wait .tb-drops b { opacity: 0.45; }
+
+/* ---------- less room: a small window, a phone's browser ---------- */
+.low .tb-page { --pad-top: 134px; }
+.low #tbGlass { --pad-top: 151px; --pad-bottom: 100px; }
+.low .tb-head { padding-top: 52px; }
+.low .tb-ar { font-size: 27px; line-height: 1.45; }
+.low .last .tb-ar { font-size: 16.5px; line-height: 1.8; }
+.low .tb-say { font-size: 13.5px; line-height: 1.3; }
+.low .tb-rounds { margin-top: 6px; }
+.low .tb-drops b { font-size: 38px; }
+.lowest .tb-page { --pad-top: 112px; --pad-bottom: 6px; }
+.lowest #tbGlass { --pad-top: 124px; --pad-bottom: 88px; }
+.lowest .tb-switch { top: 4px; }
+.lowest .tb-switch button { height: 30px; }
+.lowest .tb-head { padding-top: 41px; }
+.lowest .tb-ar { font-size: 24px; }
+.lowest #tbGlass .tb-say { display: none; }
+.lowest .tb-round { bottom: 10px; }
+.lowest .tb-foot { bottom: 8px; }
+@media (max-height: 640px) { .tb-cell { height: 34px; } .tb-medals .tb-medal { width: 34px; } #tbRecord .tb-card { gap: 6px; padding: 10px; } }
+@media (max-width: 400px) { .tb-switch button { min-width: 86px; padding: 0 9px; font-size: 13.5px; } }
+@media (max-width: 350px) { .tb-switch button { min-width: 72px; padding: 0 6px; font-size: 13px; } .tb-row .tb-swatch { font-size: 12px; } .tb-cell small { font-size: 9.5px; } }
+@media (prefers-reduced-motion: reduce) { .bump, .tb-award, .tb-award .tb-medal, .tb-rays, .talking path { animation: none; } }

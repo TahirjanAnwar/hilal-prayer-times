@@ -1,7 +1,7 @@
 {
   "name": "hilal-prayer-times",
   "productName": "Hilal Prayer Times",
-  "version": "1.23.1",
+  "version": "1.24.0",
   "description": "Muslim prayer times with adhan, Juma reminder and an AI assistant",
   "author": "Hilal",
   "license": "MIT",
@@ -9,6 +9,7 @@
   "scripts": {
     "start": "electron .",
     "icons": "electron scripts/make-icons.js",
+    "tasbih": "esbuild tasbih/main.js --bundle --minify --format=iife --target=chrome100,safari15,firefox100 --loader:.mp3=binary --legal-comments=eof --outfile=src/tasbih.js",
     "dist:win": "electron-builder --win",
     "dist:mac": "electron-builder --mac -c.electronVersion=43.8.10",
     "keyblock": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-keyblock.ps1"
@@ -77,7 +78,8 @@
   "devDependencies": {
     "electron": "^45.3.3",
     "electron-builder": "^26.18.0",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
   },
   "shell": 1
 }
