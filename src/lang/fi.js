@@ -214,6 +214,7 @@ module.exports = {
   quranSpeed: "Nopeus – paina vaihtaaksesi seuraavaan, pidä pohjassa valitaksesi",
   quranBack: "Kaikki suurat",
   quranSource: "Resitaatio: Mishari Rashid al-Afasy.",
+  duaSource: "Pienoisohjelman duan arabiankielinen teksti:",
   quranPrev: "Edellinen jae",
   quranNext: "Seuraava jae",
   quranPlay: "Toista",

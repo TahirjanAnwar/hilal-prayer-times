@@ -214,6 +214,7 @@ module.exports = {
   quranSpeed: "Tezlik – keyingisi uchun bosing, tanlash uchun bosib turing",
   quranBack: "Barcha suralar",
   quranSource: "Tarjima: Muhammad Sodiq Muhammad Yusuf. Qiroat: Mishoriy Roshid al-Afosiy.",
+  duaSource: "Vidjetdagi duoning arabcha matni:",
   quranPrev: "Oldingi oyat",
   quranNext: "Keyingi oyat",
   quranPlay: "Ijro etish",

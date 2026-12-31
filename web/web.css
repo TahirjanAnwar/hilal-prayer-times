@@ -9,7 +9,7 @@ html.web body { max-width: 480px; margin: 0 auto; height: 100dvh; box-shadow: 0 
 html.web .top { padding-top: max(12px, env(safe-area-inset-top)); }
 html.web .tabs { padding-bottom: env(safe-area-inset-bottom); }
 
-html.web :is(#winBtns, #pickAdhan, #glassLine),
+html.web :is(#winBtns, #pickAdhan, #glassLine, #duaSource),
 html.web #theme option[value^="glass"],
 html.web label.line:has(:is(#startup, #widget, #widgetTop, #widgetHadith, #hadithHours)),
 html.web .card:has(:is(#updBtn, #famNone, #remind)) { display: none !important; }

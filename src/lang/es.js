@@ -214,6 +214,7 @@ module.exports = {
   quranSpeed: "Velocidad – pulsa para la siguiente, mantén pulsado para elegir",
   quranBack: "Todas las suras",
   quranSource: "Traducción: Sheikh Isa Garcia. Recitación: Mishari Rashid al-Afasy.",
+  duaSource: "Texto árabe de la dua del widget:",
   quranPrev: "Versículo anterior",
   quranNext: "Versículo siguiente",
   quranPlay: "Reproducir",

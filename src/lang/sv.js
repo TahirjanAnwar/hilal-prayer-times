@@ -214,6 +214,7 @@ module.exports = {
   quranSpeed: "Hastighet – tryck för nästa, håll in för att välja",
   quranBack: "Alla suror",
   quranSource: "Översättning: Knut Bernström. Recitation: Mishari Rashid al-Afasy.",
+  duaSource: "Arabisk text för duan på widgeten:",
   quranPrev: "Föregående vers",
   quranNext: "Nästa vers",
   quranPlay: "Spela upp",

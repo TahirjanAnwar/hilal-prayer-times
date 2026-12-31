@@ -214,6 +214,7 @@ module.exports = {
   quranSpeed: "Hastighet – trykk for neste, hold inne for å velge",
   quranBack: "Alle surer",
   quranSource: "Resitasjon: Mishari Rashid al-Afasy.",
+  duaSource: "Arabisk tekst til duaen på widgeten:",
   quranPrev: "Forrige vers",
   quranNext: "Neste vers",
   quranPlay: "Spill av",

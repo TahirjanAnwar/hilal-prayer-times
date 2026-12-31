@@ -214,6 +214,7 @@ module.exports = {
   quranSpeed: "Velocidade – toque para a próxima, segure para escolher",
   quranBack: "Todas as suras",
   quranSource: "Tradução: Samir El-Hayek. Recitação: Mishari Rashid al-Afasy.",
+  duaSource: "Texto árabe da dua no widget:",
   quranPrev: "Versículo anterior",
   quranNext: "Versículo seguinte",
   quranPlay: "Reproduzir",

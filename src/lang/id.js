@@ -214,6 +214,7 @@ module.exports = {
   quranSpeed: "Kecepatan – tekan untuk berikutnya, tahan untuk memilih",
   quranBack: "Semua surah",
   quranSource: "Terjemahan: Kementerian Agama Republik Indonesia. Tilawah: Mishari Rashid al-Afasy.",
+  duaSource: "Teks Arab doa di widget:",
   quranPrev: "Ayat sebelumnya",
   quranNext: "Ayat berikutnya",
   quranPlay: "Putar",

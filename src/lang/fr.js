@@ -214,6 +214,7 @@ module.exports = {
   quranSpeed: "Vitesse – appuyez pour la suivante, maintenez pour choisir",
   quranBack: "Toutes les sourates",
   quranSource: "Traduction : Muhammad Hamidullah. Récitation : Mishari Rashid al-Afasy.",
+  duaSource: "Texte arabe de l'invocation du widget :",
   quranPrev: "Verset précédent",
   quranNext: "Verset suivant",
   quranPlay: "Lire",

@@ -215,6 +215,7 @@ module.exports = {
   quranSpeed: "السرعة – اضغط للتالية، واضغط مطولًا للاختيار",
   quranBack: "كل السور",
   quranSource: "التلاوة: مشاري راشد العفاسي.",
+  duaSource: "النص العربي للدعاء في الأداة:",
   quranPrev: "الآية السابقة",
   quranNext: "الآية التالية",
   quranPlay: "تشغيل",

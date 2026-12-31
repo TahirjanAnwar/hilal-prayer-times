@@ -72,7 +72,7 @@ The round button at the top switches between Automatic (Day from sunrise until M
 
 In the two glass looks the main window is see-through: the desktop shows behind it, and Settings → General → **Glass transparency** (0–100%) sets how much. That window has no system title bar (the header has its own minimise and close buttons and moves the window) and cannot be resized. The desktop behind it is not blurred.
 
-The dua on the widget has a play button: it plays the verse from Quran.com (recited by Mishari Rashid al-Afasy, streamed from verses.quran.com, so it needs internet) and lights up each word as it is recited, in the Arabic text and in a line that spells the dua in English letters. A speed button beside it switches between 0.5×, 0.75×, 1× and 1.25×; the choice is remembered. The recording and the word timings are Quran data provided by Quran Foundation: the app asks the Quran.com API for them when the play button is pressed and keeps the answer on the computer for under a week. `src/wisdom.js` only says which words of which verse each dua is.
+The dua on the widget has a play button: it plays the verse from Quran.com (recited by Mishari Rashid al-Afasy, streamed from verses.quran.com, so it needs internet) and lights up each word as it is recited, in the Arabic text and in a line that spells the dua in English letters. A speed button beside it switches between 0.5×, 0.75×, 1× and 1.25×; the choice is remembered. The recording and the word timings are Quran data provided by Quran Foundation: the app asks the Quran.com API for them when the play button is pressed and keeps the answer on the computer for under a week. `src/wisdom.js` only says which words of which verse each dua is. The Arabic text of the duas is the Tanzil Project's Quran text, word for word (see License).
 
 ## Weather
 
@@ -108,11 +108,15 @@ The source code is under the MIT license (see LICENSE). The adhan recordings in 
 
 The spoken istighfar (`tasbih/voice/`, packed into `src/tasbih.js`) is by ArabicAudios, from Wikimedia Commons, under CC BY-SA 3.0; what was changed is in `tasbih/voice/CREDITS.txt`. The app names the source in the menu of the Istighfar page. `src/tasbih.js` contains three.js (MIT license).
 
+The Arabic text of the widget's Quran duas (`src/wisdom.js`) is from the [Tanzil Project](https://tanzil.net): Tanzil Quran Text (Simple, version 1.1), Copyright (C) 2007-2026 Tanzil Project, under Creative Commons Attribution 3.0. The words are not changed: each dua is a run of words of a verse, as they stand in that text. Tanzil's notice is at the top of the file, and the app names the source, with a link to tanzil.net, under the list of surahs in the Quran tab. `node scripts/dua-text.js <Tanzil's text file>` checks the file against a copy of the text from [tanzil.net/download](https://tanzil.net/download/) (text type Simple, every "Include" box unticked, format "Text (with aya numbers)"), and writes the words for a new dua.
+
 ## Quran
 
 The Quran tab lists the 114 surahs. Opening one shows the Arabic text with a translation in the app's language under each verse, and plays the recitation of Mishari Rashid al-Afasy while each word lights up as it is recited. Click a word or a verse to recite from there; the bar at the bottom has previous and next verse, a speed button (0.5× to 1.25×) and a button that repeats the current verse. A press on the speed button goes to the next speed; holding it down (or a right click) opens a small menu with every speed, to choose one directly. The app remembers where you stopped and offers to continue from the Prayer times page.
 
 Quran data provided by Quran Foundation: the text, the translations and the word timings come from the [Quran.com](https://quran.com) API. The line under the list of surahs gives this credit and names the translator of the translation in use and the reciter. A surah that has been read is kept on the computer for just under a week, which is as long as Quran Foundation's [developer terms](https://api-docs.quran.foundation/legal/developer-terms/) allow, and is then removed and fetched again the next time it is opened. So after a week without internet the reader asks for a connection. The audio is streamed, so listening always needs one.
+
+The list of the 114 surahs itself (their names and numbers of verses, `src/quran-list.js`) is written out by hand in the app and is not API data.
 
 ## Reminder before the prayer
 

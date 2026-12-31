@@ -214,6 +214,7 @@ module.exports = {
   quranSpeed: "Скорость – нажмите для следующей, удерживайте для выбора",
   quranBack: "Все суры",
   quranSource: "Перевод: Elmir Kuliev. Чтец: Мишари Рашид аль-Афаси.",
+  duaSource: "Арабский текст дуа в виджете:",
   quranPrev: "Предыдущий аят",
   quranNext: "Следующий аят",
   quranPlay: "Воспроизвести",

@@ -3,6 +3,8 @@
 // terms let an app keep a copy "no longer than 1 week". Also checks the recitation of the
 // widget's duas: its timings are asked from the API when a dua is played, kept under a week
 // too, and are not in the app's own files (src/wisdom.js).
+// And the Quran data that is in the app's own files: the surah list, and the Arabic text of
+// the duas, which is the Tanzil Project's and has to keep its notice, its credit and its link.
 // Nothing is asked from the internet: the answers of the API are made up here.
 // Run: node scripts/test-quran-keep.js
 const fs = require('fs');
@@ -217,10 +219,35 @@ async function web() {
   net.online = true;
 }
 
+// The Quran data in the app's own files.
+function own() {
+  console.log('the app\'s own Quran files (src/quran-list.js, src/wisdom.js, src/index.html)');
+  const read = (f) => fs.readFileSync(path.join(root, 'src', f), 'utf8');
+
+  const list = vm.runInNewContext(`${read('quran-list.js')}\n;QURAN_LIST`);
+  const shaped = list.every((s) => s.length === 4 && typeof s[0] === 'string' && /\S/.test(s[0]) && /^[\u0621-\u064A ]+$/.test(s[1]) && Number.isInteger(s[2]) && s[2] > 0 && (s[3] === 0 || s[3] === 1));
+  const verses = list.reduce((n, s) => n + s[2], 0);
+  check(`the surah list has 114 surahs and 6236 verses (found ${list.length} and ${verses})`, shaped && list.length === 114 && verses === 6236);
+  check('only surah 1 and surah 9 have no basmala written before them', list.map((s, i) => (s[3] ? 0 : i + 1)).filter(Boolean).join(' ') === '1 9');
+
+  const wisdom = read('wisdom.js');
+  const box = { window: {} };
+  vm.runInNewContext(wisdom, box);
+  // The letters and marks of Tanzil's simple text, single spaces between the words, nothing else.
+  const clean = box.window.WISDOM.duas.every((d) => /^[\u0621-\u063A\u0641-\u0652\u0670]+( [\u0621-\u063A\u0641-\u0652\u0670]+)*$/.test(d.ar));
+  check('the Arabic text of every dua is Arabic letters and marks with single spaces', clean);
+  check('src/wisdom.js keeps the Tanzil Project\'s notice', ['PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK', 'Tanzil Quran Text (Simple, Version 1.1)', 'Copyright (C) 2007-', 'License: Creative Commons Attribution 3.0', 'TERMS OF USE:', 'http://tanzil.net/updates/'].every((line) => wisdom.includes(line)));
+  const page = read('index.html');
+  check('the app names the Tanzil Project as the source, with a link to tanzil.net', /<a href="https:\/\/tanzil\.net\/" target="_blank"[^>]*>Tanzil Project \(tanzil\.net\)<\/a>/.test(page) && page.includes('data-i18n="duaSource"'));
+  const langs = [read('i18n.js'), ...fs.readdirSync(path.join(root, 'src', 'lang')).map((f) => read(`lang/${f}`))].join('\n');
+  check('the line in front of that link is there in all 20 languages', (langs.match(/^ *duaSource: ".+",$/gm) || []).length === 20);
+}
+
 (async () => {
   await desktop();
   await duas();
   await web();
+  own();
   if (failed) { console.error(`${failed} check(s) failed`); process.exit(1); }
   console.log('all checks passed');
 })().catch((e) => { console.error(e); process.exit(1); });

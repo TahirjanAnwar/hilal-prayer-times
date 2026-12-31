@@ -214,6 +214,7 @@ module.exports = {
   quranSpeed: "Tempo – tippen für das nächste, gedrückt halten zum Auswählen",
   quranBack: "Alle Suren",
   quranSource: "Übersetzung: Frank Bubenheim und Nadeem Elyas. Rezitation: Mishari Rashid al-Afasy.",
+  duaSource: "Arabischer Text des Bittgebets im Widget:",
   quranPrev: "Vorheriger Vers",
   quranNext: "Nächster Vers",
   quranPlay: "Abspielen",

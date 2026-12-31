@@ -214,6 +214,7 @@ module.exports = {
   quranSpeed: "速度 – 押すと次へ、長押しで選択",
   quranBack: "すべての章",
   quranSource: "翻訳: Ryoichi Mita。朗誦: ミシャリ・ラシード・アル＝アファシ。",
+  duaSource: "ウィジェットのドゥアーのアラビア語本文:",
   quranPrev: "前の節",
   quranNext: "次の節",
   quranPlay: "再生",

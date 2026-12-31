@@ -214,6 +214,7 @@ module.exports = {
   quranSpeed: "Velocità – premi per la successiva, tieni premuto per scegliere",
   quranBack: "Tutte le sure",
   quranSource: "Traduzione: Hamza Roberto Piccardo. Recitazione: Mishari Rashid al-Afasy.",
+  duaSource: "Testo arabo della du'a nel widget:",
   quranPrev: "Versetto precedente",
   quranNext: "Versetto successivo",
   quranPlay: "Riproduci",

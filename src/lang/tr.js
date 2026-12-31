@@ -214,6 +214,7 @@ module.exports = {
   quranSpeed: "Hız – sonraki için dokunun, seçmek için basılı tutun",
   quranBack: "Tüm sureler",
   quranSource: "Meal: Diyanet İşleri. Kıraat: Mişari Raşid el-Afasi.",
+  duaSource: "Küçük penceredeki duanın Arapça metni:",
   quranPrev: "Önceki ayet",
   quranNext: "Sonraki ayet",
   quranPlay: "Oynat",

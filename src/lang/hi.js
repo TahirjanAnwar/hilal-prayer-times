@@ -214,6 +214,7 @@ module.exports = {
   quranSpeed: "गति – अगली के लिए दबाएँ, चुनने के लिए दबाए रखें",
   quranBack: "सभी सूरतें",
   quranSource: "अनुवाद: Maulana Azizul Haque al-Umari। तिलावत: मिशारी राशिद अल-अफ़ासी।",
+  duaSource: "विजेट की दुआ का अरबी पाठ:",
   quranPrev: "पिछली आयत",
   quranNext: "अगली आयत",
   quranPlay: "चलाएँ",

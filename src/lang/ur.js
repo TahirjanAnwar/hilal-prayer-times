@@ -215,6 +215,7 @@ module.exports = {
   quranSpeed: "رفتار – اگلی کے لیے دبائیں، منتخب کرنے کے لیے دبائے رکھیں",
   quranBack: "تمام سورتیں",
   quranSource: "ترجمہ: Fatah Muhammad Jalandhari۔ تلاوت: مشاری راشد العفاسی۔",
+  duaSource: "وجٹ کی دعا کا عربی متن:",
   quranPrev: "پچھلی آیت",
   quranNext: "اگلی آیت",
   quranPlay: "چلائیں",

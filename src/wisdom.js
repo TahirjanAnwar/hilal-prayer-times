@@ -6,6 +6,40 @@
 // kids: true marks the ones chosen for children (parents, helping at home, manners).
 // The duas are verses of the Quran, with the Arabic text and the verse number. (One dua the
 // owner asked for by name is not from the Quran: it has src instead of ref, and no recitation.)
+// ar: the Arabic text. For the Quran duas it is the Tanzil Project's Quran text
+//     (https://tanzil.net), word for word and unchanged: the words that `parts` names, as
+//     they stand in the verse. `node scripts/dua-text.js <Tanzil's text file>` checks that
+//     against a copy of Tanzil's text, and writes the words for a new dua. Tanzil's notice:
+//
+//     # PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK
+//     #====================================================================
+//     #
+//     #  Tanzil Quran Text (Simple, Version 1.1)
+//     #  Copyright (C) 2007-2026 Tanzil Project
+//     #  License: Creative Commons Attribution 3.0
+//     #
+//     #  This copy of the Quran text is carefully produced, highly
+//     #  verified and continuously monitored by a group of specialists
+//     #  at Tanzil Project.
+//     #
+//     #  TERMS OF USE:
+//     #
+//     #  - Permission is granted to copy and distribute verbatim copies
+//     #    of this text, but CHANGING IT IS NOT ALLOWED.
+//     #
+//     #  - This Quran text can be used in any website or application,
+//     #    provided that its source (Tanzil Project) is clearly indicated,
+//     #    and a link is made to tanzil.net to enable users to keep
+//     #    track of changes.
+//     #
+//     #  - This copyright notice shall be included in all verbatim copies
+//     #    of the text, and shall be reproduced appropriately in all files
+//     #    derived from or containing substantial portion of this text.
+//     #
+//     #  Please check updates at: http://tanzil.net/updates/
+//     #
+//     #====================================================================
+//
 // tr: the dua in English letters, one piece per Arabic word ("-" joins the next piece with
 //     the hyphen, "+" joins it directly).
 // parts: where the dua stands in the Quran, for the recitation: for each verse it is taken
@@ -42,37 +76,37 @@ window.WISDOM = {
   ],
   duas: [
     {
-      ar: 'رَبِّ زِدْنِي عِلْمًا', ref: '20:114',
+      ar: 'رَّبِّ زِدْنِي عِلْمًا', ref: '20:114',
       tr: ["Rabbi","zidnee","'ilma"],
       parts: [['20:114', 15, 17]],
     },
     {
-      ar: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ', ref: '2:201',
+      ar: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ', ref: '2:201',
       tr: ["Rabbana","atina","fid-","dunya","hasanatan","wa fil-","akhirati","hasanatan","wa qina","'adhaban-","nar"],
       parts: [['2:201', 4, 14]],
     },
     {
-      ar: 'رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا', ref: '17:24',
+      ar: 'رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا', ref: '17:24',
       tr: ["Rabbir-","hamhuma","kama","rabbayanee","sagheera"],
       parts: [['17:24', 8, 12]],
     },
     {
-      ar: 'رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي', ref: '14:40',
+      ar: 'رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي', ref: '14:40',
       tr: ["Rabbij-","'alnee","muqeemas-","salati","wa min","dhurriyyatee"],
       parts: [['14:40', 1, 6]],
     },
     {
-      ar: 'رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي', ref: '20:25-26',
+      ar: 'رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي', ref: '20:25-26',
       tr: ["Rabbish-","rah","lee","sadree,","wa yassir","lee","amree"],
       parts: [['20:25', 2, 5], ['20:26', 1, 3]],
     },
     {
-      ar: 'رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ', ref: '2:127',
+      ar: 'رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ', ref: '2:127',
       tr: ["Rabbana","taqabbal","minna,","innaka","antas-","Samee'ul-","'Aleem"],
       parts: [['2:127', 8, 14]],
     },
     {
-      ar: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ', ref: '3:173',
+      ar: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ', ref: '3:173',
       tr: ["Hasbuna+","llahu","wa ni'mal-","wakeel"],
       parts: [['3:173', 14, 17]],
     },
